@@ -1,0 +1,99 @@
+{
+  "recordedAt": "2026-11-21T12:10:20.814Z",
+  "totals": {
+    "storyRuns": 234,
+    "runsWithErrors": 0,
+    "runsWithViolations": 0,
+    "violationInstances": 0,
+    "nodes": 0,
+    "incompleteInstances": 168,
+    "byRule": {},
+    "byImpact": {}
+  },
+  "keys": [],
+  "layout": {
+    "note": "First layout run, taken before the layout fixes, with the script as it was then. Three of the six failures were script measurement mistakes (focus indicator measured on the input instead of the control box, outline contrast measured against the button fill, toast checked on C2 which has no toast), fixed in the script afterwards; see docs/a11y-report.md.",
+    "recordedAt": "2026-11-21 (layout run 2)",
+    "total": 19,
+    "passed": 13,
+    "failed": 6,
+    "checks": [
+      {
+        "id": "C1-columns-1440",
+        "pass": true
+      },
+      {
+        "id": "C1-columns-1024",
+        "pass": false
+      },
+      {
+        "id": "C1-overflow-1440",
+        "pass": true
+      },
+      {
+        "id": "C1-overflow-1024",
+        "pass": true
+      },
+      {
+        "id": "C2-no-horizontal-overflow",
+        "pass": true
+      },
+      {
+        "id": "C2-no-clipped-evidence-tags",
+        "pass": true
+      },
+      {
+        "id": "C1-no-clipped-text-or-overflow",
+        "pass": true
+      },
+      {
+        "id": "C2-slot-height-change",
+        "pass": true
+      },
+      {
+        "id": "targets-C2@390-initial",
+        "pass": false
+      },
+      {
+        "id": "targets-C2@390-after",
+        "pass": false
+      },
+      {
+        "id": "targets-C1@1440-initial",
+        "pass": true
+      },
+      {
+        "id": "targets-C1@1440-after",
+        "pass": true
+      },
+      {
+        "id": "focus-C2-light",
+        "pass": false
+      },
+      {
+        "id": "focus-C2-dark",
+        "pass": false
+      },
+      {
+        "id": "focus-C1-light",
+        "pass": true
+      },
+      {
+        "id": "focus-C1-dark",
+        "pass": true
+      },
+      {
+        "id": "toast-live-region-and-duration",
+        "pass": false
+      },
+      {
+        "id": "dialog-keyboard-dialog",
+        "pass": true
+      },
+      {
+        "id": "dialog-keyboard-alertdialog",
+        "pass": true
+      }
+    ]
+  }
+}

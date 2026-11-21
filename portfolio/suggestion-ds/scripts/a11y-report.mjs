@@ -5,6 +5,7 @@
  *   npm run a11y                  build Storybook, run axe + layout checks, write docs/a11y-report.json
  *   npm run a11y -- --reuse-build skip the Storybook build and use the existing storybook-static/
  *   npm run a11y -- --no-layout   axe only
+ *   npm run a11y -- --layout-only run only the layout checks and merge them into the existing report (fast loop)
  *   npm run a11y -- --save-baseline  also store this run as the "first run" baseline (docs/a11y-baseline.json)
  *
  * How it runs (nothing here touches your screen or your browser profile):
@@ -39,6 +40,7 @@ const args = new Set(process.argv.slice(2));
 const reuseBuild = args.has("--reuse-build");
 const withLayout = !args.has("--no-layout");
 const saveBaseline = args.has("--save-baseline");
+const layoutOnly = args.has("--layout-only");
 
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const THEMES = ["light", "dark"];
@@ -145,7 +147,12 @@ function toRun(entry, theme, state, result) {
       targets: violation.nodes.slice(0, 4).map((node) => node.target.join(" ")),
       help: violation.help,
     })),
-    incomplete: result.incomplete.map((item) => ({ id: item.id, nodes: item.nodes.length })),
+    incomplete: result.incomplete.map((item) => ({
+      id: item.id,
+      nodes: item.nodes.length,
+      targets: item.nodes.slice(0, 3).map((node) => node.target.join(" ")),
+      reason: item.nodes[0]?.any?.[0]?.message ?? item.nodes[0]?.all?.[0]?.message ?? null,
+    })),
     passes: result.passes.length,
     axeVersion: result.testEngine.version,
   };
@@ -254,6 +261,19 @@ async function main() {
   try {
     browser = await chromium.launch({ channel: "chrome", headless: true });
     const chromeVersion = browser.version();
+    if (layoutOnly) {
+      const existing = await readJson(reportPath);
+      existing.layout = await runLayoutChecks({ browser, baseUrl, log: (line) => console.log(`  ${line}`) });
+      existing.layout.generatedAt = new Date().toISOString();
+      if (existsSync(baselinePath)) {
+        const base = (await readJson(baselinePath)).layout;
+        if (base) existing.layout.firstRun = base;
+      }
+      await writeFile(reportPath, JSON.stringify(existing, null, 2) + "\n");
+      console.log(`Layout checks: ${existing.layout.summary.passed} passed, ${existing.layout.summary.failed} failed. Merged into ${reportPath}`);
+      process.exitCode = existing.layout.summary.failed > 0 ? 1 : 0;
+      return;
+    }
     const index = await readJson(join(staticDir, "index.json"));
     const entries = Object.values(index.entries).filter((entry) => entry.type === "story");
     console.log(`Auditing ${entries.length} stories x ${THEMES.length} themes in headless Chrome ${chromeVersion} ...`);
@@ -320,6 +340,10 @@ async function main() {
     if (withLayout) {
       console.log("Running layout, target-size and focus checks ...");
       report.layout = await runLayoutChecks({ browser, baseUrl, log: (line) => console.log(`  ${line}`) });
+      if (existsSync(baselinePath)) {
+        const base = (await readJson(baselinePath)).layout;
+        if (base) report.layout.firstRun = base;
+      }
     }
 
     await mkdir(docsDir, { recursive: true });

@@ -1,0 +1,4433 @@
+{
+  "generatedAt": "2026-11-21T12:38:08.679Z",
+  "tools": {
+    "playwright": "1.65.1",
+    "axeCorePlaywright": "4.14.0",
+    "axeCore": "4.14.1",
+    "browser": "Google Chrome 158.0.8127.36 (headless, fresh temporary profile)",
+    "storybook": "10.6.8"
+  },
+  "config": {
+    "wcagTags": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21a",
+      "wcag21aa",
+      "wcag22aa"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "reducedMotion": true,
+    "settleMs": 1300,
+    "viewport": "1280x900",
+    "hoverStories": [
+      "components-button--variants",
+      "components-textfield--default",
+      "components-select--default",
+      "components-checkbox--default",
+      "components-radio--group",
+      "components-datatable--selectable",
+      "components-datatable--expandable-rows",
+      "patterns-suggestion--invoice-card",
+      "patterns-suggestion--address-inline",
+      "demo-c1--suggested",
+      "demo-c2--postcode-correction"
+    ]
+  },
+  "stories": [
+    {
+      "story": "components-badge--playground",
+      "title": "Components/Badge / Playground",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 8
+    },
+    {
+      "story": "components-badge--playground",
+      "title": "Components/Badge / Playground",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 8
+    },
+    {
+      "story": "components-badge--all-tones",
+      "title": "Components/Badge / All Tones",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 8
+    },
+    {
+      "story": "components-badge--all-tones",
+      "title": "Components/Badge / All Tones",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 8
+    },
+    {
+      "story": "components-badge--in-text",
+      "title": "Components/Badge / In Text",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 8
+    },
+    {
+      "story": "components-badge--in-text",
+      "title": "Components/Badge / In Text",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 8
+    },
+    {
+      "story": "components-button--playground",
+      "title": "Components/Button / Playground",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 11
+    },
+    {
+      "story": "components-button--playground",
+      "title": "Components/Button / Playground",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 11
+    },
+    {
+      "story": "components-button--variants",
+      "title": "Components/Button / Variants",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 11
+    },
+    {
+      "story": "components-button--variants",
+      "title": "Components/Button / Variants",
+      "theme": "light",
+      "state": "hover",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 11,
+      "hoveredControls": 4
+    },
+    {
+      "story": "components-button--variants",
+      "title": "Components/Button / Variants",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 11
+    },
+    {
+      "story": "components-button--variants",
+      "title": "Components/Button / Variants",
+      "theme": "dark",
+      "state": "hover",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 11,
+      "hoveredControls": 4
+    },
+    {
+      "story": "components-button--focus",
+      "title": "Components/Button / Focus",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 11
+    },
+    {
+      "story": "components-button--focus",
+      "title": "Components/Button / Focus",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 11
+    },
+    {
+      "story": "components-button--disabled",
+      "title": "Components/Button / Disabled",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 9
+    },
+    {
+      "story": "components-button--disabled",
+      "title": "Components/Button / Disabled",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 9
+    },
+    {
+      "story": "components-button--loading",
+      "title": "Components/Button / Loading",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 16
+    },
+    {
+      "story": "components-button--loading",
+      "title": "Components/Button / Loading",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 16
+    },
+    {
+      "story": "components-button--densities",
+      "title": "Components/Button / Densities",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 11
+    },
+    {
+      "story": "components-button--densities",
+      "title": "Components/Button / Densities",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 11
+    },
+    {
+      "story": "components-checkbox--default",
+      "title": "Components/Checkbox / Default",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 13
+    },
+    {
+      "story": "components-checkbox--default",
+      "title": "Components/Checkbox / Default",
+      "theme": "light",
+      "state": "hover",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 13,
+      "hoveredControls": 2
+    },
+    {
+      "story": "components-checkbox--default",
+      "title": "Components/Checkbox / Default",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 13
+    },
+    {
+      "story": "components-checkbox--default",
+      "title": "Components/Checkbox / Default",
+      "theme": "dark",
+      "state": "hover",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 13,
+      "hoveredControls": 2
+    },
+    {
+      "story": "components-checkbox--checked",
+      "title": "Components/Checkbox / Checked",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 13
+    },
+    {
+      "story": "components-checkbox--checked",
+      "title": "Components/Checkbox / Checked",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 13
+    },
+    {
+      "story": "components-checkbox--indeterminate",
+      "title": "Components/Checkbox / Indeterminate",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 18
+    },
+    {
+      "story": "components-checkbox--indeterminate",
+      "title": "Components/Checkbox / Indeterminate",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 18
+    },
+    {
+      "story": "components-checkbox--focus",
+      "title": "Components/Checkbox / Focus",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 13
+    },
+    {
+      "story": "components-checkbox--focus",
+      "title": "Components/Checkbox / Focus",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 13
+    },
+    {
+      "story": "components-checkbox--with-help",
+      "title": "Components/Checkbox / With Help",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 18
+    },
+    {
+      "story": "components-checkbox--with-help",
+      "title": "Components/Checkbox / With Help",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 18
+    },
+    {
+      "story": "components-checkbox--error",
+      "title": "Components/Checkbox / Error",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 18
+    },
+    {
+      "story": "components-checkbox--error",
+      "title": "Components/Checkbox / Error",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 18
+    },
+    {
+      "story": "components-checkbox--disabled",
+      "title": "Components/Checkbox / Disabled",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 16
+    },
+    {
+      "story": "components-checkbox--disabled",
+      "title": "Components/Checkbox / Disabled",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 16
+    },
+    {
+      "story": "components-checkbox--compact",
+      "title": "Components/Checkbox / Compact",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 13
+    },
+    {
+      "story": "components-checkbox--compact",
+      "title": "Components/Checkbox / Compact",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 13
+    },
+    {
+      "story": "components-datatable--default",
+      "title": "Components/DataTable / Default",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 18
+    },
+    {
+      "story": "components-datatable--default",
+      "title": "Components/DataTable / Default",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 18
+    },
+    {
+      "story": "components-datatable--sortable",
+      "title": "Components/DataTable / Sortable",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 21
+    },
+    {
+      "story": "components-datatable--sortable",
+      "title": "Components/DataTable / Sortable",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 21
+    },
+    {
+      "story": "components-datatable--sorted-descending",
+      "title": "Components/DataTable / Sorted Descending",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 21
+    },
+    {
+      "story": "components-datatable--sorted-descending",
+      "title": "Components/DataTable / Sorted Descending",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 21
+    },
+    {
+      "story": "components-datatable--selectable",
+      "title": "Components/DataTable / Selectable",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 24
+    },
+    {
+      "story": "components-datatable--selectable",
+      "title": "Components/DataTable / Selectable",
+      "theme": "light",
+      "state": "hover",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 24,
+      "hoveredControls": 12
+    },
+    {
+      "story": "components-datatable--selectable",
+      "title": "Components/DataTable / Selectable",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 24
+    },
+    {
+      "story": "components-datatable--selectable",
+      "title": "Components/DataTable / Selectable",
+      "theme": "dark",
+      "state": "hover",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 24,
+      "hoveredControls": 12
+    },
+    {
+      "story": "components-datatable--all-selected",
+      "title": "Components/DataTable / All Selected",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 24
+    },
+    {
+      "story": "components-datatable--all-selected",
+      "title": "Components/DataTable / All Selected",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 24
+    },
+    {
+      "story": "components-datatable--expandable-rows",
+      "title": "Components/DataTable / Expandable Rows",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 22
+    },
+    {
+      "story": "components-datatable--expandable-rows",
+      "title": "Components/DataTable / Expandable Rows",
+      "theme": "light",
+      "state": "hover",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 22,
+      "hoveredControls": 4
+    },
+    {
+      "story": "components-datatable--expandable-rows",
+      "title": "Components/DataTable / Expandable Rows",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 22
+    },
+    {
+      "story": "components-datatable--expandable-rows",
+      "title": "Components/DataTable / Expandable Rows",
+      "theme": "dark",
+      "state": "hover",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 22,
+      "hoveredControls": 4
+    },
+    {
+      "story": "components-datatable--full",
+      "title": "Components/DataTable / Full",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 24
+    },
+    {
+      "story": "components-datatable--full",
+      "title": "Components/DataTable / Full",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 24
+    },
+    {
+      "story": "components-datatable--loading",
+      "title": "Components/DataTable / Loading",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 24
+    },
+    {
+      "story": "components-datatable--loading",
+      "title": "Components/DataTable / Loading",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 24
+    },
+    {
+      "story": "components-datatable--empty",
+      "title": "Components/DataTable / Empty",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 24
+    },
+    {
+      "story": "components-datatable--empty",
+      "title": "Components/DataTable / Empty",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 24
+    },
+    {
+      "story": "components-datatable--compact",
+      "title": "Components/DataTable / Compact",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 24
+    },
+    {
+      "story": "components-datatable--compact",
+      "title": "Components/DataTable / Compact",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 24
+    },
+    {
+      "story": "components-datatable--narrow-viewport",
+      "title": "Components/DataTable / Narrow Viewport",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 25
+    },
+    {
+      "story": "components-datatable--narrow-viewport",
+      "title": "Components/DataTable / Narrow Viewport",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 25
+    },
+    {
+      "story": "components-dialog--default",
+      "title": "Components/Dialog / Default",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 23
+    },
+    {
+      "story": "components-dialog--default",
+      "title": "Components/Dialog / Default",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 23
+    },
+    {
+      "story": "components-dialog--destructive",
+      "title": "Components/Dialog / Destructive",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 20
+    },
+    {
+      "story": "components-dialog--destructive",
+      "title": "Components/Dialog / Destructive",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 20
+    },
+    {
+      "story": "components-dialog--compact",
+      "title": "Components/Dialog / Compact",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 23
+    },
+    {
+      "story": "components-dialog--compact",
+      "title": "Components/Dialog / Compact",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 23
+    },
+    {
+      "story": "components-dialog--long-content",
+      "title": "Components/Dialog / Long Content",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 1,
+          "targets": [
+            "p:nth-child(1)"
+          ],
+          "reason": null
+        }
+      ],
+      "passes": 21
+    },
+    {
+      "story": "components-dialog--long-content",
+      "title": "Components/Dialog / Long Content",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 1,
+          "targets": [
+            "p:nth-child(1)"
+          ],
+          "reason": null
+        }
+      ],
+      "passes": 21
+    },
+    {
+      "story": "components-emptystate--title-only",
+      "title": "Components/EmptyState / Title Only",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 8
+    },
+    {
+      "story": "components-emptystate--title-only",
+      "title": "Components/EmptyState / Title Only",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 8
+    },
+    {
+      "story": "components-emptystate--with-description",
+      "title": "Components/EmptyState / With Description",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 8
+    },
+    {
+      "story": "components-emptystate--with-description",
+      "title": "Components/EmptyState / With Description",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 8
+    },
+    {
+      "story": "components-emptystate--with-action",
+      "title": "Components/EmptyState / With Action",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 11
+    },
+    {
+      "story": "components-emptystate--with-action",
+      "title": "Components/EmptyState / With Action",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 11
+    },
+    {
+      "story": "components-emptystate--compact",
+      "title": "Components/EmptyState / Compact",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 11
+    },
+    {
+      "story": "components-emptystate--compact",
+      "title": "Components/EmptyState / Compact",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 11
+    },
+    {
+      "story": "components-inlinealert--info",
+      "title": "Components/InlineAlert / Info",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 11
+    },
+    {
+      "story": "components-inlinealert--info",
+      "title": "Components/InlineAlert / Info",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 11
+    },
+    {
+      "story": "components-inlinealert--success",
+      "title": "Components/InlineAlert / Success",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 11
+    },
+    {
+      "story": "components-inlinealert--success",
+      "title": "Components/InlineAlert / Success",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 11
+    },
+    {
+      "story": "components-inlinealert--error",
+      "title": "Components/InlineAlert / Error",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 11
+    },
+    {
+      "story": "components-inlinealert--error",
+      "title": "Components/InlineAlert / Error",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 11
+    },
+    {
+      "story": "components-inlinealert--without-title",
+      "title": "Components/InlineAlert / Without Title",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 11
+    },
+    {
+      "story": "components-inlinealert--without-title",
+      "title": "Components/InlineAlert / Without Title",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 11
+    },
+    {
+      "story": "components-inlinealert--compact",
+      "title": "Components/InlineAlert / Compact",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 11
+    },
+    {
+      "story": "components-inlinealert--compact",
+      "title": "Components/InlineAlert / Compact",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 11
+    },
+    {
+      "story": "components-inlinealert--all-tones",
+      "title": "Components/InlineAlert / All Tones",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 11
+    },
+    {
+      "story": "components-inlinealert--all-tones",
+      "title": "Components/InlineAlert / All Tones",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 11
+    },
+    {
+      "story": "components-radio--default",
+      "title": "Components/Radio / Default",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 13
+    },
+    {
+      "story": "components-radio--default",
+      "title": "Components/Radio / Default",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 13
+    },
+    {
+      "story": "components-radio--group",
+      "title": "Components/Radio / Group",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 18
+    },
+    {
+      "story": "components-radio--group",
+      "title": "Components/Radio / Group",
+      "theme": "light",
+      "state": "hover",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 18,
+      "hoveredControls": 6
+    },
+    {
+      "story": "components-radio--group",
+      "title": "Components/Radio / Group",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 18
+    },
+    {
+      "story": "components-radio--group",
+      "title": "Components/Radio / Group",
+      "theme": "dark",
+      "state": "hover",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 18,
+      "hoveredControls": 6
+    },
+    {
+      "story": "components-radio--focus",
+      "title": "Components/Radio / Focus",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 13
+    },
+    {
+      "story": "components-radio--focus",
+      "title": "Components/Radio / Focus",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 13
+    },
+    {
+      "story": "components-radio--checked",
+      "title": "Components/Radio / Checked",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 13
+    },
+    {
+      "story": "components-radio--checked",
+      "title": "Components/Radio / Checked",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 13
+    },
+    {
+      "story": "components-radio--error",
+      "title": "Components/Radio / Error",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 18
+    },
+    {
+      "story": "components-radio--error",
+      "title": "Components/Radio / Error",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 18
+    },
+    {
+      "story": "components-radio--disabled",
+      "title": "Components/Radio / Disabled",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 11
+    },
+    {
+      "story": "components-radio--disabled",
+      "title": "Components/Radio / Disabled",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 11
+    },
+    {
+      "story": "components-radio--compact",
+      "title": "Components/Radio / Compact",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 13
+    },
+    {
+      "story": "components-radio--compact",
+      "title": "Components/Radio / Compact",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 13
+    },
+    {
+      "story": "components-select--default",
+      "title": "Components/Select / Default",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 13
+    },
+    {
+      "story": "components-select--default",
+      "title": "Components/Select / Default",
+      "theme": "light",
+      "state": "hover",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 13,
+      "hoveredControls": 2
+    },
+    {
+      "story": "components-select--default",
+      "title": "Components/Select / Default",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 13
+    },
+    {
+      "story": "components-select--default",
+      "title": "Components/Select / Default",
+      "theme": "dark",
+      "state": "hover",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 13,
+      "hoveredControls": 2
+    },
+    {
+      "story": "components-select--with-help",
+      "title": "Components/Select / With Help",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 18
+    },
+    {
+      "story": "components-select--with-help",
+      "title": "Components/Select / With Help",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 18
+    },
+    {
+      "story": "components-select--focus",
+      "title": "Components/Select / Focus",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 13
+    },
+    {
+      "story": "components-select--focus",
+      "title": "Components/Select / Focus",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 13
+    },
+    {
+      "story": "components-select--error",
+      "title": "Components/Select / Error",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 18
+    },
+    {
+      "story": "components-select--error",
+      "title": "Components/Select / Error",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 18
+    },
+    {
+      "story": "components-select--disabled",
+      "title": "Components/Select / Disabled",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 17
+    },
+    {
+      "story": "components-select--disabled",
+      "title": "Components/Select / Disabled",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 17
+    },
+    {
+      "story": "components-select--compact",
+      "title": "Components/Select / Compact",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 13
+    },
+    {
+      "story": "components-select--compact",
+      "title": "Components/Select / Compact",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 13
+    },
+    {
+      "story": "components-textfield--default",
+      "title": "Components/TextField / Default",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 12
+    },
+    {
+      "story": "components-textfield--default",
+      "title": "Components/TextField / Default",
+      "theme": "light",
+      "state": "hover",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 12,
+      "hoveredControls": 2
+    },
+    {
+      "story": "components-textfield--default",
+      "title": "Components/TextField / Default",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 12
+    },
+    {
+      "story": "components-textfield--default",
+      "title": "Components/TextField / Default",
+      "theme": "dark",
+      "state": "hover",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 12,
+      "hoveredControls": 2
+    },
+    {
+      "story": "components-textfield--with-help",
+      "title": "Components/TextField / With Help",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 17
+    },
+    {
+      "story": "components-textfield--with-help",
+      "title": "Components/TextField / With Help",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 17
+    },
+    {
+      "story": "components-textfield--prefix-and-suffix",
+      "title": "Components/TextField / Prefix And Suffix",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 17
+    },
+    {
+      "story": "components-textfield--prefix-and-suffix",
+      "title": "Components/TextField / Prefix And Suffix",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 17
+    },
+    {
+      "story": "components-textfield--focus",
+      "title": "Components/TextField / Focus",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 12
+    },
+    {
+      "story": "components-textfield--focus",
+      "title": "Components/TextField / Focus",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 12
+    },
+    {
+      "story": "components-textfield--error",
+      "title": "Components/TextField / Error",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 17
+    },
+    {
+      "story": "components-textfield--error",
+      "title": "Components/TextField / Error",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 17
+    },
+    {
+      "story": "components-textfield--error-with-help",
+      "title": "Components/TextField / Error With Help",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 17
+    },
+    {
+      "story": "components-textfield--error-with-help",
+      "title": "Components/TextField / Error With Help",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 17
+    },
+    {
+      "story": "components-textfield--disabled",
+      "title": "Components/TextField / Disabled",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 16
+    },
+    {
+      "story": "components-textfield--disabled",
+      "title": "Components/TextField / Disabled",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 16
+    },
+    {
+      "story": "components-textfield--compact",
+      "title": "Components/TextField / Compact",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 17
+    },
+    {
+      "story": "components-textfield--compact",
+      "title": "Components/TextField / Compact",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 17
+    },
+    {
+      "story": "components-toast--with-undo",
+      "title": "Components/Toast / With Undo",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 16
+    },
+    {
+      "story": "components-toast--with-undo",
+      "title": "Components/Toast / With Undo",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 16
+    },
+    {
+      "story": "components-toast--error",
+      "title": "Components/Toast / Error",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 16
+    },
+    {
+      "story": "components-toast--error",
+      "title": "Components/Toast / Error",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 16
+    },
+    {
+      "story": "components-toast--info",
+      "title": "Components/Toast / Info",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 16
+    },
+    {
+      "story": "components-toast--info",
+      "title": "Components/Toast / Info",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 16
+    },
+    {
+      "story": "components-toast--stacked",
+      "title": "Components/Toast / Stacked",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 16
+    },
+    {
+      "story": "components-toast--stacked",
+      "title": "Components/Toast / Stacked",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 16
+    },
+    {
+      "story": "components-toast--auto-dismiss",
+      "title": "Components/Toast / Auto-dismiss (8 s default)",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 16
+    },
+    {
+      "story": "components-toast--auto-dismiss",
+      "title": "Components/Toast / Auto-dismiss (8 s default)",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 16
+    },
+    {
+      "story": "demo-c2--postcode-correction",
+      "title": "Demo/C2 / Postcode Correction",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 28
+    },
+    {
+      "story": "demo-c2--postcode-correction",
+      "title": "Demo/C2 / Postcode Correction",
+      "theme": "light",
+      "state": "hover",
+      "violations": [],
+      "incomplete": [],
+      "passes": 28,
+      "hoveredControls": 11
+    },
+    {
+      "story": "demo-c2--postcode-correction",
+      "title": "Demo/C2 / Postcode Correction",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 28
+    },
+    {
+      "story": "demo-c2--postcode-correction",
+      "title": "Demo/C2 / Postcode Correction",
+      "theme": "dark",
+      "state": "hover",
+      "violations": [],
+      "incomplete": [],
+      "passes": 28,
+      "hoveredControls": 11
+    },
+    {
+      "story": "demo-c2--use-and-undo",
+      "title": "Demo/C2 / Use And Undo",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 28
+    },
+    {
+      "story": "demo-c2--use-and-undo",
+      "title": "Demo/C2 / Use And Undo",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 28
+    },
+    {
+      "story": "demo-c2--accent-only",
+      "title": "Demo/C2 / Accent Only",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 28
+    },
+    {
+      "story": "demo-c2--accent-only",
+      "title": "Demo/C2 / Accent Only",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 28
+    },
+    {
+      "story": "demo-c2--low-confidence",
+      "title": "Demo/C2 / Low Confidence",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 28
+    },
+    {
+      "story": "demo-c2--low-confidence",
+      "title": "Demo/C2 / Low Confidence",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 28
+    },
+    {
+      "story": "demo-c2--no-suggestion",
+      "title": "Demo/C2 / No Suggestion",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 26
+    },
+    {
+      "story": "demo-c2--no-suggestion",
+      "title": "Demo/C2 / No Suggestion",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 26
+    },
+    {
+      "story": "demo-c2--lookup-failed",
+      "title": "Demo/C2 / Lookup Failed",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 26
+    },
+    {
+      "story": "demo-c2--lookup-failed",
+      "title": "Demo/C2 / Lookup Failed",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 26
+    },
+    {
+      "story": "demo-c2--forced-none",
+      "title": "Demo/C2 / Forced None",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 26
+    },
+    {
+      "story": "demo-c2--forced-none",
+      "title": "Demo/C2 / Forced None",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 26
+    },
+    {
+      "story": "demo-c2--loading",
+      "title": "Demo/C2 / Loading",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 26
+    },
+    {
+      "story": "demo-c2--loading",
+      "title": "Demo/C2 / Loading",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 26
+    },
+    {
+      "story": "demo-c2--at-320",
+      "title": "Demo/C2 / At 320",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 28
+    },
+    {
+      "story": "demo-c2--at-320",
+      "title": "Demo/C2 / At 320",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 28
+    },
+    {
+      "story": "demo-c2--on-desktop",
+      "title": "Demo/C2 / On Desktop",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 28
+    },
+    {
+      "story": "demo-c2--on-desktop",
+      "title": "Demo/C2 / On Desktop",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 28
+    },
+    {
+      "story": "demo-c1--suggested",
+      "title": "Demo/C1 / Suggested",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 30
+    },
+    {
+      "story": "demo-c1--suggested",
+      "title": "Demo/C1 / Suggested",
+      "theme": "light",
+      "state": "hover",
+      "violations": [],
+      "incomplete": [],
+      "passes": 30,
+      "hoveredControls": 13
+    },
+    {
+      "story": "demo-c1--suggested",
+      "title": "Demo/C1 / Suggested",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 30
+    },
+    {
+      "story": "demo-c1--suggested",
+      "title": "Demo/C1 / Suggested",
+      "theme": "dark",
+      "state": "hover",
+      "violations": [],
+      "incomplete": [],
+      "passes": 30,
+      "hoveredControls": 13
+    },
+    {
+      "story": "demo-c1--accept-and-undo",
+      "title": "Demo/C1 / Accept And Undo",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 30
+    },
+    {
+      "story": "demo-c1--accept-and-undo",
+      "title": "Demo/C1 / Accept And Undo",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 30
+    },
+    {
+      "story": "demo-c1--low-confidence",
+      "title": "Demo/C1 / Low Confidence",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 30
+    },
+    {
+      "story": "demo-c1--low-confidence",
+      "title": "Demo/C1 / Low Confidence",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 30
+    },
+    {
+      "story": "demo-c1--edit-then-dismiss",
+      "title": "Demo/C1 / Edit Then Dismiss",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 22
+    },
+    {
+      "story": "demo-c1--edit-then-dismiss",
+      "title": "Demo/C1 / Edit Then Dismiss",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 22
+    },
+    {
+      "story": "demo-c1--no-suggestion-amount-limit",
+      "title": "Demo/C1 / No Suggestion Amount Limit",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 28
+    },
+    {
+      "story": "demo-c1--no-suggestion-amount-limit",
+      "title": "Demo/C1 / No Suggestion Amount Limit",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 28
+    },
+    {
+      "story": "demo-c1--no-suggestion-low-confidence",
+      "title": "Demo/C1 / No Suggestion Low Confidence",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 28
+    },
+    {
+      "story": "demo-c1--no-suggestion-low-confidence",
+      "title": "Demo/C1 / No Suggestion Low Confidence",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 28
+    },
+    {
+      "story": "demo-c1--lookup-failed",
+      "title": "Demo/C1 / Lookup Failed",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 28
+    },
+    {
+      "story": "demo-c1--lookup-failed",
+      "title": "Demo/C1 / Lookup Failed",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 28
+    },
+    {
+      "story": "demo-c1--forced-none",
+      "title": "Demo/C1 / Forced None",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 28
+    },
+    {
+      "story": "demo-c1--forced-none",
+      "title": "Demo/C1 / Forced None",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 28
+    },
+    {
+      "story": "demo-c1--loading",
+      "title": "Demo/C1 / Loading",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 28
+    },
+    {
+      "story": "demo-c1--loading",
+      "title": "Demo/C1 / Loading",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 28
+    },
+    {
+      "story": "demo-c1--at-1024",
+      "title": "Demo/C1 / At 1024",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 30
+    },
+    {
+      "story": "demo-c1--at-1024",
+      "title": "Demo/C1 / At 1024",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 30
+    },
+    {
+      "story": "i18n-localization--pseudo-localization",
+      "title": "i18n/Localization / Pseudo-localization",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 32
+    },
+    {
+      "story": "i18n-localization--pseudo-localization",
+      "title": "i18n/Localization / Pseudo-localization",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 32
+    },
+    {
+      "story": "i18n-localization--real-languages",
+      "title": "i18n/Localization / Real languages (EN, ES, FR, PT)",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 32
+    },
+    {
+      "story": "i18n-localization--real-languages",
+      "title": "i18n/Localization / Real languages (EN, ES, FR, PT)",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 32
+    },
+    {
+      "story": "patterns-suggestion--playground",
+      "title": "Patterns/Suggestion / Playground",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 22
+    },
+    {
+      "story": "patterns-suggestion--playground",
+      "title": "Patterns/Suggestion / Playground",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 22
+    },
+    {
+      "story": "patterns-suggestion--invoice-card",
+      "title": "Patterns/Suggestion / Invoice Card",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 22
+    },
+    {
+      "story": "patterns-suggestion--invoice-card",
+      "title": "Patterns/Suggestion / Invoice Card",
+      "theme": "light",
+      "state": "hover",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 22,
+      "hoveredControls": 3
+    },
+    {
+      "story": "patterns-suggestion--invoice-card",
+      "title": "Patterns/Suggestion / Invoice Card",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 22
+    },
+    {
+      "story": "patterns-suggestion--invoice-card",
+      "title": "Patterns/Suggestion / Invoice Card",
+      "theme": "dark",
+      "state": "hover",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 22,
+      "hoveredControls": 3
+    },
+    {
+      "story": "patterns-suggestion--address-inline",
+      "title": "Patterns/Suggestion / Address Inline",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 22
+    },
+    {
+      "story": "patterns-suggestion--address-inline",
+      "title": "Patterns/Suggestion / Address Inline",
+      "theme": "light",
+      "state": "hover",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 22,
+      "hoveredControls": 2
+    },
+    {
+      "story": "patterns-suggestion--address-inline",
+      "title": "Patterns/Suggestion / Address Inline",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 22
+    },
+    {
+      "story": "patterns-suggestion--address-inline",
+      "title": "Patterns/Suggestion / Address Inline",
+      "theme": "dark",
+      "state": "hover",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 22,
+      "hoveredControls": 2
+    },
+    {
+      "story": "patterns-suggestion--low-confidence",
+      "title": "Patterns/Suggestion / Low Confidence",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 24
+    },
+    {
+      "story": "patterns-suggestion--low-confidence",
+      "title": "Patterns/Suggestion / Low Confidence",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 24
+    },
+    {
+      "story": "patterns-suggestion--all-states",
+      "title": "Patterns/Suggestion / All States",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 25
+    },
+    {
+      "story": "patterns-suggestion--all-states",
+      "title": "Patterns/Suggestion / All States",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 25
+    },
+    {
+      "story": "patterns-suggestion--with-hook",
+      "title": "Patterns/Suggestion / With Hook",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 22
+    },
+    {
+      "story": "patterns-suggestion--with-hook",
+      "title": "Patterns/Suggestion / With Hook",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "bypass",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ],
+          "reason": "No valid skip link found"
+        }
+      ],
+      "passes": 22
+    },
+    {
+      "story": "patterns-suggestion--rules",
+      "title": "Patterns/Suggestion / Rules",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 11
+    },
+    {
+      "story": "patterns-suggestion--rules",
+      "title": "Patterns/Suggestion / Rules",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 11
+    },
+    {
+      "story": "patterns-suggestion--host-contract",
+      "title": "Patterns/Suggestion / Host Contract",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 11
+    },
+    {
+      "story": "patterns-suggestion--host-contract",
+      "title": "Patterns/Suggestion / Host Contract",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 11
+    },
+    {
+      "story": "foundations-tokens--semantic-colors",
+      "title": "Foundations/Tokens / Semantic Colors",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 9
+    },
+    {
+      "story": "foundations-tokens--semantic-colors",
+      "title": "Foundations/Tokens / Semantic Colors",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 9
+    },
+    {
+      "story": "foundations-tokens--primitives",
+      "title": "Foundations/Tokens / Primitives",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 9
+    },
+    {
+      "story": "foundations-tokens--primitives",
+      "title": "Foundations/Tokens / Primitives",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 9
+    },
+    {
+      "story": "foundations-tokens--scales-and-type",
+      "title": "Foundations/Tokens / Scales And Type",
+      "theme": "light",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 9
+    },
+    {
+      "story": "foundations-tokens--scales-and-type",
+      "title": "Foundations/Tokens / Scales And Type",
+      "theme": "dark",
+      "state": "rest",
+      "violations": [],
+      "incomplete": [],
+      "passes": 9
+    }
+  ],
+  "totals": {
+    "stories": 101,
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "storyRuns": 224,
+    "runsWithErrors": 0,
+    "runsWithViolations": 0,
+    "violationInstances": 0,
+    "nodes": 0,
+    "incompleteInstances": 158,
+    "byRule": {},
+    "byImpact": {},
+    "firstRun": {
+      "recordedAt": "2026-11-21T12:10:20.814Z",
+      "found": 0,
+      "nodes": 0,
+      "byRule": {}
+    },
+    "found": 0,
+    "fixed": 0,
+    "remaining": 0,
+    "introducedSinceFirstRun": 0,
+    "unit": "violation instances = distinct (story, theme, state, axe rule) tuples; state is rest or hover"
+  },
+  "layout": {
+    "note": "Measured in headless Chrome by scripts/a11y-layout.mjs. Automated keyboard assertions here do not replace the human keyboard and screen reader walk-throughs in docs/manual-checklist.md.",
+    "summary": {
+      "total": 19,
+      "passed": 19,
+      "failed": 0
+    },
+    "checks": [
+      {
+        "id": "C1-columns-1440",
+        "pass": true,
+        "summary": "aside right of main: true (main right edge 1032px, aside left edge 1064px)",
+        "data": {
+          "main": {
+            "x": 24,
+            "y": 126,
+            "right": 1032,
+            "bottom": 599,
+            "width": 1008
+          },
+          "aside": {
+            "x": 1064,
+            "y": 126,
+            "right": 1416,
+            "bottom": 695,
+            "width": 352
+          }
+        }
+      },
+      {
+        "id": "C1-columns-1024",
+        "pass": true,
+        "summary": "aside below main, same left edge: true (main bottom 627px, aside top 651px)",
+        "data": {
+          "main": {
+            "x": 24,
+            "y": 154,
+            "right": 1000,
+            "bottom": 627,
+            "width": 976
+          },
+          "aside": {
+            "x": 24,
+            "y": 651,
+            "right": 1000,
+            "bottom": 1024,
+            "width": 976
+          }
+        }
+      },
+      {
+        "id": "C1-overflow-1440",
+        "pass": true,
+        "summary": "document 1440/1440, demo root 1440/1440, unclipped offenders 0",
+        "data": {
+          "documentScrollWidth": 1440,
+          "documentClientWidth": 1440,
+          "rootScrollWidth": 1440,
+          "rootClientWidth": 1440,
+          "offenders": []
+        }
+      },
+      {
+        "id": "C1-overflow-1024",
+        "pass": true,
+        "summary": "document 1024/1024, demo root 1024/1024, unclipped offenders 0",
+        "data": {
+          "documentScrollWidth": 1024,
+          "documentClientWidth": 1024,
+          "rootScrollWidth": 1024,
+          "rootClientWidth": 1024,
+          "offenders": []
+        }
+      },
+      {
+        "id": "C2-no-horizontal-overflow",
+        "pass": true,
+        "summary": "50 combinations (2 widths x 5 locales x 5 states), 0 with overflow",
+        "data": {
+          "failures": []
+        }
+      },
+      {
+        "id": "C2-no-clipped-evidence-tags",
+        "pass": true,
+        "summary": "50 combinations, 320 tags/headers measured, 0 combinations with clipped or spilling text",
+        "data": {
+          "failures": []
+        }
+      },
+      {
+        "id": "C1-no-clipped-text-or-overflow",
+        "pass": true,
+        "summary": "20 combinations (2 widths x 5 locales x 2 states), 0 with clipped text or overflow",
+        "data": {
+          "failures": []
+        }
+      },
+      {
+        "id": "C2-slot-height-change",
+        "informational": true,
+        "pass": true,
+        "summary": "en@390: loading 128px -> result 549px (delta 421px); en@320: loading 128px -> result 619px (delta 491px)",
+        "data": {
+          "rows": [
+            {
+              "width": 390,
+              "locale": "en",
+              "loadingHeight": 128,
+              "resultHeight": 549,
+              "delta": 421,
+              "contentBelowShiftsBy": 421
+            },
+            {
+              "width": 390,
+              "locale": "es",
+              "loadingHeight": 128,
+              "resultHeight": 577,
+              "delta": 449,
+              "contentBelowShiftsBy": 449
+            },
+            {
+              "width": 390,
+              "locale": "fr",
+              "loadingHeight": 128,
+              "resultHeight": 599,
+              "delta": 471,
+              "contentBelowShiftsBy": 471
+            },
+            {
+              "width": 390,
+              "locale": "pt",
+              "loadingHeight": 128,
+              "resultHeight": 577,
+              "delta": 449,
+              "contentBelowShiftsBy": 449
+            },
+            {
+              "width": 390,
+              "locale": "pseudo",
+              "loadingHeight": 128,
+              "resultHeight": 619,
+              "delta": 491,
+              "contentBelowShiftsBy": 491
+            },
+            {
+              "width": 320,
+              "locale": "en",
+              "loadingHeight": 128,
+              "resultHeight": 619,
+              "delta": 491,
+              "contentBelowShiftsBy": 491
+            },
+            {
+              "width": 320,
+              "locale": "es",
+              "loadingHeight": 128,
+              "resultHeight": 619,
+              "delta": 491,
+              "contentBelowShiftsBy": 491
+            },
+            {
+              "width": 320,
+              "locale": "fr",
+              "loadingHeight": 128,
+              "resultHeight": 619,
+              "delta": 491,
+              "contentBelowShiftsBy": 491
+            },
+            {
+              "width": 320,
+              "locale": "pt",
+              "loadingHeight": 128,
+              "resultHeight": 619,
+              "delta": 491,
+              "contentBelowShiftsBy": 491
+            },
+            {
+              "width": 320,
+              "locale": "pseudo",
+              "loadingHeight": 128,
+              "resultHeight": 643,
+              "delta": 515,
+              "contentBelowShiftsBy": 515
+            }
+          ]
+        }
+      },
+      {
+        "id": "targets-C2@390-initial",
+        "pass": true,
+        "summary": "C2 @390 (suggestion shown): 7 interactive targets, minimum required 44x44, 0 smaller",
+        "data": {
+          "min": 44,
+          "count": 7,
+          "smallest": [
+            {
+              "element": "input#_r_1_",
+              "label": "input",
+              "width": 358,
+              "height": 44
+            },
+            {
+              "element": "input#_r_2_",
+              "label": "input",
+              "width": 128,
+              "height": 44
+            },
+            {
+              "element": "input#_r_3_",
+              "label": "input",
+              "width": 214,
+              "height": 44
+            }
+          ],
+          "failures": []
+        }
+      },
+      {
+        "id": "targets-C2@390-after",
+        "pass": true,
+        "summary": "C2 @390 (after Use suggestion: in-place Undo): 6 interactive targets, minimum required 44x44, 0 smaller",
+        "data": {
+          "min": 44,
+          "count": 6,
+          "smallest": [
+            {
+              "element": "input#_r_1_",
+              "label": "input",
+              "width": 358,
+              "height": 44
+            },
+            {
+              "element": "input#_r_2_",
+              "label": "input",
+              "width": 128,
+              "height": 44
+            },
+            {
+              "element": "input#_r_3_",
+              "label": "input",
+              "width": 214,
+              "height": 44
+            }
+          ],
+          "failures": []
+        }
+      },
+      {
+        "id": "targets-C1@1440-initial",
+        "pass": true,
+        "summary": "C1 @1440 (suggestion shown): 11 interactive targets, minimum required 24x24, 0 smaller",
+        "data": {
+          "min": 24,
+          "count": 11,
+          "smallest": [
+            {
+              "element": "button",
+              "label": "Purchase order",
+              "width": 132,
+              "height": 32
+            },
+            {
+              "element": "button",
+              "label": "Supplier",
+              "width": 88,
+              "height": 32
+            },
+            {
+              "element": "button",
+              "label": "Amount",
+              "width": 86.5,
+              "height": 32
+            }
+          ],
+          "failures": []
+        }
+      },
+      {
+        "id": "targets-C1@1440-after",
+        "pass": true,
+        "summary": "C1 @1440 (after Accept: toast and undo): 8 interactive targets, minimum required 24x24, 0 smaller",
+        "data": {
+          "min": 24,
+          "count": 8,
+          "smallest": [
+            {
+              "element": "button",
+              "label": "Purchase order",
+              "width": 132,
+              "height": 32
+            },
+            {
+              "element": "button",
+              "label": "Supplier",
+              "width": 88,
+              "height": 32
+            },
+            {
+              "element": "button",
+              "label": "Amount",
+              "width": 86.5,
+              "height": 32
+            }
+          ],
+          "failures": []
+        }
+      },
+      {
+        "id": "focus-C2-light",
+        "pass": true,
+        "summary": "C2 @390 light: 7 Tab stops, 0 without a visible, in-viewport indicator or with outline contrast under 3:1 (lowest outline contrast 5.41)",
+        "data": {
+          "stops": [
+            {
+              "element": "input#_r_1_",
+              "name": "input",
+              "focusVisible": true,
+              "indicatorOn": "sds-field__control",
+              "outlineStyle": "solid",
+              "outlineWidth": 2,
+              "outlineOffset": "2px",
+              "outlineContrast": 5.41,
+              "boxShadow": "none",
+              "hasIndicator": true,
+              "insideViewport": true
+            },
+            {
+              "element": "input#_r_2_",
+              "name": "input",
+              "focusVisible": true,
+              "indicatorOn": "sds-field__control",
+              "outlineStyle": "solid",
+              "outlineWidth": 2,
+              "outlineOffset": "2px",
+              "outlineContrast": 5.41,
+              "boxShadow": "none",
+              "hasIndicator": true,
+              "insideViewport": true
+            },
+            {
+              "element": "input#_r_3_",
+              "name": "input",
+              "focusVisible": true,
+              "indicatorOn": "sds-field__control",
+              "outlineStyle": "solid",
+              "outlineWidth": 2,
+              "outlineOffset": "2px",
+              "outlineContrast": 5.41,
+              "boxShadow": "none",
+              "hasIndicator": true,
+              "insideViewport": true
+            },
+            {
+              "element": "select#_r_4_",
+              "name": "SpainFrancePortugalItaly",
+              "focusVisible": true,
+              "indicatorOn": "sds-field__control",
+              "outlineStyle": "solid",
+              "outlineWidth": 2,
+              "outlineOffset": "2px",
+              "outlineContrast": 5.41,
+              "boxShadow": "none",
+              "hasIndicator": true,
+              "insideViewport": true
+            },
+            {
+              "element": "button",
+              "name": "Use suggestion",
+              "focusVisible": true,
+              "indicatorOn": "element",
+              "outlineStyle": "solid",
+              "outlineWidth": 2,
+              "outlineOffset": "2px",
+              "outlineContrast": 5.41,
+              "boxShadow": "none",
+              "hasIndicator": true,
+              "insideViewport": true
+            },
+            {
+              "element": "button",
+              "name": "Keep mine",
+              "focusVisible": true,
+              "indicatorOn": "element",
+              "outlineStyle": "solid",
+              "outlineWidth": 2,
+              "outlineOffset": "2px",
+              "outlineContrast": 5.41,
+              "boxShadow": "none",
+              "hasIndicator": true,
+              "insideViewport": true
+            },
+            {
+              "element": "button",
+              "name": "Continue to payment",
+              "focusVisible": true,
+              "indicatorOn": "element",
+              "outlineStyle": "solid",
+              "outlineWidth": 2,
+              "outlineOffset": "2px",
+              "outlineContrast": 5.41,
+              "boxShadow": "none",
+              "hasIndicator": true,
+              "insideViewport": true
+            }
+          ],
+          "failures": []
+        }
+      },
+      {
+        "id": "focus-C2-dark",
+        "pass": true,
+        "summary": "C2 @390 dark: 7 Tab stops, 0 without a visible, in-viewport indicator or with outline contrast under 3:1 (lowest outline contrast 7.43)",
+        "data": {
+          "stops": [
+            {
+              "element": "input#_r_1_",
+              "name": "input",
+              "focusVisible": true,
+              "indicatorOn": "sds-field__control",
+              "outlineStyle": "solid",
+              "outlineWidth": 2,
+              "outlineOffset": "2px",
+              "outlineContrast": 7.43,
+              "boxShadow": "none",
+              "hasIndicator": true,
+              "insideViewport": true
+            },
+            {
+              "element": "input#_r_2_",
+              "name": "input",
+              "focusVisible": true,
+              "indicatorOn": "sds-field__control",
+              "outlineStyle": "solid",
+              "outlineWidth": 2,
+              "outlineOffset": "2px",
+              "outlineContrast": 7.43,
+              "boxShadow": "none",
+              "hasIndicator": true,
+              "insideViewport": true
+            },
+            {
+              "element": "input#_r_3_",
+              "name": "input",
+              "focusVisible": true,
+              "indicatorOn": "sds-field__control",
+              "outlineStyle": "solid",
+              "outlineWidth": 2,
+              "outlineOffset": "2px",
+              "outlineContrast": 7.43,
+              "boxShadow": "none",
+              "hasIndicator": true,
+              "insideViewport": true
+            },
+            {
+              "element": "select#_r_4_",
+              "name": "SpainFrancePortugalItaly",
+              "focusVisible": true,
+              "indicatorOn": "sds-field__control",
+              "outlineStyle": "solid",
+              "outlineWidth": 2,
+              "outlineOffset": "2px",
+              "outlineContrast": 7.43,
+              "boxShadow": "none",
+              "hasIndicator": true,
+              "insideViewport": true
+            },
+            {
+              "element": "button",
+              "name": "Use suggestion",
+              "focusVisible": true,
+              "indicatorOn": "element",
+              "outlineStyle": "solid",
+              "outlineWidth": 2,
+              "outlineOffset": "2px",
+              "outlineContrast": 7.43,
+              "boxShadow": "none",
+              "hasIndicator": true,
+              "insideViewport": true
+            },
+            {
+              "element": "button",
+              "name": "Keep mine",
+              "focusVisible": true,
+              "indicatorOn": "element",
+              "outlineStyle": "solid",
+              "outlineWidth": 2,
+              "outlineOffset": "2px",
+              "outlineContrast": 7.43,
+              "boxShadow": "none",
+              "hasIndicator": true,
+              "insideViewport": true
+            },
+            {
+              "element": "button",
+              "name": "Continue to payment",
+              "focusVisible": true,
+              "indicatorOn": "element",
+              "outlineStyle": "solid",
+              "outlineWidth": 2,
+              "outlineOffset": "2px",
+              "outlineContrast": 7.43,
+              "boxShadow": "none",
+              "hasIndicator": true,
+              "insideViewport": true
+            }
+          ],
+          "failures": []
+        }
+      },
+      {
+        "id": "focus-C1-light",
+        "pass": true,
+        "summary": "C1 @1440 light: 9 Tab stops, 0 without a visible, in-viewport indicator or with outline contrast under 3:1 (lowest outline contrast 5.03)",
+        "data": {
+          "stops": [
+            {
+              "element": "div",
+              "name": "Candidate purchase orders",
+              "focusVisible": true,
+              "indicatorOn": "element",
+              "outlineStyle": "solid",
+              "outlineWidth": 2,
+              "outlineOffset": "2px",
+              "outlineContrast": 5.41,
+              "boxShadow": "none",
+              "hasIndicator": true,
+              "insideViewport": true
+            },
+            {
+              "element": "button",
+              "name": "Purchase order",
+              "focusVisible": true,
+              "indicatorOn": "element",
+              "outlineStyle": "solid",
+              "outlineWidth": 2,
+              "outlineOffset": "2px",
+              "outlineContrast": 5.03,
+              "boxShadow": "none",
+              "hasIndicator": true,
+              "insideViewport": true
+            },
+            {
+              "element": "button",
+              "name": "Supplier",
+              "focusVisible": true,
+              "indicatorOn": "element",
+              "outlineStyle": "solid",
+              "outlineWidth": 2,
+              "outlineOffset": "2px",
+              "outlineContrast": 5.03,
+              "boxShadow": "none",
+              "hasIndicator": true,
+              "insideViewport": true
+            },
+            {
+              "element": "button",
+              "name": "Amount",
+              "focusVisible": true,
+              "indicatorOn": "element",
+              "outlineStyle": "solid",
+              "outlineWidth": 2,
+              "outlineOffset": "2px",
+              "outlineContrast": 5.03,
+              "boxShadow": "none",
+              "hasIndicator": true,
+              "insideViewport": true
+            },
+            {
+              "element": "button",
+              "name": "Delivery date",
+              "focusVisible": true,
+              "indicatorOn": "element",
+              "outlineStyle": "solid",
+              "outlineWidth": 2,
+              "outlineOffset": "2px",
+              "outlineContrast": 5.03,
+              "boxShadow": "none",
+              "hasIndicator": true,
+              "insideViewport": true
+            },
+            {
+              "element": "input#_r_2_",
+              "name": "input",
+              "focusVisible": true,
+              "indicatorOn": "element",
+              "outlineStyle": "auto",
+              "outlineWidth": 1,
+              "outlineOffset": "2px",
+              "outlineContrast": 19.03,
+              "boxShadow": "none",
+              "hasIndicator": true,
+              "insideViewport": true
+            },
+            {
+              "element": "button",
+              "name": "Accept",
+              "focusVisible": true,
+              "indicatorOn": "element",
+              "outlineStyle": "solid",
+              "outlineWidth": 2,
+              "outlineOffset": "2px",
+              "outlineContrast": 5.85,
+              "boxShadow": "none",
+              "hasIndicator": true,
+              "insideViewport": true
+            },
+            {
+              "element": "button",
+              "name": "Dismiss",
+              "focusVisible": true,
+              "indicatorOn": "element",
+              "outlineStyle": "solid",
+              "outlineWidth": 2,
+              "outlineOffset": "2px",
+              "outlineContrast": 5.85,
+              "boxShadow": "none",
+              "hasIndicator": true,
+              "insideViewport": true
+            },
+            {
+              "element": "button",
+              "name": "Edit",
+              "focusVisible": true,
+              "indicatorOn": "element",
+              "outlineStyle": "solid",
+              "outlineWidth": 2,
+              "outlineOffset": "2px",
+              "outlineContrast": 5.85,
+              "boxShadow": "none",
+              "hasIndicator": true,
+              "insideViewport": true
+            }
+          ],
+          "failures": []
+        }
+      },
+      {
+        "id": "focus-C1-dark",
+        "pass": true,
+        "summary": "C1 @1440 dark: 9 Tab stops, 0 without a visible, in-viewport indicator or with outline contrast under 3:1 (lowest outline contrast 6.86)",
+        "data": {
+          "stops": [
+            {
+              "element": "div",
+              "name": "Candidate purchase orders",
+              "focusVisible": true,
+              "indicatorOn": "element",
+              "outlineStyle": "solid",
+              "outlineWidth": 2,
+              "outlineOffset": "2px",
+              "outlineContrast": 7.43,
+              "boxShadow": "none",
+              "hasIndicator": true,
+              "insideViewport": true
+            },
+            {
+              "element": "button",
+              "name": "Purchase order",
+              "focusVisible": true,
+              "indicatorOn": "element",
+              "outlineStyle": "solid",
+              "outlineWidth": 2,
+              "outlineOffset": "2px",
+              "outlineContrast": 7.85,
+              "boxShadow": "none",
+              "hasIndicator": true,
+              "insideViewport": true
+            },
+            {
+              "element": "button",
+              "name": "Supplier",
+              "focusVisible": true,
+              "indicatorOn": "element",
+              "outlineStyle": "solid",
+              "outlineWidth": 2,
+              "outlineOffset": "2px",
+              "outlineContrast": 7.85,
+              "boxShadow": "none",
+              "hasIndicator": true,
+              "insideViewport": true
+            },
+            {
+              "element": "button",
+              "name": "Amount",
+              "focusVisible": true,
+              "indicatorOn": "element",
+              "outlineStyle": "solid",
+              "outlineWidth": 2,
+              "outlineOffset": "2px",
+              "outlineContrast": 7.85,
+              "boxShadow": "none",
+              "hasIndicator": true,
+              "insideViewport": true
+            },
+            {
+              "element": "button",
+              "name": "Delivery date",
+              "focusVisible": true,
+              "indicatorOn": "element",
+              "outlineStyle": "solid",
+              "outlineWidth": 2,
+              "outlineOffset": "2px",
+              "outlineContrast": 7.85,
+              "boxShadow": "none",
+              "hasIndicator": true,
+              "insideViewport": true
+            },
+            {
+              "element": "input#_r_2_",
+              "name": "input",
+              "focusVisible": true,
+              "indicatorOn": "element",
+              "outlineStyle": "auto",
+              "outlineWidth": 1,
+              "outlineOffset": "2px",
+              "outlineContrast": 14.56,
+              "boxShadow": "none",
+              "hasIndicator": true,
+              "insideViewport": true
+            },
+            {
+              "element": "button",
+              "name": "Accept",
+              "focusVisible": true,
+              "indicatorOn": "element",
+              "outlineStyle": "solid",
+              "outlineWidth": 2,
+              "outlineOffset": "2px",
+              "outlineContrast": 6.86,
+              "boxShadow": "none",
+              "hasIndicator": true,
+              "insideViewport": true
+            },
+            {
+              "element": "button",
+              "name": "Dismiss",
+              "focusVisible": true,
+              "indicatorOn": "element",
+              "outlineStyle": "solid",
+              "outlineWidth": 2,
+              "outlineOffset": "2px",
+              "outlineContrast": 6.86,
+              "boxShadow": "none",
+              "hasIndicator": true,
+              "insideViewport": true
+            },
+            {
+              "element": "button",
+              "name": "Edit",
+              "focusVisible": true,
+              "indicatorOn": "element",
+              "outlineStyle": "solid",
+              "outlineWidth": 2,
+              "outlineOffset": "2px",
+              "outlineContrast": 6.86,
+              "boxShadow": "none",
+              "hasIndicator": true,
+              "insideViewport": true
+            }
+          ],
+          "failures": []
+        }
+      },
+      {
+        "id": "toast-live-region-and-duration",
+        "pass": true,
+        "summary": "C1 Accept: live region present before the toast (aria-live=polite, 0 toasts); after Accept it holds 1 toast with buttons [Undo, Dismiss]; 9.4 s later 1 toast(s) still there (default 8 s, 20 s with Undo)",
+        "data": {
+          "before": {
+            "live": "polite",
+            "toasts": 0,
+            "text": "",
+            "buttons": []
+          },
+          "after": {
+            "live": "polite",
+            "toasts": 1,
+            "text": "Invoice INV-2026-0412 matched to PO-4471.Undo",
+            "buttons": [
+              "Undo",
+              "Dismiss"
+            ]
+          },
+          "after9400ms": {
+            "live": "polite",
+            "toasts": 1,
+            "text": "Invoice INV-2026-0412 matched to PO-4471.Undo",
+            "buttons": [
+              "Undo",
+              "Dismiss"
+            ]
+          }
+        }
+      },
+      {
+        "id": "dialog-keyboard-dialog",
+        "pass": true,
+        "summary": "dialog: focus inside on open true; 16 Tab/Shift+Tab presses stay inside true; Escape closes true; focus back on \"Add note\" true",
+        "data": {
+          "focusInAtOpen": true,
+          "trapped": true,
+          "closed": true,
+          "focusReturned": true,
+          "opener": "Add note"
+        }
+      },
+      {
+        "id": "dialog-keyboard-alertdialog",
+        "pass": true,
+        "summary": "alertdialog: focus inside on open true; 16 Tab/Shift+Tab presses stay inside true; Escape closes true; focus back on \"Discard match\" true",
+        "data": {
+          "focusInAtOpen": true,
+          "trapped": true,
+          "closed": true,
+          "focusReturned": true,
+          "opener": "Discard match"
+        }
+      }
+    ],
+    "firstRun": {
+      "note": "First layout run, taken before the layout fixes, with the script as it was then. Three of the six failures were script measurement mistakes (focus indicator measured on the input instead of the control box, outline contrast measured against the button fill, toast checked on C2 which has no toast), fixed in the script afterwards; see docs/a11y-report.md.",
+      "recordedAt": "2026-11-21 (layout run 2)",
+      "total": 19,
+      "passed": 13,
+      "failed": 6,
+      "checks": [
+        {
+          "id": "C1-columns-1440",
+          "pass": true
+        },
+        {
+          "id": "C1-columns-1024",
+          "pass": false
+        },
+        {
+          "id": "C1-overflow-1440",
+          "pass": true
+        },
+        {
+          "id": "C1-overflow-1024",
+          "pass": true
+        },
+        {
+          "id": "C2-no-horizontal-overflow",
+          "pass": true
+        },
+        {
+          "id": "C2-no-clipped-evidence-tags",
+          "pass": true
+        },
+        {
+          "id": "C1-no-clipped-text-or-overflow",
+          "pass": true
+        },
+        {
+          "id": "C2-slot-height-change",
+          "pass": true
+        },
+        {
+          "id": "targets-C2@390-initial",
+          "pass": false
+        },
+        {
+          "id": "targets-C2@390-after",
+          "pass": false
+        },
+        {
+          "id": "targets-C1@1440-initial",
+          "pass": true
+        },
+        {
+          "id": "targets-C1@1440-after",
+          "pass": true
+        },
+        {
+          "id": "focus-C2-light",
+          "pass": false
+        },
+        {
+          "id": "focus-C2-dark",
+          "pass": false
+        },
+        {
+          "id": "focus-C1-light",
+          "pass": true
+        },
+        {
+          "id": "focus-C1-dark",
+          "pass": true
+        },
+        {
+          "id": "toast-live-region-and-duration",
+          "pass": false
+        },
+        {
+          "id": "dialog-keyboard-dialog",
+          "pass": true
+        },
+        {
+          "id": "dialog-keyboard-alertdialog",
+          "pass": true
+        }
+      ]
+    }
+  }
+}

@@ -112,6 +112,10 @@ const collectTargets = () => {
     // A visually hidden native checkbox/radio is activated through its label row: that row is the target.
     if (el instanceof HTMLInputElement && (el.type === "checkbox" || el.type === "radio")) {
       target = el.closest("label") ?? el;
+    } else if (el.closest(".sds-field__control")) {
+      // A text field or select sits inside a bordered control box. The box is the visible field, and
+      // TextField forwards a press anywhere in it to the input, so the box is the target.
+      target = el.closest(".sds-field__control");
     }
     if (seen.has(target)) continue;
     seen.add(target);
@@ -143,8 +147,17 @@ async function focusWalk(page, maxStops = 40) {
     const info = await page.evaluate(() => {
       const el = document.activeElement;
       if (!el || el === document.body) return { body: true };
-      const style = getComputedStyle(el);
-      const rect = el.getBoundingClientRect();
+      // Where the indicator is drawn: the element itself, or the control box around a text field or select
+      // (:focus-within), or the box drawn next to a visually hidden checkbox or radio.
+      const hasRing = (node) => {
+        if (!node) return false;
+        const cs = getComputedStyle(node);
+        return (cs.outlineStyle !== "none" && parseFloat(cs.outlineWidth) > 0) || cs.boxShadow !== "none";
+      };
+      const candidates = [el, el.closest(".sds-field__control"), el.nextElementSibling?.matches?.(".sds-choice__box") ? el.nextElementSibling : null];
+      const indicator = candidates.find(hasRing) ?? el;
+      const style = getComputedStyle(indicator);
+      const rect = indicator.getBoundingClientRect();
       const toRgba = (css) => {
         const canvas = document.createElement("canvas");
         canvas.width = canvas.height = 1;
@@ -163,7 +176,9 @@ async function focusWalk(page, maxStops = 40) {
       });
       // Effective background: composite ancestors' backgrounds over white.
       const chain = [];
-      for (let node = el; node; node = node.parentElement) chain.push(toRgba(getComputedStyle(node).backgroundColor));
+      // An offset ring is drawn on the surface around the element, so start from its parent.
+      const offset = parseFloat(style.outlineOffset) || 0;
+      for (let node = offset > 0 ? indicator.parentElement : indicator; node; node = node.parentElement) chain.push(toRgba(getComputedStyle(node).backgroundColor));
       let background = { r: 255, g: 255, b: 255, a: 1 };
       for (const layer of chain.reverse()) if (layer.a > 0) background = over(layer, background);
       const lum = ({ r, g, b }) => {
@@ -192,6 +207,7 @@ async function focusWalk(page, maxStops = 40) {
         element: `${el.tagName.toLowerCase()}${el.id ? `#${el.id}` : ""}`,
         name,
         focusVisible: el.matches(":focus-visible"),
+        indicatorOn: indicator === el ? "element" : indicator.className.split(" ")[0],
         outlineStyle: style.outlineStyle,
         outlineWidth,
         outlineOffset: style.outlineOffset,
@@ -199,7 +215,7 @@ async function focusWalk(page, maxStops = 40) {
         boxShadow: hasShadow ? style.boxShadow.slice(0, 80) : "none",
         hasIndicator: hasOutline || hasShadow,
         insideViewport,
-        key: `${el.tagName}|${rect.x}|${rect.y}`,
+        key: `${el.tagName}|${el.id}|${Math.round(el.getBoundingClientRect().x)}|${Math.round(el.getBoundingClientRect().y)}`,
       };
     });
     if (info.body) {
@@ -378,7 +394,7 @@ export async function runLayoutChecks({ browser, baseUrl, log = () => {} }) {
       targetSets.push({ screen: "C2 @390 (suggestion shown)", min: 44, targets: suggested });
       await page.getByRole("button", { name: "Use suggestion" }).click();
       await page.waitForTimeout(400);
-      targetSets.push({ screen: "C2 @390 (after Use suggestion: toast and undo)", min: 44, targets: await page.evaluate(collectTargets) });
+      targetSets.push({ screen: "C2 @390 (after Use suggestion: in-place Undo)", min: 44, targets: await page.evaluate(collectTargets) });
     } finally {
       await close();
     }
@@ -426,31 +442,36 @@ export async function runLayoutChecks({ browser, baseUrl, log = () => {} }) {
     }
   }
 
-  /* 7. Toast: live region exists before the toast, announces it, and outlives the default 8 s. */
+  /* 7. Toast (C1, Accept): the live region exists before the toast, announces it, and outlives the 8 s default. */
   {
-    const { page, close } = await openStory(browser, baseUrl, C2, { width: 390, height: 844 });
+    const { page, close } = await openStory(browser, baseUrl, C1, { width: 1440 });
     try {
-      const before = await page.evaluate(() => {
-        const region = document.querySelector('[aria-live]:not([aria-live="off"])');
-        return region ? { live: region.getAttribute("aria-live"), role: region.getAttribute("role"), toasts: region.children.length } : null;
-      });
-      await page.getByRole("button", { name: "Use suggestion" }).click();
+      const region = () =>
+        page.evaluate(() => {
+          const node = document.querySelector(".sds-toast-region");
+          if (!node) return null;
+          return {
+            live: node.getAttribute("aria-live"),
+            toasts: node.querySelectorAll(".sds-toast").length,
+            text: (node.textContent ?? "").trim().replace(/\s+/g, " ").slice(0, 120),
+            buttons: [...node.querySelectorAll("button")].map((b) => (b.textContent || b.getAttribute("aria-label") || "").trim()),
+          };
+        });
+      const before = await region();
+      await page.getByRole("button", { name: "Accept", exact: true }).click();
       await page.waitForTimeout(400);
-      const after = await page.evaluate(() => {
-        const region = document.querySelector('[aria-live]:not([aria-live="off"])');
-        return region ? { text: (region.textContent ?? "").trim().replace(/\s+/g, " ").slice(0, 120), buttons: [...region.querySelectorAll("button")].map((b) => (b.textContent || b.getAttribute("aria-label") || "").trim()) } : null;
-      });
+      const after = await region();
       await page.waitForTimeout(9000);
-      const stillThere = await page.evaluate(() => {
-        const region = document.querySelector('[aria-live]:not([aria-live="off"])');
-        return Boolean(region && region.textContent && region.textContent.trim().length > 0);
-      });
+      const later = await region();
+      const hasUndo = Boolean(after?.buttons.some((label) => /^undo$/i.test(label)));
       record({
         id: "toast-live-region-and-duration",
-        pass: Boolean(before && after && after.buttons.some((label) => /undo|desfazer|deshacer|annuler/i.test(label)) && stillThere),
-        summary: `region present before toast: ${Boolean(before)} (aria-live=${before?.live}); toast text appears inside it with an Undo button: ${Boolean(after && after.buttons.length)}; still visible 9.4 s after raising (default is 8 s without Undo, 20 s with Undo): ${stillThere}`,
-        data: { before, after, stillThereAfter9400ms: stillThere },
+        pass: Boolean(before && before.live === "polite" && before.toasts === 0 && after && after.toasts > 0 && hasUndo && later && later.toasts > 0),
+        summary: `C1 Accept: live region present before the toast (aria-live=${before?.live}, ${before?.toasts} toasts); after Accept it holds ${after?.toasts} toast with buttons [${after?.buttons.join(", ")}]; 9.4 s later ${later?.toasts} toast(s) still there (default 8 s, 20 s with Undo)`,
+        data: { before, after, after9400ms: later },
       });
+    } catch (error) {
+      record({ id: "toast-live-region-and-duration", pass: false, summary: `check could not run: ${String(error).split("\n")[0]}`, data: { error: String(error).slice(0, 400) } });
     } finally {
       await close();
     }
@@ -465,6 +486,12 @@ export async function runLayoutChecks({ browser, baseUrl, log = () => {} }) {
     try {
       const openerButton = opener ? page.getByRole("button", { name: opener }) : page.locator("#storybook-root button").first();
       const openerLabel = (await openerButton.textContent())?.trim() ?? "";
+      // The stories open the dialog in their play function. Close it first (Escape) so the check below
+      // starts from the same place a person would: dialog closed, focus on the opener.
+      if (await page.locator("[role=dialog], [role=alertdialog]").count()) {
+        await page.keyboard.press("Escape");
+        await page.waitForTimeout(400);
+      }
       await openerButton.focus();
       await openerButton.click();
       await page.waitForTimeout(300);
@@ -490,6 +517,8 @@ export async function runLayoutChecks({ browser, baseUrl, log = () => {} }) {
         summary: `${label}: focus inside on open ${focusInAtOpen}; 16 Tab/Shift+Tab presses stay inside ${trapped}; Escape closes ${closed}; focus back on "${openerLabel}" ${focusReturned}`,
         data: { focusInAtOpen, trapped, closed, focusReturned, opener: openerLabel },
       });
+    } catch (error) {
+      record({ id: `dialog-keyboard-${label}`, pass: false, summary: `check could not run: ${String(error).split("\n")[0]}`, data: { error: String(error).slice(0, 400) } });
     } finally {
       await close();
     }
