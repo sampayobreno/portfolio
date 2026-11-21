@@ -12,7 +12,7 @@ const purchaseOrder: SuggestionCandidate<string> = {
   value: "PO-4471",
   confidence: 0.92,
   evidence: [
-    { label: "Supplier", original: "Nordic Paper AB", suggested: "Nordic Paper AB" },
+    { label: "Supplier", original: "Nordvik Paper AB", suggested: "Nordvik Paper AB" },
     { label: "Amount", original: "€1,240.00", suggested: "€1,204.00" },
     { label: "Delivery date", suggested: "12 Nov 2026" },
   ],

@@ -79,8 +79,10 @@ function storyUrl(baseUrl, id, { locale, theme, args }) {
  * - `scrollTo`: scroll that element to the top of the viewport (less `scrollOffset`) and capture the viewport, which is
  *   what a person sees on the phone at that moment.
  * - `args`: story args set through the URL (simple values only).
+ * - `band`: { from, to, pad } selectors; captures the full-width band of the page from the top of `from` to the
+ *   bottom of `to` (`pad` px above, half of it below), for a tall screen where only one part tells the story.
  */
-async function shoot(browser, baseUrl, id, { width, height = 900, locale = "en", theme = "light", fullPage = true, selector, act, scrollTo, scrollOffset = 96, args } = {}) {
+async function shoot(browser, baseUrl, id, { width, height = 900, locale = "en", theme = "light", fullPage = true, selector, act, scrollTo, scrollOffset = 96, args, band } = {}) {
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: DPR, reducedMotion: "reduce", colorScheme: theme });
   try {
     const page = await context.newPage();
@@ -93,6 +95,14 @@ async function shoot(browser, baseUrl, id, { width, height = 900, locale = "en",
     await page.mouse.move(0, 0);
     await page.waitForTimeout(250);
     if (selector) return await page.locator(selector).first().screenshot({ animations: "disabled" });
+    if (band) {
+      const clip = await page.evaluate(({ from, to, pad }) => {
+        const top = document.querySelector(from).getBoundingClientRect().top + window.scrollY - pad;
+        const bottom = document.querySelector(to).getBoundingClientRect().bottom + window.scrollY + Math.round(pad / 2);
+        return { x: 0, y: Math.max(0, top), width: document.documentElement.clientWidth, height: bottom - Math.max(0, top) };
+      }, { pad: 24, ...band });
+      return await page.screenshot({ fullPage: true, clip, animations: "disabled" });
+    }
     if (scrollTo) {
       await page.locator(scrollTo).first().evaluate((element, offset) => {
         element.scrollIntoView({ block: "start" });
@@ -214,7 +224,8 @@ async function captureAll(browser, baseUrl) {
     const lowAside = await shot(C1("low-confidence"), { ...DESKTOP, selector: ".demo-invoice__aside .sds-suggestion" });
     await save(browser, slug, "d4-low-confidence", await board(browser, [{ png: lowAside, width: 380, frame: false }]), written);
     await save(browser, slug, "d4-none-amount-limit", await shot(C1("no-suggestion-amount-limit"), { ...DESKTOP, fullPage: false }), written);
-    await save(browser, slug, "d4-at-1024", await shot(C1("at-1024"), { width: 1024, height: 768, fullPage: true }), written);
+    // At 1024 only the seam matters: the candidate table, and the suggestion panel now below it.
+    await save(browser, slug, "d4-at-1024", await shot(C1("at-1024"), { width: 1024, height: 768, band: { from: ".demo-invoice__main > .demo-invoice__panel:nth-of-type(2)", to: ".demo-invoice__aside .sds-suggestion" } }), written);
   }
 
   // Case 2: Address Correction (screen M2, mobile 390).
