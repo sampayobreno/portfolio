@@ -124,6 +124,13 @@ describe("portfolio cases (three concept projects)", () => {
     }
   });
 
+  it("never claims authorship of code or scripts that Claude wrote", () => {
+    const text = strings(getPortfolioCases("en")).join("\n");
+    expect(text).not.toMatch(/my own measuring script/i);
+    expect(text).not.toMatch(/\b(I|my own)\b[^.]{0,40}\b(script|code|scenario)\b/);
+    expect(strings(getPortfolioCase("one-pattern-two-products").sections.accessibility).join("\n")).toContain("Three were mistakes in the measuring script.");
+  });
+
   it("states what AI did in case 3 factually and keeps human validation open", () => {
     const pattern = getPortfolioCase("one-pattern-two-products");
     const ai = strings(pattern.sections.ai).join("\n");

@@ -91,7 +91,7 @@ const cases = [
       problem:
         "In accounts payable, an invoice that cannot be matched to a purchase order stops the payment run. The clerk searches orders by supplier, amount and date, often across several tabs, and then has to judge whether the best candidate is close enough. The cost is not only time: a wrong match gets paid, and may only be found much later.",
       evidence: [
-        "This is a concept project, so there was no fieldwork and no client data. The framing is desk work: I wrote the scenario myself and designed against invented but realistic records: an invoice with a supplier, an amount, a date and a reference, and several candidate orders that differ in small ways.",
+        "This is a concept project, so there was no fieldwork and no client data. The framing is desk work: the scenario and its records are invented but realistic: an invoice with a supplier, an amount, a date and a reference, and several candidate orders that differ in small ways.",
         "Two policy lines were set before any layout, as design assumptions rather than numbers from a real team. Above €10,000 the system never suggests: a person always decides. Under 50 percent confidence it stays quiet; between 50 and 75 percent it shows the candidate with a warning. Nothing here has been tested with accounts payable staff. To be validated.",
       ],
       options:
@@ -139,8 +139,8 @@ const cases = [
         {
           src: img("invoice-exceptions", "d4-at-1024.webp"),
           width: 2048,
-          height: 2096,
-          alt: "The exception detail screen at 1024 px in one column: the invoice facts, the candidate orders table and, below them, the automatic suggestion panel with its evidence and actions.",
+          height: 1352,
+          alt: "The exception detail screen at 1024 px, in one column: the candidate purchase orders table with PO-4471 marked Automatic suggestion and, directly below it, the suggestion panel for PO-4471 from Nordvik Paper AB at 92 percent confidence, with its evidence and Accept, Dismiss and Edit.",
           caption: "At 1024 px the panel moves below the record. The first layout run caught it still in two columns.",
         },
       ],
@@ -291,8 +291,8 @@ const cases = [
         ["Where Figma and code diverge", "They cannot yet: the Figma library is pending, so code won by default. When it exists, its variables should come from tokens.json, not be drawn by hand, so that a divergence shows up as a diff."],
       ],
       accessibility: [
-        "Tested by script in headless Chrome: axe on every story in both themes, target sizes (44 by 44 px on mobile, 24 px or more on desktop), a visible focus ring on every Tab stop (lowest contrast 5.03:1), focus kept inside dialogs and returned to the opener, and a toast region that exists before the toast.",
-        "The first run failed six of nineteen checks. Three were real: the desktop demo stayed in two columns at 1024 px, and the mobile text inputs were 40 px tall inside 44 px boxes. Three were mistakes in my own measuring script. Review then found the Continue jump and a long dialog that opened scrolled to its bottom. All are fixed.",
+        "Tested by script in headless Chrome: axe on every story in both themes, target sizes (44 by 44 px on mobile, 24 px or more on desktop), a visible focus ring on every Tab stop in both demos (lowest contrast 5.03:1), focus kept inside dialogs and returned to the opener, and a toast region that exists before the toast.",
+        "The first run failed six of nineteen checks. Three were real: the desktop demo stayed in two columns at 1024 px, and the mobile text inputs were 40 px tall inside 44 px boxes. Three were mistakes in the measuring script. Review then found the Continue jump and a long dialog that opened scrolled to its bottom. All are fixed.",
         "Copy lives outside the components, in catalogs for English, Spanish, French and Portuguese, with amounts and dates formatted per locale. A pseudo-locale makes every string about 35 percent longer, so clipping shows before translation. At 390 and 320 px nothing overflows in 50 combinations. Native review of the translations: To be validated.",
       ],
       validation: [
@@ -366,7 +366,7 @@ const cases = [
         {
           code: "// Address Correction (mobile). The finance tool uses the same component with variant=\"card\".\n<Suggestion<Address>\n  variant=\"inline\"\n  state={s.state}            // one of the seven named states\n  suggestion={s.suggestion}\n  labels={copy.suggestion}\n  onAccept={(value) => { s.accept(value); onChange(value); }}\n  onDismiss={s.dismiss}\n  onUndo={() => {\n    const restored = s.undo();\n    if (restored !== undefined) onChange(restored);\n  }}\n/>",
           language: "tsx",
-          caption: "Excerpt, shortened, from src/demo/AddressStep.tsx.",
+          caption: "Excerpt, shortened and annotated, from src/demo/AddressStep.tsx.",
         },
         {
           src: img("one-pattern-two-products", "variants-card-inline.webp"),

@@ -29,7 +29,8 @@ function CaseFigure({ figure, number }) {
   if (figure.code) {
     return (
       <figure className={`${styles.figure} ${styles.codeFigure}`} data-reveal>
-        <pre className={styles.code} tabIndex={0} aria-label={`Code excerpt: ${figure.caption}`}><code data-language={figure.language}>{figure.code}</code></pre>
+        {/* A named region, so the label is announced and the scrollable excerpt is reachable by keyboard. */}
+        <pre className={styles.code} tabIndex={0} role="region" aria-label={`Code excerpt: ${figure.caption}`}><code data-language={figure.language}>{figure.code}</code></pre>
         <figcaption className={styles.caption}>{figure.caption}</figcaption>
       </figure>
     );

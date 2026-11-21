@@ -74,6 +74,8 @@ describe("CaseContent for the concept cases", () => {
     const code = container.querySelector("pre");
     expect(code).toHaveAttribute("tabindex", "0");
     expect(code.getAttribute("aria-label")).toMatch(/^Code excerpt/);
+    expect(code).toHaveAttribute("role", "region");
+    expect(within(container.querySelector("#decisions")).getByRole("region", { name: /^Code excerpt: Excerpt, shortened and annotated/ })).toBeInTheDocument();
     expect(within(container.querySelector("#problem")).getByRole("region", { name: /Figure 1, scrolls sideways/ })).toBeInTheDocument();
     // The validation list keeps human checks open.
     expect(within(container.querySelector("#validation")).getAllByText(/To be validated/).length).toBeGreaterThanOrEqual(2);
