@@ -1,6 +1,15 @@
 export const SUPPORTED_LANGS = ["en", "fr"];
 
-const HUBS = new Set(["/", "/work", "/labs", "/about", "/work/taskroom"]);
+// Routes that exist in both languages. The three case slugs mirror PORTFOLIO_CASE_SLUGS (a unit test keeps them
+// equal); they are repeated here so this client-side module does not import the case data.
+const HUBS = new Set([
+  "/",
+  "/work",
+  "/about",
+  "/work/invoice-exceptions",
+  "/work/address-correction",
+  "/work/one-pattern-two-products",
+]);
 
 function splitHash(pathname) {
   const [path, hash = ""] = pathname.split("#");
