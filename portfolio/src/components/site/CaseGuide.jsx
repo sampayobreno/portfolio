@@ -5,7 +5,8 @@ import styles from "./CasePage.module.css";
 
 // Reading guide for case studies: a side index on desktop and the TOC pill on mobile
 // (Sessions + TOC Pill references). Both mirror the section currently being read.
-export function CaseGuide({ sections, label, variant = "inline" }) {
+// `contentLang` marks the section labels when they are in another language than the page chrome.
+export function CaseGuide({ sections, label, variant = "inline", contentLang }) {
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState(false);
 
@@ -31,7 +32,7 @@ export function CaseGuide({ sections, label, variant = "inline" }) {
   const count = String(sections.length).padStart(2, "0");
   const current = sections[Math.max(0, active)];
   const list = (
-    <ol className={styles.guideList}>
+    <ol className={styles.guideList} lang={contentLang}>
       {sections.map((section, i) => (
         <li key={section.id}>
           <a href={`#${section.id}`} aria-current={i === active ? "true" : undefined} className={i === active ? styles.guideActive : undefined} onClick={() => setOpen(false)}>
@@ -52,7 +53,7 @@ export function CaseGuide({ sections, label, variant = "inline" }) {
         {open && <div className={styles.pillPanel} id="case-guide-panel">{list}</div>}
         <button type="button" className={styles.pill} aria-expanded={open} aria-controls="case-guide-panel" aria-label={`${label}: ${current.label}`} onClick={() => setOpen((value) => !value)}>
           <span className={styles.pillCount}>{String(active + 1).padStart(2, "0")} / {count}</span>
-          <span className={styles.pillLabel}>{current.label}</span>
+          <span className={styles.pillLabel} lang={contentLang}>{current.label}</span>
           <span className={styles.pillProgress} aria-hidden="true"><span style={{ transform: `scaleX(${(active + 1) / sections.length})` }} /></span>
         </button>
       </div>

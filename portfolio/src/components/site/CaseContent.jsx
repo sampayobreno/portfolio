@@ -64,7 +64,7 @@ export function CaseContent({ project, lang = "en" }) {
         </figure>
 
         <div className={`${styles.inner} ${styles.body}`}>
-          <CaseGuide sections={sections} label={fr ? "Sections du cas" : "Case sections"} />
+          <CaseGuide sections={sections} label={fr ? "Sections du cas" : "Case sections"} contentLang={contentLang} />
           <div className={styles.sections} lang={contentLang}>
             {sections.map(({ id, label }, i) => (
               <section key={id} id={id} className={styles.section} aria-labelledby={`${id}-title`}>

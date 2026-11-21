@@ -34,6 +34,11 @@ describe("CaseContent for the concept cases", () => {
     expect(within(next).getByRole("link", { name: /Invoice Exceptions/ })).toHaveAttribute("href", "/work/invoice-exceptions");
   });
 
+  it("does not mark the guide on the English page", () => {
+    const { container } = render(<CaseContent project={getPortfolioCase("address-correction", "en")} lang="en" />);
+    expect(container.querySelector("nav ol")).not.toHaveAttribute("lang");
+  });
+
   it("shows the French notice on /fr and keeps the case content in English", () => {
     const { container } = render(<CaseContent project={getPortfolioCase("address-correction", "fr")} lang="fr" />);
     expect(screen.getByText("Cette étude de cas est disponible en anglais.")).toBeInTheDocument();
@@ -43,5 +48,9 @@ describe("CaseContent for the concept cases", () => {
     expect(english).toContain("KEY DECISIONS");
     expect(english).toContain("E-commerce");
     expect(screen.getByText("Cette étude de cas est disponible en anglais.").closest("[lang]")).toBeNull();
+    // The side guide keeps its French accessible name, but its English section labels are marked.
+    const guideList = container.querySelector("nav ol");
+    expect(guideList).toHaveAttribute("lang", "en");
+    expect(guideList).toHaveTextContent("Problem");
   });
 });

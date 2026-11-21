@@ -16,7 +16,7 @@ export function WorkContent({ lang = "en" }) {
             <p className={styles.label} data-reveal style={{ "--d": 100 }}>{fr ? "PROJETS CHOISIS" : "SELECTED WORK"} · PRODUCT DESIGN</p>
             <div className={styles.introGrid} data-lines="x" style={{ "--ld": 100 }}>
               <h1 data-reveal="words" style={{ "--d": 200 }}><Words lines={fr ? ["Le travail,", "en pratique."] : ["Selected work,", "in practice."]} /></h1>
-              <p data-reveal style={{ "--d": 450 }}>{fr ? "Chaque projet suit le même fil : le problème, ce qui a été observé, les décisions et ce qui a changé." : "Each project follows the same thread: the problem, what was observed, the decisions and what changed."}</p>
+              <p data-reveal style={{ "--d": 450 }}>{fr ? "Trois projets conceptuels indépendants, aux données fictives, qui suivent le même fil : le problème, les options, les décisions et ce qui a été vérifié." : "Three independent concept projects with fictional data, following the same thread: the problem, the options, the decisions and what was checked."}</p>
             </div>
             <div className={styles.introFoot} data-lines="x-rev" data-reveal style={{ "--ld": 500, "--d": 600 }}><span>{labels.count(projects.length)}</span><span>{labels.tag}</span></div>
           </div>

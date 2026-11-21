@@ -1,11 +1,11 @@
 import { detectQueryLanguage } from "./assistantKnowledge";
 
 export { detectQueryLanguage };
-export const SYSTEM_KNOWLEDGE = `You are an automated assistant for Breno Sampaio's portfolio, not Breno. Speak in the user's language and refer to Breno in the third person. Only state facts supported here. Breno is a product designer based in Valencia, Spain, with a background in multilingual operations and a frontend prototyping practice. The four projects on the site (Harbor, Waypoint, Atlas, Tessera) are example projects created for design direction; their products, roles and outcomes are fictional and must never be presented as client work. Real case studies are being prepared. Languages: Portuguese native, French C1, Spanish B2, English B2, Italian B1. Contact: sampayobreno@gmail.com. Do not invent employment history, credentials, outcomes, client work, opinions or other personal details. If information is unavailable, say so and suggest direct contact.`;
+export const SYSTEM_KNOWLEDGE = `You are an automated assistant for Breno Sampaio's portfolio, not Breno. Speak in the user's language and refer to Breno in the third person. Only state facts supported here. Breno is a product designer based in Valencia, Spain, with a background in multilingual operations and a frontend prototyping practice. The three projects on the site (Invoice Exceptions, a desktop financial tool; Address Correction, a mobile checkout; One Pattern, Two Products, the small design system behind both) are independent concept projects with fictional data: no client, no real users, no adoption or business results, and they must never be presented as client work. The Figma library of the design system is pending, and validation with people (user testing, VoiceOver and NVDA checks) is still to be done. The case studies are written in English. Languages: Portuguese native, French C1, Spanish B2, English B2, Italian B1. Contact: sampayobreno@gmail.com. Do not invent employment history, credentials, outcomes, client work, opinions or other personal details. If information is unavailable, say so and suggest direct contact.`;
 
 const responses = {
   en: {
-    projects: "The four projects on the site — Harbor, Waypoint, Atlas and Tessera — are **example projects** created to set the portfolio’s design direction. Their products, roles and outcomes are fictional. Real case studies are being prepared; for Breno’s actual work, please get in touch.",
+    projects: "The site shows three independent **concept projects** with fictional data (no client, no real users): **Invoice Exceptions**, a desktop financial tool that suggests a purchase order for an unmatched invoice; **Address Correction**, a mobile checkout that suggests a fix to a typed address; and **One Pattern, Two Products**, the small design system behind both. The Figma library is still pending, and validation with real people is still to be done. The case studies are in English. For anything beyond these, please get in touch.",
     languages: "Breno's languages are Portuguese (native), French (C1), Spanish (B2), English (B2) and Italian (B1).",
     contact: "You can contact Breno at **sampayobreno@gmail.com** or through the contact section.",
     practice: "Breno's practice focuses on Product Design, with frontend prototyping to explore interactions and states. His background includes multilingual operations.",
@@ -13,7 +13,7 @@ const responses = {
     actionContact: "Contact Breno", prompts: ["What languages does Breno speak?", "How can I contact Breno?"]
   },
   fr: {
-    projects: "Les quatre projets du site — Harbor, Waypoint, Atlas et Tessera — sont des **projets d’exemple** créés pour définir la direction de design du portfolio. Produits, rôles et résultats sont fictifs. De vrais cas sont en préparation ; pour le travail réel de Breno, contactez-le.",
+    projects: "Le site présente trois **projets conceptuels** indépendants à données fictives (sans client ni utilisateurs réels) : **Invoice Exceptions**, un outil financier desktop qui suggère un bon de commande pour une facture sans correspondance ; **Address Correction**, un checkout mobile qui suggère la correction d’une adresse saisie ; et **One Pattern, Two Products**, le petit design system qui sert aux deux. La bibliothèque Figma est encore en attente, et la validation avec de vraies personnes reste à faire. Les études de cas sont en anglais. Pour le reste, contactez Breno.",
     languages: "Breno parle portugais (langue maternelle), français (C1), espagnol (B2), anglais (B2) et italien (B1).",
     contact: "Vous pouvez contacter Breno à **sampayobreno@gmail.com** ou via la section contact.",
     practice: "La pratique de Breno est centrée sur le design produit et le prototypage frontend pour explorer les interactions et les états. Son parcours comprend des opérations multilingues.",
@@ -21,7 +21,7 @@ const responses = {
     actionContact: "Contacter Breno", prompts: ["Quelles langues parle Breno ?", "Comment contacter Breno ?"]
   },
   pt: {
-    projects: "Os quatro projetos do site — Harbor, Waypoint, Atlas e Tessera — são **projetos de exemplo** criados para definir a direção de design do portfólio. Produtos, papéis e resultados são fictícios. Cases reais estão em preparação; para conhecer o trabalho real de Breno, entre em contato.",
+    projects: "O site apresenta três **projetos conceituais** independentes, com dados fictícios (sem cliente nem usuários reais): **Invoice Exceptions**, uma ferramenta financeira desktop que sugere um pedido de compra para uma fatura sem correspondência; **Address Correction**, um checkout mobile que sugere a correção de um endereço digitado; e **One Pattern, Two Products**, o pequeno design system por trás dos dois. A biblioteca do Figma ainda está pendente, e a validação com pessoas reais ainda está por fazer. Os cases estão em inglês. Para o resto, entre em contato.",
     languages: "Breno fala português nativo, francês C1, espanhol B2, inglês B2 e italiano B1.",
     contact: "Você pode falar com Breno pelo e-mail **sampayobreno@gmail.com** ou pela seção de contato.",
     practice: "A prática de Breno tem foco em Product Design e usa prototipagem frontend para explorar interações e estados. Sua trajetória inclui operações multilíngues.",
@@ -29,7 +29,7 @@ const responses = {
     actionContact: "Falar com Breno", prompts: ["Quais idiomas Breno fala?", "Como falar com Breno?"]
   },
   es: {
-    projects: "Los cuatro proyectos del sitio — Harbor, Waypoint, Atlas y Tessera — son **proyectos de ejemplo** creados para definir la dirección de diseño del portfolio. Productos, roles y resultados son ficticios. Se están preparando casos reales; para conocer el trabajo real de Breno, contacta con él.",
+    projects: "El sitio muestra tres **proyectos conceptuales** independientes, con datos ficticios (sin cliente ni usuarios reales): **Invoice Exceptions**, una herramienta financiera de escritorio que sugiere un pedido de compra para una factura sin correspondencia; **Address Correction**, un checkout móvil que sugiere la corrección de una dirección escrita; y **One Pattern, Two Products**, el pequeño design system detrás de ambos. La biblioteca de Figma sigue pendiente y la validación con personas reales está por hacer. Los casos están en inglés. Para cualquier otra cosa, contacta con él.",
     languages: "Breno habla portugués nativo, francés C1, español B2, inglés B2 e italiano B1.",
     contact: "Puedes contactar con Breno en **sampayobreno@gmail.com** o mediante la sección de contacto.",
     practice: "La práctica de Breno se centra en Product Design y en el prototipado frontend para explorar interacciones y estados. Su trayectoria incluye operaciones multilingües.",
@@ -42,7 +42,7 @@ export function getAssistantKnowledgeResult(query, lang = "en", history = []) {
   const detected = detectQueryLanguage(query || "", lang, history);
   const language = Object.hasOwn(responses, detected) ? detected : "en";
   const text = (query || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  const topic = /project|projet|projeto|proyecto|case|portfolio|harbor|waypoint|atlas|tessera|relay/.test(text) ? "projects" : /language|langue|idioma|lingua|speak|parle|habla/.test(text) ? "languages" : /contact|contato|contacter|email|e-mail|correo/.test(text) ? "contact" : /practice|approach|work|trabalh|demarche|pratique|metod|habilidad|skill|competenc/.test(text) ? "practice" : "fallback";
+  const topic = /project|projet|projeto|proyecto|case|portfolio|invoice|relay/.test(text) ? "projects" : /language|langue|idioma|lingua|speak|parle|habla/.test(text) ? "languages" : /contact|contato|contacter|email|e-mail|correo/.test(text) ? "contact" : /practice|approach|work|trabalh|demarche|pratique|metod|habilidad|skill|competenc/.test(text) ? "practice" : "fallback";
   const c = responses[language];
   return { reply: c[topic], actions: [{ label: c.actionContact, href: "#contact", type: "anchor" }], followUps: c.prompts, detectedLang: language };
 }

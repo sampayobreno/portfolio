@@ -103,10 +103,12 @@ describe("portfolio cases (three concept projects)", () => {
       expect(meta.title).toContain(getPortfolioCase(slug, "en").title);
       expect(meta.description).toBe(getPortfolioCase(slug, "en").summary);
       expect(meta.alternates.canonical).toBe(`/work/${slug}`);
-      // The French route holds the same English text: it points at the English page.
+      // The French route holds the same English text: one signal, the canonical is the English page,
+      // and the alternates are the same set as on the English route, so they never contradict.
       const fr = getCaseMetadata(slug, "fr");
       expect(fr.alternates.canonical).toBe(`/work/${slug}`);
-      expect(fr.robots.index).toBe(false);
+      expect(fr.alternates.languages).toEqual(meta.alternates.languages);
+      expect(fr.robots).toEqual({ index: true, follow: true });
     }
     expect(getCaseMetadata("harbor", "en")).toEqual({});
   });
@@ -115,6 +117,33 @@ describe("portfolio cases (three concept projects)", () => {
     const urls = sitemap().map((entry) => entry.url);
     for (const slug of SLUGS) expect(urls).toContain(`https://brenosampaio.vercel.app/work/${slug}`);
     expect(urls.some((url) => /harbor|waypoint|atlas|tessera/.test(url))).toBe(false);
+  });
+
+  it("counts the components as ten and never says eleven", () => {
+    for (const lang of ["en", "fr"]) {
+      const text = strings(getPortfolioCases(lang)).join("\n");
+      expect(text).not.toMatch(/eleven/i);
+    }
+    expect(strings(getPortfolioCase("one-pattern-two-products", "en")).join("\n")).toMatch(/ten React and TypeScript components/);
+  });
+
+  it("describes the checked numbers and the equal actions accurately", () => {
+    const text = strings(getPortfolioCase("invoice-exceptions", "en")).join("\n");
+    expect(text).toContain("across all 101 of the design system");
+    expect(text).not.toMatch(/stories that include this demo/);
+    expect(text).not.toMatch(/Accept, edit and dismiss are equal|Three equal actions/);
+    expect(text).toMatch(/Edit is a lighter action/);
+    expect(text).toMatch(/The pattern has seven states/);
+  });
+
+  it("does not imply fieldwork, and names tokens.json and the pending Figma library", () => {
+    const first = strings(getPortfolioCase("invoice-exceptions", "en")).join("\n");
+    expect(first).not.toMatch(/described publicly/);
+    expect(first).toMatch(/desk work/);
+    const third = strings(getPortfolioCase("one-pattern-two-products", "en")).join("\n");
+    expect(third).not.toMatch(/the two files/i);
+    expect(third).toMatch(/Figma library does not exist yet/);
+    expect(third).toMatch(/tokens\.json/);
   });
 
   it("describes the hub honestly in English and French", () => {

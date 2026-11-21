@@ -68,7 +68,7 @@ export function HomeContent({ lang = "en" }) {
           <div className={work.heading}>
             <div><p className={work.eyebrow} data-reveal><span className="eyebrow-num">{order(1)}</span> / {lang === "fr" ? "PROJETS CHOISIS" : "SELECTED WORK"}</p><h2 id="home-work-title" data-reveal="words"><Words lines={lang === "fr" ? ["Le travail,", "en pratique."] : ["Selected work,", "in practice."]} /></h2></div>
             <div data-reveal style={{ "--d": 250 }}>
-              <p>{lang === "fr" ? "Des produits complexes rendus clairs : le problème, les décisions et ce qui a changé." : "Complex products made clear: the problem, the decisions and what changed."}</p>
+              <p>{lang === "fr" ? "Des produits complexes rendus clairs : le problème, les options et les décisions." : "Complex products made clear: the problem, the options and the decisions."}</p>
               <Link href={`${prefix}/work`} className={work.all}><RollText>{lang === "fr" ? "Tous les projets" : "All work"}</RollText><span aria-hidden="true">↗</span></Link>
             </div>
           </div>

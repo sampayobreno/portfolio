@@ -56,20 +56,20 @@ const cases = [
       problem:
         "In accounts payable, an invoice that cannot be matched to a purchase order stops the payment run. The clerk searches orders by supplier, amount and date, often across several tabs, and then has to judge whether the best candidate is close enough. The cost is not only time: a wrong match is paid, and found later.",
       evidence:
-        "This is a concept project, so there was no fieldwork and no client data. The framing comes from the way invoice matching is described publicly, and from designing against invented but realistic records: an invoice with a supplier, an amount and a date, and several candidate orders that differ in small ways. Nothing here has been tested with accounts payable staff. To be validated.",
+        "This is a concept project, so there was no fieldwork and no client data. The framing is desk work: I wrote the scenario myself and designed against invented but realistic records: an invoice with a supplier, an amount and a date, and several candidate orders that differ in small ways. Nothing here has been tested with accounts payable staff. To be validated.",
       options:
         "Three ways to treat the unmatched invoice were compared: match silently above a confidence threshold, show a ranked list with no recommendation, or suggest one order and show the reasons. Silent matching takes the judgement away from the person. A bare list leaves all the work with them. One suggestion with its evidence keeps the decision human and still saves the search.",
       decisions: [
         ["One suggestion, with its evidence", "The most likely order is shown with the fields that agree and the ones that do not (supplier, amount, date, currency), so the clerk checks reasons rather than trusting a score."],
-        ["Accept, edit and dismiss are equal choices", "Dismissing is as easy as accepting, and editing opens the match instead of forcing a yes or a no. The label \u201cAutomatic suggestion\u201d is always visible."],
+        ["Dismissing is as easy as accepting", "Accept and Dismiss share the same weight and sit side by side. Edit is a lighter action next to them: it opens the match instead of forcing a yes or a no. The label \u201cAutomatic suggestion\u201d is always visible."],
         ["Every acceptance can be undone", "Accepting shows a toast with Undo that stays long enough to be used, and the change is announced to assistive technology."],
       ],
       solution:
-        "The exception detail screen: the invoice on one side, the suggested order and its evidence beside it, and the three actions below. It runs as a working demo built from the design system\u2019s own components (table, badges, radio, dialog, toast and the Suggestion pattern in its card variant), in seven states from loading to dismissed, in English, Spanish, French and Portuguese. At 1024 px it collapses to one column.",
+        "The exception detail screen: the invoice on one side, the suggested order and its evidence beside it, and the three actions below (Accept and Dismiss carry the same weight; Edit is a lighter action beside them). It runs as a working demo built from the design system\u2019s own components (table, badges, radio, dialog, toast and the Suggestion pattern in its card variant). The pattern has seven states, from loading to dismissed, and the demo works in English, Spanish, French and Portuguese. At 1024 px it collapses to one column.",
       outcomes:
-        "No business result is claimed: there are no users and no real invoices. What exists, and was checked by script: a working demo on fictional data, zero axe violations across the design system\u2019s Storybook stories that include this demo (224 runs), and every layout check at 1440 and 1024 px passing. Usability with accounts payable staff: To be validated. Screen reader behaviour in VoiceOver and NVDA: To be validated.",
+        "No business result is claimed: there are no users and no real invoices. What exists, and was checked by script: a working demo on fictional data, zero axe violations across all 101 of the design system\u2019s Storybook stories, this demo among them (224 runs: both themes, plus hover), and every layout check at 1440 and 1024 px passing. Usability with accounts payable staff: To be validated. Screen reader behaviour in VoiceOver and NVDA: To be validated.",
       reflection:
-        "The hardest decision was the dismiss action. Making acceptance the loud default would have been easy and would have looked faster. Three equal actions cost a little speed and keep the pattern honest. With people available, the first thing to test is whether clerks read the evidence or just press Accept.",
+        "The hardest decision was the dismiss action. Making acceptance the loud default would have been easy and would have looked faster. Giving Dismiss the same weight as Accept costs a little speed and keeps the pattern honest. With people available, the first thing to test is whether clerks read the evidence or just press Accept.",
     },
   },
   {
@@ -119,7 +119,7 @@ const cases = [
     mock: "tokens",
     status: "concept",
     summary:
-      "Both products rely on the same behaviour: an automatic suggestion that a person confirms. Instead of building it twice, it became a design system: tokens, eleven React and TypeScript components, Storybook and the Suggestion pattern with six rules.",
+      "Both products rely on the same behaviour: an automatic suggestion that a person confirms. Instead of building it twice, it became a design system: tokens, ten React and TypeScript components (the Suggestion pattern is the tenth), Storybook and six rules for the pattern.",
     snapshot: [
       ["Product", "Design system and pattern"],
       ["Role", "Design system, design engineering"],
@@ -134,12 +134,12 @@ const cases = [
       options:
         "Three structures were considered: copy the pattern into each product, one component per variant (inline and card), or one component with a variant and an explicit state. Copying lets the products drift. Two components duplicate the rules. One component with a variant and seven named states (loading, suggested, low confidence, accepted, dismissed, error, none) keeps the rules in one place, at the price of a larger API.",
       decisions: [
-        ["Tokens come first", "Colour, type, space and radius live in one tokens.json that is turned into CSS by a script. Figma library: pending. The two files are meant to share the same source, but only the code side exists today."],
+        ["Tokens come first", "Colour, type, space and radius live in one tokens.json that is turned into CSS by a script. Figma library: pending. The plan is for the Figma variables to be pushed from this same tokens.json, but the Figma library does not exist yet, so only the tokens.json to CSS side is built."],
         ["Six rules, enforced in the component", "Never applied alone; always show why; dismissing is as easy as accepting; accepting can be undone; no suggestion is a normal state; an honest \u201cAutomatic suggestion\u201d label. Each rule is tied to a test."],
         ["Accessibility is a gate, not a note", "Dialog traps and returns focus, toasts are announced from a live region that already exists, status never relies on colour alone, and targets are 24 px or more (44 px on mobile)."],
       ],
       solution:
-        "A pipeline from tokens.json to CSS, eleven React and TypeScript components, the Suggestion pattern and its stories, two demos built on top (Invoice Exceptions and Address Correction), a pseudo-localisation story and an accessibility report that can be re-run with one command.",
+        "A pipeline from tokens.json to CSS, ten React and TypeScript components (the Suggestion pattern is the tenth) with their stories, two demos built on top (Invoice Exceptions and Address Correction), a pseudo-localisation story and an accessibility report that can be re-run with one command.",
       outcomes:
         "No adoption is claimed: this is a system for two concept products, not a published library. The tests, the story count and the scan results above are the measured part. The five-person test, keyboard walk-through by a person, and VoiceOver and NVDA checks: To be validated. The Figma library: pending.",
       reflection:
@@ -169,8 +169,9 @@ export function getCaseMetadata(slug, lang = "en") {
     description: item.summary,
   };
   if (lang === "fr") {
-    // The French route renders the same English text: it defers to the English page.
-    return { ...metadata, robots: { index: false, follow: true }, alternates: { canonical: `/work/${slug}`, languages: { "en-CA": `/work/${slug}` } } };
+    // The French route renders the same English text: one signal only, the canonical points at the English page.
+    // Alternates mirror the English route, so en and fr never contradict each other.
+    return { ...metadata, robots: { index: true, follow: true }, alternates: { canonical: `/work/${slug}`, languages: { "en-CA": `/work/${slug}`, "fr-CA": `/fr/work/${slug}` } } };
   }
   return { ...metadata, robots: { index: true, follow: true }, alternates: { canonical: `/work/${slug}`, languages: { "en-CA": `/work/${slug}`, "fr-CA": `/fr/work/${slug}` } } };
 }

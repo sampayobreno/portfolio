@@ -6,6 +6,20 @@ import {
   SYSTEM_KNOWLEDGE
 } from "../../src/lib/assistantKnowledge";
 
+describe("assistantKnowledge describes the three concept projects", () => {
+  it("lists them in SYSTEM_KNOWLEDGE and in the curated work answer of every language, without the retired examples", () => {
+    expect(SYSTEM_KNOWLEDGE).toContain("Invoice Exceptions");
+    expect(SYSTEM_KNOWLEDGE).toContain("Figma library is still pending");
+    expect(SYSTEM_KNOWLEDGE).not.toMatch(/Harbor|Waypoint|Atlas|Tessera|EXAMPLE projects/);
+    for (const [query, lang] of [["tell me about your projects", "en"], ["parle-moi de tes projets", "fr"], ["fala dos teus projetos", "pt"], ["háblame de tus proyectos", "es"]]) {
+      const answer = getCuratedAssistantResponse(query, lang);
+      const text = JSON.stringify(answer);
+      expect(text, lang).toContain("Invoice Exceptions");
+      expect(text, lang).not.toMatch(/Harbor|Waypoint|Atlas|Tessera|projets d.exemple|projetos de exemplo|proyectos de ejemplo|example projects/i);
+    }
+  });
+});
+
 describe("assistantKnowledge base and intelligence", () => {
   it("includes rich theoretical foundations in SYSTEM_KNOWLEDGE", () => {
     expect(SYSTEM_KNOWLEDGE).toContain("STEVE JOBS & APPLE HIG");
