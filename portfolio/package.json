@@ -12,6 +12,7 @@
     "test:unit:watch": "node node_modules/vitest/vitest.mjs",
     "test:e2e": "env -u NO_COLOR node node_modules/@playwright/test/cli.js test tests/e2e/navigation.spec.js",
     "test:a11y": "env -u NO_COLOR node node_modules/@playwright/test/cli.js test tests/e2e/accessibility.spec.js",
+    "test:a11y:cases": "env -u NO_COLOR node node_modules/@playwright/test/cli.js test tests/e2e/case-pages-a11y.spec.js",
     "test:visual": "env -u NO_COLOR node node_modules/@playwright/test/cli.js test tests/e2e/visual-capture.spec.js"
   },
   "dependencies": {

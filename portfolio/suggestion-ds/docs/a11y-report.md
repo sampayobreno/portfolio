@@ -120,7 +120,7 @@ Also corrected in the script: the focus ring contrast of the primary button was 
 - **C1 uses compact density**, so its smallest targets are 32 px tall, above the 24 px WCAG 2.2 minimum (2.5.8) and below 44 px. The 44 px requirement was applied to C2 (mobile), as in the brief.
 - **Focus ring contrast** is computed against the composited background colours of the element's ancestors over white. It ignores images or gradients behind the ring (there are none in these stories).
 - **Hover** was audited on 11 representative stories, not all 101.
-- **Pages that host the demos** (the portfolio case pages) have not been audited. Only Storybook stories were.
+- **Portfolio case pages** were scanned separately from the stories: axe with the WCAG 2.0, 2.1 and 2.2 A and AA tags over `/work/<slug>` and `/fr/work/<slug>` for the three cases, at 1280 and 390 px, in the light and dark theme (24 runs, 0 violations; `portfolio/tests/e2e/case-pages-a11y.spec.js`). Those pages show screenshots of the demos, not the running demos, and the same limits as above apply.
 - **Screen readers, human keyboard walk-through and the 5-person test**: not done.
 
 ## Reproduce
