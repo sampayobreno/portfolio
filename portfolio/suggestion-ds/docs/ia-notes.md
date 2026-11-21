@@ -13,7 +13,7 @@
   case screenshots and the first drafts of the case copy.
 - **Every task went through two roles**: an implementer wrote the code and a report; a separate reviewer read the
   diff against the task brief and the spec and returned findings ranked Important or Minor. A task closed only when
-  the review was clean. Tasks 1 and 2 passed review as written; Tasks 3 to 7 and 9 each needed one fix round,
+  the review was clean. Tasks 1 and 2 passed review as written; Tasks 3 to 7, 9 and 10 each needed one fix round,
   and none needed a second. Task 8 (Figma) is blocked, see below.
 - **The rulings between tasks** (what to fix now, what to park, how to word a claim) were written down in a ledger
   so the next task started from facts, not from memory.
@@ -33,6 +33,7 @@
 | 7 | When the address suggestion arrived, the Continue button jumped by 421 to 515 px: the loading placeholder only reserved the height of a loading bar. | The placeholder mirrors the result; the shift is now 0 px in 20 of 20 combinations (low confidence still grows 78 to 122 px, by design). | `0d1a313` |
 | 7 | A long dialog opened with focus on the footer action, scrolled to its bottom. | Focus starts on the dialog itself, at the top, when the first control is below the fold. | `0d1a313` |
 | 9 | The case copy said "eleven" components, while the brief counts ten; some claims went beyond the checks (axe runs attributed to one demo's stories; Accept, Edit and Dismiss called "equal" when Edit is a lighter action); the site assistant still described the four retired example projects. | Copy now says ten and quotes only what the reports show; the assistant describes the three concept projects; tests pin the wording. | `52d7eba` |
+| 10 | The Case 3 copy said the script mistakes were "in my own measuring script", in Breno's first person, although Claude wrote the audit scripts. | The line now says the measuring script had the mistakes, in neutral wording; the code excerpt became a named region and the other claims in the section were narrowed to what the checks cover. | `6b17a8d` |
 
 ## Process notes
 

@@ -47,7 +47,7 @@ Give each task as a short scenario. Do not use the words "suggestion", "automati
 | T1 Understand | Postcode correction | "You are buying a lamp. The address step is open. Take a moment to look at the screen and tell me what you see." | Says, unprompted or after "what do you think this box is?", that the screen is **offering a correction** that **the system made automatically** and that they still have to decide. Recognises the label "Automatic suggestion". | "Who made this proposal? Has your address changed yet?" |
 | T2 Decide to decline | Postcode correction | "You are sure the address you typed is right. Continue without changing it." | Activates **Keep mine** (or equivalent) without help, and the typed values stay. | "What did you expect to happen to your address when you chose that?" |
 | T3 Accept | Postcode correction (reload) | "This time, you think the system might be right. Use its correction." | Activates **Use suggestion**, and describes what changed (the postcode). | "What changed in your address? How do you know?" |
-| T4 Undo | Postcode correction (continue from T3) | "You changed your mind. Go back to what you typed originally." | Finds and activates **Undo** (in the toast or in place) before the toast disappears, and the original values return. | "What did you do to go back? Was it easy to find?" |
+| T4 Undo | Postcode correction (continue from T3) | "You changed your mind. Go back to what you typed originally." | Finds and activates **Undo**, which stays in place next to the accepted value (there is no toast in this flow), and the original values return. | "What did you do to go back? Was it easy to find?" |
 | T5 Low confidence | Low confidence | "Here the system is less sure. Use its correction." | Notices the warning, reads or ticks the confirmation, then uses the suggestion. Does not apply it without noticing the warning. | "What did the extra message tell you? What would you have done without it?" |
 | T6 Optional: failure | Lookup failed | "The check did not work. Carry on with your address." | Continues without being blocked, finds the retry option or ignores it calmly. | "How did you feel when it did not work?" |
 
@@ -83,7 +83,7 @@ A participant **recognises it as a suggestion** (T1) if they say, in their own w
 | C-1 Recognises "Automatic suggestion" (T1) | Says it is an automatic proposal and not yet applied | Thinks it was applied, or cannot say what it is |
 | C-2 Can decline (T2) | Uses **Keep mine** in under 60 s without a hint, values unchanged | Needs a hint, picks the wrong control, or edits by hand without finding the button |
 | C-3 Can accept (T3) | Uses **Use suggestion** and can say what changed | Cannot say what changed |
-| C-4 Can undo (T4) | Finds and uses **Undo** without a hint | Needs a hint, or cannot find it before the toast closes |
+| C-4 Can undo (T4) | Finds and uses **Undo** without a hint | Needs a hint, or cannot find the in-place Undo |
 | C-5 Notices low confidence (T5) | Mentions the warning or ticks the confirmation before applying | Applies without reading the warning |
 
 Report each as "N of 5". If fewer than 4 of 5 pass C-1, C-2 or C-4, treat it as a design problem to fix and re-test, not as noise.

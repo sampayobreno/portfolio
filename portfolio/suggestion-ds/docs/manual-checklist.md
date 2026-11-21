@@ -1,6 +1,6 @@
 # Manual accessibility checklist: keyboard and screen reader
 
-Status: **nothing in this file has been validated by a person yet.** Every item is `[ ] To be validated`. The automated report in [`a11y-report.md`](./a11y-report.md) does not replace it: axe finds roughly a third of WCAG problems, and it cannot judge focus order, announcement quality or whether a flow makes sense. Do not copy a result from here into a case page until a person has filled in the Result and Notes columns.
+Status: **nothing in this file has been validated by a person yet.** Every item is `[ ] To be validated`. The automated report in [`a11y-report.md`](./a11y-report.md) does not replace it: automated checks find only a minority of WCAG problems, and they cannot judge focus order, announcement quality or whether a flow makes sense. Do not copy a result from here into a case page until a person has filled in the Result and Notes columns.
 
 Target: WCAG 2.1 AA minimum, 2.2 AA where possible.
 

@@ -10,11 +10,11 @@ This report is **automated only**. It does not say the Suggestion DS "conforms t
 | --- | --- | --- |
 | axe-core violations (WCAG 2.0, 2.1, 2.2 A and AA, colour contrast and target size included) | **0** found | **0** remaining |
 | axe runs | 234 runs (106 stories x 2 themes, plus 22 hover runs) | 224 runs (101 stories x 2 themes, plus 22 hover runs) |
-| Layout, target-size, focus and keyboard checks | **6 of 19 failed**, 13 passed | **0 of 20 failed**, 20 passed (one check added in fix round 1) |
+| Layout, target-size, focus and keyboard checks | **6 of 19 failed**, 13 passed | **0 of 20 failed**, 20 passed (one check added after review) |
 
 axe: **0 found, 0 fixed, 0 remaining.** An honest zero. The negative control below shows the scan does detect problems when they exist.
 
-Layout checks: 6 failed in the first run. Three were real product findings, now fixed. Three were mistakes in my measuring script, now corrected (details below). **Real findings: 3 found, 3 fixed, 0 remaining.** Review then added three more, all fixed in fix round 1 (below): the C2 slot jump (421 to 515 px, now 0 px), Dialog long content opening mid-dialog, and a readiness gate that let a failing story be scanned as clean.
+Layout checks: 6 failed in the first run. Three were real product findings, now fixed. Three were mistakes in the measuring script, now corrected (details below). **Real findings: 3 found, 3 fixed, 0 remaining.** Review then added three more, all fixed after review (below): the C2 slot jump (421 to 515 px, now 0 px), Dialog long content opening mid-dialog, and a readiness gate that let a failing story be scanned as clean.
 
 The final story count is 101, not 106, because the five fake "Hover" stories were removed (see "Carried minors").
 
@@ -34,7 +34,7 @@ The final story count is 101, not 106, because the five fake "Hover" stories wer
 - axe, with the report's tags, flags a `#bbb` paragraph on white (`color-contrast`) and an unnamed button (`button-name`), and stays quiet on a clean page.
 - The readiness gate that every story passes before it is scanned (`waitForStoryReady`) rejects a story that reports a render phase `errored` or `aborted` or a thrown play function on Storybook's channel, a story with an empty root, and a visible Storybook error display, and accepts a clean one.
 
-Last run: 10 passed, 0 failed. The gate was also checked against a real Storybook story whose play function throws (temporary, not committed): the pre-fix logic scanned it and logged it clean; the fixed script logs it as an error and exits 1 (see "Fix round 1").
+Last run: 10 passed, 0 failed. The gate was also checked against a real Storybook story whose play function throws (temporary, not committed): the pre-fix logic scanned it and logged it clean; the fixed script logs it as an error and exits 1 (see "Fixes after review").
 
 ## axe results
 
@@ -47,7 +47,7 @@ axe returns "incomplete" for what it cannot decide. They are not violations, and
 | Rule | Count | Where | What it is | Verdict |
 | --- | --- | --- | --- | --- |
 | `bypass` | 156 story runs | Almost every story | The rule asks for a skip link, a heading or a landmark on a *page*. A story is an isolated component in an iframe, so there is no page to bypass. | Out of scope for component stories. The pages that host the demos need their own check (not done here). |
-| `color-contrast` | 2 story runs | `Components / Dialog / LongContent`, light and dark: the dialog title | axe returns no reason for this text inside the scrolling dialog panel. In the first run the same story had one incomplete on the first paragraph, which was scrolled out of view; since fix round 1 the dialog opens at the top and the title is in view, and axe still cannot resolve this one node. | Not a violation. I computed the contrast from the rendered colours: text `rgb(29, 29, 26)` on `rgb(255, 255, 255)` = **16.90:1** (light); `rgb(246, 246, 244)` on `rgb(29, 29, 26)` = **15.61:1** (dark). Same tokens as the dialogs axe did evaluate. |
+| `color-contrast` | 2 story runs | `Components / Dialog / LongContent`, light and dark: the dialog title | axe returns no reason for this text inside the scrolling dialog panel. In the first run the same story had one incomplete on the first paragraph, which was scrolled out of view; since the review fix the dialog opens at the top and the title is in view, and axe still cannot resolve this one node. | Not a violation. Contrast computed from the rendered colours: text `rgb(29, 29, 26)` on `rgb(255, 255, 255)` = **16.90:1** (light); `rgb(246, 246, 244)` on `rgb(29, 29, 26)` = **15.61:1** (dark). Same tokens as the dialogs axe did evaluate. |
 
 ## Layout, target-size, focus and keyboard checks (final run)
 
@@ -65,12 +65,12 @@ All measured in the same headless Chrome. Results are in `a11y-report.json` unde
 | C1 target sizes at 1440 (24x24 required), before and after Accept (toast and Undo showing) | Pass. 11 targets, then 8. Smallest are the compact table sort buttons, 32 px tall (compact density is 32 px). |
 | Focus indicator on every Tab stop, C2 at 390 and C1 at 1440, light and dark | Pass. 7 and 9 stops, each with a visible ring inside the viewport. Lowest ring contrast against the surrounding surface: 5.03:1 (light), 6.86:1 (dark). The requirement is 3:1. |
 | Toast: live region exists before the toast, announces it, outlasts the 8 s default (C1, Accept) | Pass. Region `aria-live="polite"` with 0 toasts before, 1 toast with `Undo` and `Dismiss` after, and still there 9.4 s later. This confirms the region and the timing in the DOM. It does not confirm what a screen reader says. |
-| Dialog with long content (`Dialog / LongContent`, panel scrolls): focus starts on the dialog itself, panel at the top, title in view, one Tab moves into a control | Pass after fix round 1 (see below). Before it, focus started on the footer action at the bottom and the panel opened scrolled. |
+| Dialog with long content (`Dialog / LongContent`, panel scrolls): focus starts on the dialog itself, panel at the top, title in view, one Tab moves into a control | Pass after the review fix (see below). Before it, focus started on the footer action at the bottom and the panel opened scrolled. |
 | Dialog keyboard: focus inside on open, 16 Tab and Shift+Tab presses stay inside, Esc closes, focus returns to the opener (Default dialog and Destructive alert dialog) | Pass for both. This is an automated key-press check in Chrome. It does not replace a person walking through it (see K10 to K13 in the manual checklist). |
 
 ### The suggestion slot in C2: loading to result
 
-Asserted since fix round 1: when the suggestion arrives, the content below it (country field, Continue) must not move by more than 4 px. The loading placeholder now mirrors the result, so the slot is as tall while loading as it is with the answer. Heights are read from the same address, as soon as the placeholder is on screen and again once the result is in.
+Asserted since review: when the suggestion arrives, the content below it (country field, Continue) must not move by more than 4 px. The loading placeholder now mirrors the result, so the slot is as tall while loading as it is with the answer. Heights are read from the same address, as soon as the placeholder is on screen and again once the result is in.
 
 | Story | Width | en | es | fr | pt | pseudo |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -81,7 +81,7 @@ Asserted since fix round 1: when the suggestion arrives, the content below it (c
 
 Shift loading to suggested: **0 px in all 20 combinations** (budget 4 px). Before the fix the same placeholder was 128 px and the result 549 to 643 px tall, so Continue jumped 421 to 515 px (first-run measurement, postcode correction).
 
-**Residual, by design:** loading to low confidence grows by **78 to 122 px** (en at 390: 549 to 647, +98). That state adds a warning box and a confirmation checkbox the placeholder cannot know about; reserving them for every result would leave a blank gap of the same size in the usual case. Loading to none or error collapses upward (not measured as a shift). Open point for the controller if a different trade-off is wanted.
+**Residual, by design:** loading to low confidence grows by **78 to 122 px** (en at 390: 549 to 647, +98). That state adds a warning box and a confirmation checkbox the placeholder cannot know about; reserving them for every result would leave a blank gap of the same size in the usual case. Loading to none or error collapses upward (not measured as a shift). Known limitation: a different trade-off (reserving the larger height always) would leave a gap in the usual case.
 
 ## First run: what failed and what was done
 
@@ -90,7 +90,7 @@ First layout run (before fixes): 13 passed, 6 failed.
 | # | Check | What was measured | Real or script? | Fix | Commit |
 | --- | --- | --- | --- | --- | --- |
 | 1 | C1 at 1024 has one column | The aside sat next to the main content (main bottom 741 px, aside top 154 px): two columns. The container query started at 60 rem, and the demo container at a 1024 px viewport is 976 px, which is above 60 rem. | **Real** | `InvoiceMatch.css`: breakpoint moved to 64 rem. One column at 1024, two columns from a 1072 px viewport. Test updated. | `b0f6914` |
-| 2 | C2 target sizes at 390, suggestion shown | Three text inputs measured 324x40, 94x40, 180x40 and the select 356x42, against 44 required. The visible field box is 44 px, but the input inside it was 40 px tall. | **Real** | `TextField.tsx`: a press anywhere in the control box (padding, prefix, suffix) focuses the input, so the target is the whole 44 px box. Two tests added. The select's native control fills its box minus the 1 px border (42 px inside a 44 px box); I measure the box for fields and selects, see "Caveats". | `b0f6914` |
+| 2 | C2 target sizes at 390, suggestion shown | Three text inputs measured 324x40, 94x40, 180x40 and the select 356x42, against 44 required. The visible field box is 44 px, but the input inside it was 40 px tall. | **Real** | `TextField.tsx`: a press anywhere in the control box (padding, prefix, suffix) focuses the input, so the target is the whole 44 px box. Two tests added. The select's native control fills its box minus the 1 px border (42 px inside a 44 px box); the script measures the box for fields and selects, see "Caveats". | `b0f6914` |
 | 3 | Same, after Use suggestion | Same four controls. | **Real** (same cause) | Same fix. | `b0f6914` |
 | 4 | Focus indicator, C2 light | 5 of 7 stops reported "no indicator". The script read the outline on the `<input>`, which has none by design. The ring is drawn on the surrounding control box (`:focus-within`), and on the box next to a hidden checkbox. | **Script mistake** | Script now looks for the ring on the element, its control box, or the choice box. | script |
 | 5 | Focus indicator, C2 dark | Same. | **Script mistake** | Same. | script |
@@ -98,7 +98,7 @@ First layout run (before fixes): 13 passed, 6 failed.
 
 Also corrected in the script: the focus ring contrast of the primary button was measured against the button's own fill (1.00:1) although the ring is offset 2 px onto the surrounding surface. It is now measured against the surface the ring is drawn on (5.41:1 light, 7.43:1 dark for the same button). This was a measuring error, not a product problem.
 
-## Fix round 1 (review findings)
+## Fixes after review
 
 | Finding | What was wrong | Fix | Evidence |
 | --- | --- | --- | --- |
@@ -108,7 +108,7 @@ Also corrected in the script: the focus ring contrast of the primary button was 
 | I3 slot jump | The slot reserved only the loading height (128 px), so Continue jumped 421 to 515 px when the suggestion arrived. | The Suggestion's loading placeholder mirrors the result: it reuses the result's own row classes (value, heading, evidence rows, actions) so spacing, borders and the narrow layout are the result's; the real, translated action labels are laid out invisibly (disabled, see-through buttons) so they wrap as the result's will; an invisible copy of the next status message (icon included) keeps that row as tall; `loadingShape` (`valueLines`, `evidenceRows`, `evidenceLines`) and `loadingPreview` (a stand-in for the value, laid out invisibly) let the host say what to expect. C2 passes four evidence rows and the typed address as the preview. | Measured above: 0 px in 20 of 20 combinations. 5 new unit tests for the placeholder (and the reduced-motion CSS test now covers its bars, buttons and ghost). The slot comment and the Loading story are updated. |
 | M1 negative control | A clean zero from axe had no runnable proof that the scan can fail. | `npm run a11y -- --self-test` (see above). | 10 of 10 pass. |
 
-## Carried minors (from the Task 2 review)
+## Carried minors (from an earlier review)
 
 - **Hover stories removed.** Five stories (Button, TextField, Select, Checkbox, Radio) used `userEvent.hover`, which does not apply `:hover`, so they showed nothing. They are deleted rather than faked, with a comment in each stories file. Hover is plain CSS `:hover`; the a11y script exercises it with a real mouse (22 hover runs, 0 violations). Commit `7a7f7c0`.
 - **Fonts.** Storybook rendered fallback fonts. `.storybook/fonts.css` now serves Inter Tight, Newsreader and JetBrains Mono from `@fontsource-variable/*` (latin and latin-ext subsets, SIL OFL) under the family names that `tokens.css` asks for. No network font is loaded at runtime. The built `storybook-static/assets` contains the six `.woff2` files. Commit `7a7f7c0`.
