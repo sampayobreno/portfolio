@@ -13,7 +13,8 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
-      use: { ...devices["Desktop Chrome"], channel: "chrome" },
+      // Always headless, with Playwright's own temporary profile: these runs never open a window.
+      use: { ...devices["Desktop Chrome"], channel: "chrome", headless: true },
     },
   ],
   webServer: {

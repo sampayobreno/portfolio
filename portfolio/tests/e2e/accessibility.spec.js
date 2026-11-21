@@ -4,11 +4,9 @@ import { expect, test } from "@playwright/test";
 const nonCaseRoutes = ["/", "/work", "/labs", "/about", "/fr", "/fr/work", "/fr/labs", "/fr/about"];
 const microtypeRoutes = [
   "/",
-  "/work/access-restored",
-  "/work/missing-reservation",
-  "/work/connectivity-broke",
-  "/work/service-operations",
-  "/work/triageai",
+  "/work/invoice-exceptions",
+  "/work/address-correction",
+  "/work/one-pattern-two-products",
 ];
 
 test("@a11y visible labels and evidence metadata stay at or above twelve pixels", async ({ page }) => {
@@ -58,9 +56,9 @@ test("@a11y home has no serious or critical axe findings", async ({ page }) => {
   )).toEqual([]);
 });
 
-test("@a11y Relay mobile navigation landmarks have distinct names", async ({ page }) => {
+test("@a11y case page mobile navigation landmarks have distinct names", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 844 });
-  for (const route of ["/work/relay", "/fr/work/relay"]) {
+  for (const route of ["/work/invoice-exceptions", "/fr/work/invoice-exceptions"]) {
     await page.goto(route);
     await expect(page.locator(".case-dock")).toBeVisible();
     await expect(page.locator(".case-dock")).toHaveCSS("opacity", "1");

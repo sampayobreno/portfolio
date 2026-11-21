@@ -107,14 +107,14 @@ test("capture desktop progress and reduced-motion states", async ({ page }) => {
   await page.reload();
   await page.screenshot({ path: "artifacts/visual/surface-reduced-motion.png" });
 
-  await page.goto("/work/access-restored");
+  await page.goto("/work/address-correction");
   await page.locator("#investigation").evaluate((element) => window.scrollTo(0, element.offsetTop - 110));
   await page.screenshot({ path: "artifacts/visual/surface-case-reduced-motion.png" });
 });
 
 test("capture case disclosure, evidence and expanded-image states", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/work/access-restored");
+  await page.goto("/work/address-correction");
   await settleAndReveal(page);
 
   const incident = page.locator("#incident");

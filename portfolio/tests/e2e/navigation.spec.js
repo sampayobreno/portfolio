@@ -208,11 +208,11 @@ test("saved dark theme survives hydration", async ({ page }) => {
   expect(await page.evaluate(() => localStorage.getItem("theme"))).toBe("dark");
 });
 
-test("legacy case routes remain reachable", async ({ page }) => {
+test("the three concept case routes are reachable", async ({ page }) => {
   for (const path of [
-    "/work/access-restored",
-    "/work/missing-reservation",
-    "/work/connectivity-broke",
+    "/work/invoice-exceptions",
+    "/work/address-correction",
+    "/work/one-pattern-two-products",
   ]) {
     await page.goto(path);
     await expect(page.locator("main h1")).toBeVisible();
@@ -274,10 +274,10 @@ test("every exposed non-case route has one localized H1 and stable sections", as
 
 test("Home and Work lead to the honest Relay case without promoting future projects", async ({ page }) => {
   for (const { path, casePath } of [
-    { path: "/", casePath: "/work/relay" },
-    { path: "/work", casePath: "/work/relay" },
-    { path: "/fr", casePath: "/fr/work/relay" },
-    { path: "/fr/work", casePath: "/fr/work/relay" },
+    { path: "/", casePath: "/work/invoice-exceptions" },
+    { path: "/work", casePath: "/work/invoice-exceptions" },
+    { path: "/fr", casePath: "/fr/work/invoice-exceptions" },
+    { path: "/fr/work", casePath: "/fr/work/invoice-exceptions" },
   ]) {
     await page.goto(path);
     await expect(page.locator(`main a[href="${casePath}"]`)).toBeVisible();
@@ -350,7 +350,7 @@ test("desktop rail follows the current section after real scrolling", async ({ p
 });
 
 test("editorial rail stays beside the reading column on wide screens", async ({ page }) => {
-  for (const route of ["/", "/work/relay"]) {
+  for (const route of ["/", "/work/invoice-exceptions"]) {
     for (const width of [1440, 1680, 1920]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(route);
@@ -402,32 +402,32 @@ test("editorial surfaces and meaningful text use the shared design scale", async
 test("desktop and tablet show vertical rail and hide bottom dock on case studies", async ({ page }) => {
   // Desktop
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/work/relay");
+  await page.goto("/work/invoice-exceptions");
   await expect(page.locator(".rail")).toBeVisible();
   await expect(page.locator(".case-dock")).toBeHidden();
 
   // Keep the section label out of the case text until the rail is explored.
   await page.setViewportSize({ width: 1024, height: 900 });
-  await page.goto("/work/relay");
+  await page.goto("/work/invoice-exceptions");
   await expect(page.locator(".rail__label")).toHaveCSS("opacity", "0");
   await page.locator(".rail__dot").first().hover();
   await expect(page.locator(".rail__label")).toHaveCSS("opacity", "1");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.mouse.move(500, 100);
-  await page.goto("/work/relay");
+  await page.goto("/work/invoice-exceptions");
   await expect(page.locator(".rail__label")).toHaveCSS("opacity", "0");
   await page.locator(".rail__dot").first().hover();
   await expect(page.locator(".rail__label")).toHaveCSS("opacity", "1");
 
   // Tablet (iPad)
   await page.setViewportSize({ width: 820, height: 1180 });
-  await page.goto("/work/relay");
+  await page.goto("/work/invoice-exceptions");
   await expect(page.locator(".rail")).toBeVisible();
   await expect(page.locator(".case-dock")).toBeHidden();
 
   // Mobile
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/work/relay");
+  await page.goto("/work/invoice-exceptions");
   await expect(page.locator(".case-dock")).toBeVisible();
   await expect(page.locator(".rail")).toBeHidden();
 });
@@ -444,7 +444,7 @@ test("mobile dock keeps current-section orientation with reduced motion", async 
 });
 
 test("case collapsibles preserve stable section anchors while toggling", async ({ page }) => {
-  await page.goto("/work/access-restored");
+  await page.goto("/work/address-correction");
   const section = page.locator("main section#incident");
   await expect(section).toHaveCount(1);
   const toggle = section.locator(".collapsible__toggle");
