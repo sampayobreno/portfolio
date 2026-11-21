@@ -78,6 +78,11 @@ function flatten(node: unknown, prefix: string[] = []): Array<{ path: string; le
   );
 }
 
+/** Every component and pattern source file: the semantic-token and control-height rules hold for both. */
+function styledSourceFiles(): string[] {
+  return ["src/components", "src/patterns"].flatMap((dir) => listFiles(join(root, dir), [".css", ".ts", ".tsx"]));
+}
+
 /* ---------- required variables ---------- */
 
 describe("buildTokens output", () => {
@@ -256,8 +261,9 @@ describe("component styles use only semantic variables", () => {
     expect(findPrimitiveRefs("color: var(--color-text-primary);")).toEqual([]);
   });
 
-  it("no file under src/components references --color-neutral-* or other primitives", () => {
-    const files = listFiles(join(root, "src/components"), [".css", ".ts", ".tsx"]);
+  it("no file under src/components or src/patterns references --color-neutral-* or other primitives", () => {
+    const files = styledSourceFiles();
+    expect(files.some((file) => file.includes("src/patterns"))).toBe(true);
     const offenders = files.flatMap((file) =>
       findPrimitiveRefs(readFileSync(file, "utf8")).map((ref) => `${file}: ${ref}`),
     );
@@ -294,8 +300,8 @@ describe("density control height is the single source of truth", () => {
     expect(duplicatedHeights(".a { min-block-size: var(--density-control-height); inline-size: 20px; }")).toEqual([]);
   });
 
-  it("no component CSS restates the control height or keeps a second target-size variable", () => {
-    const files = listFiles(join(root, "src/components"), [".css", ".ts", ".tsx"]);
+  it("no component or pattern CSS restates the control height or keeps a second target-size variable", () => {
+    const files = styledSourceFiles();
     const offenders = files.flatMap((file) => {
       const source = readFileSync(file, "utf8");
       return [

@@ -1,0 +1,251 @@
+/*
+ * Suggestion pattern. Semantic tokens only (tests/tokens.test.ts scans src/patterns too).
+ * Tone variables come from shared.css (.sds-tone). Buttons size themselves from
+ * --density-control-height (44px comfortable, 32px compact).
+ */
+.sds-suggestion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--density-gap);
+  box-sizing: border-box;
+  min-inline-size: 0;
+  /* The evidence grid adapts to the width the host gives it, not the viewport. */
+  container-type: inline-size;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-md);
+  line-height: var(--font-line-height-md);
+}
+
+.sds-suggestion:focus {
+  outline: none;
+}
+.sds-suggestion:focus-visible {
+  outline: var(--border-width-medium) solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+/* Card: a side panel next to the record it explains. */
+.sds-suggestion[data-variant="card"] {
+  padding: var(--space-4);
+  border: var(--border-width-thin) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-1);
+}
+
+/* Inline: under the field it corrects, marked by an edge rather than a box. */
+.sds-suggestion[data-variant="inline"] {
+  padding-block: var(--space-2);
+  padding-inline: var(--space-3) 0;
+  border-inline-start: var(--border-width-thick) solid var(--color-border-strong);
+}
+
+/* `none` is a quiet line, not a panel. */
+.sds-suggestion[data-state="none"] {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Honest label (rule 6). */
+.sds-suggestion__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  color: var(--color-text-accent);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-line-height-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sds-suggestion__label-icon {
+  flex: none;
+}
+
+.sds-suggestion__status {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-line-height-sm);
+}
+
+.sds-suggestion__status > .sds-status-icon {
+  margin-block-start: 2px;
+  color: var(--sds-tone);
+}
+
+.sds-suggestion__status[data-tone="warning"],
+.sds-suggestion__status[data-tone="danger"] {
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width-thin) solid var(--sds-tone);
+  border-radius: var(--radius-md);
+  background: var(--sds-tone-subtle);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Loading */
+.sds-suggestion__skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sds-suggestion__skeleton > span {
+  display: block;
+  block-size: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-sunken);
+  animation: sds-suggestion-pulse 1.4s ease-in-out infinite;
+}
+.sds-suggestion__skeleton > span:nth-child(2) {
+  inline-size: 80%;
+}
+.sds-suggestion__skeleton > span:nth-child(3) {
+  inline-size: 55%;
+}
+
+@keyframes sds-suggestion-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* Value and confidence */
+.sds-suggestion__value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+}
+
+.sds-suggestion__value-main {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-line-height-lg);
+}
+
+.sds-suggestion__confidence {
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  line-height: var(--font-line-height-xs);
+}
+
+/* Evidence (rule 2) */
+.sds-suggestion__evidence-heading {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-line-height-sm);
+}
+
+.sds-suggestion__evidence {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: var(--border-width-thin) solid var(--color-border-subtle);
+}
+
+.sds-suggestion__evidence-item {
+  display: grid;
+  grid-template-columns: minmax(6rem, 1fr) minmax(0, 2fr) auto;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  padding-block: var(--space-2);
+  border-block-end: var(--border-width-thin) solid var(--color-border-subtle);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-line-height-sm);
+}
+
+.sds-suggestion__evidence-label {
+  color: var(--color-text-secondary);
+}
+
+.sds-suggestion__evidence-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+/* A changed value is struck through (yours) and underlined (suggested): readable without colour. */
+.sds-suggestion__evidence-item[data-diff="changed"] .sds-suggestion__evidence-original {
+  color: var(--color-text-secondary);
+  text-decoration: line-through;
+  text-decoration-thickness: var(--border-width-thin);
+}
+.sds-suggestion__evidence-item[data-diff="changed"] .sds-suggestion__evidence-suggested {
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: var(--border-width-medium);
+  text-underline-offset: 3px;
+}
+
+.sds-suggestion__evidence-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-line-height-xs);
+  white-space: nowrap;
+}
+.sds-suggestion__evidence-item[data-diff="changed"] .sds-suggestion__evidence-tag {
+  color: var(--color-text-accent);
+}
+
+/* Narrow containers (the mobile checkout): label above the values. */
+@container (max-width: 360px) {
+  .sds-suggestion__evidence-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .sds-suggestion__evidence-values {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Actions (rule 3): Accept and Dismiss share size; on comfortable they split the row equally. */
+.sds-suggestion__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.sds-suggestion:not([data-density="compact"]) .sds-suggestion__actions > .sds-button[data-variant="secondary"] {
+  flex: 1 1 0;
+}
+
+.sds-suggestion .sds-button[aria-disabled="true"] {
+  border-style: dashed;
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sds-suggestion__skeleton > span {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .sds-suggestion[data-variant="card"],
+  .sds-suggestion__status[data-tone="warning"],
+  .sds-suggestion__status[data-tone="danger"] {
+    border-color: CanvasText;
+  }
+}
