@@ -18,12 +18,8 @@ export const Checked: Story = { args: { defaultChecked: true } };
 
 export const Indeterminate: Story = { args: { label: "Select all exceptions", indeterminate: true, help: "2 of 5 selected." } };
 
-export const Hover: Story = {
-  play: async ({ canvasElement }) => {
-    await userEvent.hover(within(canvasElement).getByText("Notify the requester when approved"));
-  },
-};
-
+// There is no Hover story on purpose: Storybook cannot apply :hover without faking it. The hover style is plain
+// CSS (`:hover`); scripts/a11y-report.mjs hovers each control with a real mouse and runs axe on it.
 export const Focus: Story = {
   play: async ({ canvasElement }) => {
     await userEvent.tab();

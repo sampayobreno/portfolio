@@ -25,12 +25,8 @@ export const Group: Story = {
   ),
 };
 
-export const Hover: Story = {
-  play: async ({ canvasElement }) => {
-    await userEvent.hover(within(canvasElement).getByText("Accept the suggested purchase order"));
-  },
-};
-
+// There is no Hover story on purpose: Storybook cannot apply :hover without faking it. The hover style is plain
+// CSS (`:hover`); scripts/a11y-report.mjs hovers each control with a real mouse and runs axe on it.
 export const Focus: Story = {
   play: async ({ canvasElement }) => {
     await userEvent.tab();

@@ -3,6 +3,7 @@ import type { Decorator, Preview } from "@storybook/react-vite";
 import { htmlLang, LOCALES } from "../src/i18n";
 import type { Locale } from "../src/i18n";
 import "../src/tokens.css";
+import "./fonts.css";
 import "./preview.css";
 
 const withTokens: Decorator = (Story, context) => {
