@@ -33,6 +33,12 @@ export interface DialogProps {
   closeLabel?: string;
   /** The dialog renders in a portal, so pass this when it should not follow the page default. */
   density?: Density;
+  /**
+   * Language of the dialog's text, as a BCP 47 tag. The dialog renders in a portal on `<body>`, outside
+   * the language of the place that opened it, so a host whose text is not in the page language passes it.
+   * Only forwarded as the `lang` attribute; the dialog knows no language.
+   */
+  lang?: string;
 }
 
 const TABBABLE = [
@@ -80,7 +86,7 @@ function resolveTarget(value: DialogProps["returnFocusTo"]): HTMLElement | null 
  * inert, and focus returns to the opener. Built on a div (not <dialog>) so the trap is the same in every
  * browser and testable in jsdom.
  */
-export function Dialog({ open, onClose, title, destructive = false, children, returnFocusTo, closeLabel = "Close", density }: DialogProps) {
+export function Dialog({ open, onClose, title, destructive = false, children, returnFocusTo, closeLabel = "Close", density, lang }: DialogProps) {
   const titleId = useId();
   const scrimRef = useRef<HTMLDivElement | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
@@ -188,6 +194,7 @@ export function Dialog({ open, onClose, title, destructive = false, children, re
         role={destructive ? "alertdialog" : "dialog"}
         aria-modal="true"
         aria-labelledby={titleId}
+        lang={lang}
         tabIndex={-1}
         className="sds-dialog"
         data-destructive={destructive ? "" : undefined}

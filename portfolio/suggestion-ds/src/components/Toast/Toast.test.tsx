@@ -33,6 +33,14 @@ describe("Toast", () => {
     vi.useRealTimers();
   });
 
+  it("forwards `lang` to the live region (it is portalled out of its host's language) and sets none by default", () => {
+    const { unmount } = setup({ tone: "success", message: "Guardado" }, { lang: "es" });
+    expect(liveRegion()).toHaveAttribute("lang", "es");
+    unmount();
+    setup({ tone: "success", message: "Saved" });
+    expect(liveRegion()).not.toHaveAttribute("lang");
+  });
+
   it("renders an empty aria-live=polite region before any toast so announcements are picked up", () => {
     setup({ tone: "success", message: "Saved" });
     const region = liveRegion();

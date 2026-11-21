@@ -1,5 +1,4 @@
 {
-  "_notice": "Example data. Fictional shipping addresses and corrections made up for a design case study. Streets and postcodes are illustrative, not a real address database.",
   "addresses": [
     {
       "id": "valencia-postcode",

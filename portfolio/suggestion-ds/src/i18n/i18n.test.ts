@@ -48,6 +48,22 @@ describe("catalog key parity", () => {
     }
   });
 
+  it("never gives one visible phrase to two different actions (French: undo vs remove match)", () => {
+    for (const locale of translated) {
+      const catalog = catalogs[locale] as Record<string, string>;
+      // Actions that can be on screen together on D4: undo, dismiss, remove match, clear selection, edit, accept.
+      const actions = ["pattern.undo", "common.toastUndo", "pattern.dismiss", "invoice.actions.removeMatch", "invoice.actions.clearSelection", "pattern.edit", "pattern.accept", "pattern.retry"];
+      const sameMeaning = new Set(["pattern.undo", "common.toastUndo"]);
+      for (const a of actions) {
+        for (const b of actions) {
+          if (a >= b || (sameMeaning.has(a) && sameMeaning.has(b))) continue;
+          expect(catalog[a], `${locale}: ${a} vs ${b}`).not.toBe(catalog[b]);
+        }
+      }
+    }
+    expect(fr["invoice.actions.removeMatch"]).not.toMatch(/^Annuler/);
+  });
+
   it("keeps the label automatic in every language (the pattern's honest label)", () => {
     expect(t("pattern.automatic", "en")).toMatch(/automatic/i);
     expect(t("pattern.automatic", "es")).toMatch(/autom[aá]tica/i);

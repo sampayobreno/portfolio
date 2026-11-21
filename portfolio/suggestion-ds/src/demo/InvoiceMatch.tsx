@@ -37,7 +37,7 @@ export function InvoiceMatch({ locale = "en", ...props }: InvoiceMatchProps) {
   // Copy for the locale, built once per locale; the toast's labels belong to the provider.
   const copy = useMemo(() => invoiceCopy(locale), [locale]);
   return (
-    <ToastProvider density="compact" labels={copy.toast}>
+    <ToastProvider density="compact" labels={copy.toast} lang={htmlLang(locale)}>
       <InvoiceMatchScreen {...props} locale={locale} copy={copy} />
     </ToastProvider>
   );
@@ -342,7 +342,7 @@ function InvoiceDetail({ invoice, simulation, locale, copy }: { invoice: Invoice
       </aside>
       </div>
 
-      <Dialog open={confirmOpen} onClose={() => setConfirmOpen(false)} title={copy.discard.title} closeLabel={copy.close} destructive density="compact" returnFocusTo={returnFocusTo}>
+      <Dialog open={confirmOpen} onClose={() => setConfirmOpen(false)} title={copy.discard.title} closeLabel={copy.close} lang={htmlLang(locale)} destructive density="compact" returnFocusTo={returnFocusTo}>
         <p className="demo-dialog__text">{copy.discard.body}</p>
         <div className="demo-dialog__actions">
           <Button variant="secondary" density="compact" data-autofocus="" onClick={() => setConfirmOpen(false)}>

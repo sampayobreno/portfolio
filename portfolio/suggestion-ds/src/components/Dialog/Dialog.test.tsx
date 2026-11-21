@@ -56,6 +56,21 @@ function Harness({
 const opener = () => screen.getByRole("button", { name: "Open dialog" });
 
 describe("Dialog", () => {
+  it("forwards `lang` to the dialog (it is portalled out of its host's language) and sets none by default", () => {
+    const { rerender } = render(
+      <Dialog open onClose={() => {}} title="Descartar" lang="es">
+        <p>Texto</p>
+      </Dialog>,
+    );
+    expect(screen.getByRole("dialog")).toHaveAttribute("lang", "es");
+    rerender(
+      <Dialog open onClose={() => {}} title="Discard">
+        <p>Text</p>
+      </Dialog>,
+    );
+    expect(screen.getByRole("dialog")).not.toHaveAttribute("lang");
+  });
+
   it("renders nothing while closed", () => {
     render(<Harness />);
     expect(screen.queryByRole("dialog")).toBeNull();

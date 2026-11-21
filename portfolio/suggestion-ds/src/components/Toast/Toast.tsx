@@ -48,6 +48,12 @@ export interface ToastProviderProps {
   /** Replace the English defaults, for example for another language. */
   labels?: Partial<ToastLabels>;
   density?: Density;
+  /**
+   * Language of the toasts' text, as a BCP 47 tag. The region renders in a portal on `<body>`, outside
+   * the language of the host, so a host whose text is not in the page language passes it. Only
+   * forwarded as the `lang` attribute of the live region; the toast knows no language.
+   */
+  lang?: string;
 }
 
 const defaultLabels: ToastLabels = { undo: "Undo", dismiss: "Dismiss" };
@@ -75,7 +81,7 @@ export function useToast(): ToastApi {
  * passed) and marked `data-sds-live-region`, which Dialog exempts from `inert`: a toast raised from a
  * dialog action, or while a dialog is open, is still announced and clickable.
  */
-export function ToastProvider({ children, labels, density }: ToastProviderProps) {
+export function ToastProvider({ children, labels, density, lang }: ToastProviderProps) {
   const [toasts, setToasts] = useState<ToastEntry[]>([]);
   const counter = useRef(0);
   const [host, setHost] = useState<HTMLElement | null>(null);
@@ -108,6 +114,7 @@ export function ToastProvider({ children, labels, density }: ToastProviderProps)
               aria-relevant="additions text"
               data-sds-live-region=""
               data-density={density}
+              lang={lang}
             >
               {toasts.map((toast) => (
                 <ToastItem key={toast.id} toast={toast} labels={text} density={density} onDismiss={dismiss} />

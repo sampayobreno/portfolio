@@ -43,6 +43,42 @@ const text = () => document.body.textContent ?? "";
 const norm = (value: string) => value.replace(/\s+/g, " ");
 const hasWord = (value: string) => new RegExp(`\\b${value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`);
 
+describe("language of the portalled parts (WCAG 3.1.2)", () => {
+  // The dialog and the toast are portalled to <body>, outside the demo root: they carry their own lang.
+  afterEach(() => {
+    document.documentElement.lang = "";
+  });
+
+  it.each(LOCALES)("%s: with an English page, the dialog and the live region carry the demo's language", async (locale) => {
+    document.documentElement.lang = "en";
+    const { user } = await renderInvoice(locale);
+    const live = document.querySelector<HTMLElement>("[data-sds-live-region]")!;
+    expect(live).toHaveAttribute("lang", htmlLang(locale));
+    await user.click(screen.getByRole("button", { name: t("pattern.edit", locale) }));
+    await user.click(screen.getByRole("button", { name: t("pattern.dismiss", locale) }));
+    const dialog = await screen.findByRole("alertdialog");
+    expect(dialog).toHaveAttribute("lang", htmlLang(locale));
+  });
+});
+
+describe("the honesty notices show in every locale", () => {
+  it.each(LOCALES)("%s: C1 shows the Example data badge, the example note and the simulation note", async (locale) => {
+    await renderInvoice(locale);
+    const example = document.querySelector(".demo-invoice__example")!;
+    expect(example).toHaveTextContent(norm(t("demo.exampleData", locale)));
+    expect(example).toHaveTextContent(norm(t("invoice.exampleNote", locale)));
+    expect(document.querySelector(".demo-invoice__simulation")).toHaveTextContent(norm(t("demo.simulationNote", locale)));
+  });
+
+  it.each(LOCALES)("%s: C2 shows the Example data badge, the example note and the simulation note", async (locale) => {
+    await renderAddress(locale);
+    const example = document.querySelector(".demo-address__example")!;
+    expect(example).toHaveTextContent(norm(t("demo.exampleData", locale)));
+    expect(example).toHaveTextContent(norm(t("address.exampleNote", locale)));
+    expect(document.querySelector(".demo-address__simulation")).toHaveTextContent(norm(t("demo.simulationNote", locale)));
+  });
+});
+
 describe("InvoiceMatch (C1) in every locale", () => {
   it("defaults to English", async () => {
     render(<InvoiceMatch invoiceId="inv-0412" simulate={FAST} />);

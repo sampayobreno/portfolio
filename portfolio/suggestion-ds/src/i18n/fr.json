@@ -54,7 +54,7 @@
   "invoice.table.matched": "Rapproché",
   "invoice.actions.matchSelected": "Rapprocher le bon de commande sélectionné",
   "invoice.actions.clearSelection": "Effacer la sélection",
-  "invoice.actions.removeMatch": "Annuler le rapprochement",
+  "invoice.actions.removeMatch": "Retirer le rapprochement",
   "invoice.actions.hint": "Choisissez le bon de commande qui correspond à cette facture, puis rapprochez-le.",
   "invoice.evidence.supplier": "Fournisseur",
   "invoice.evidence.amount": "Montant",

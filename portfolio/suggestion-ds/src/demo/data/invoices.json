@@ -1,5 +1,4 @@
 {
-  "_notice": "Example data. Fictional suppliers, invoices and purchase orders made up for a design case study. Nothing here is real.",
   "invoices": [
     {
       "id": "inv-0412",
