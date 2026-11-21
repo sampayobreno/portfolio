@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620" role="img" aria-labelledby="t d">
+  <title id="t">Two products, the same need</title>
+  <desc id="d">Invoice Exceptions (desktop) and Address Correction (mobile) both need to show a suggestion, say why, let the person accept, edit or dismiss it, undo it, and stay quiet when unsure. Both lead to one Suggestion component with two variants and seven states.</desc>
+  <!-- Hand-written. Colours are the portfolio's light tokens: surface #eeeeeb, raised #ffffff, ink #1b1a17,
+       ink-2 #4d4b45, ink-3 #686660, rule-strong #c6c6c1, accent #a44a28, accent-soft #f1e3d9. -->
+  <style>
+    .label { font: 600 13px "Inter Tight", "Helvetica Neue", Arial, sans-serif; letter-spacing: .08em; fill: #a44a28; }
+    .title { font: 400 30px Newsreader, Georgia, "Times New Roman", serif; letter-spacing: -.01em; fill: #1b1a17; }
+    .body { font: 400 17px "Inter Tight", "Helvetica Neue", Arial, sans-serif; fill: #4d4b45; }
+    .strong { font: 600 17px "Inter Tight", "Helvetica Neue", Arial, sans-serif; fill: #1b1a17; }
+    .chip { font: 500 16px "Inter Tight", "Helvetica Neue", Arial, sans-serif; fill: #1b1a17; }
+    .on-ink { font: 600 18px "Inter Tight", "Helvetica Neue", Arial, sans-serif; fill: #f6f6f4; }
+    .on-ink-2 { font: 400 16px "Inter Tight", "Helvetica Neue", Arial, sans-serif; fill: #d6d3ca; }
+    .line { stroke: #686660; stroke-width: 1.5; fill: none; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#686660"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="620" fill="#eeeeeb"/>
+
+  <!-- Product 1 -->
+  <rect x="48" y="40" width="424" height="196" rx="14" fill="#ffffff" stroke="#c6c6c1"/>
+  <text x="76" y="78" class="label">CASE 1 · DESKTOP</text>
+  <text x="76" y="118" class="title">Invoice Exceptions</text>
+  <text x="76" y="158" class="body">An invoice has no matching purchase order.</text>
+  <text x="76" y="186" class="strong">Suggest the most likely order.</text>
+  <text x="76" y="214" class="body">Decides: the accounts payable clerk</text>
+
+  <!-- Product 2 -->
+  <rect x="528" y="40" width="424" height="196" rx="14" fill="#ffffff" stroke="#c6c6c1"/>
+  <text x="556" y="78" class="label">CASE 2 · MOBILE</text>
+  <text x="556" y="118" class="title">Address Correction</text>
+  <text x="556" y="158" class="body">A typed address looks slightly wrong.</text>
+  <text x="556" y="186" class="strong">Suggest the correction.</text>
+  <text x="556" y="214" class="body">Decides: the shopper at checkout</text>
+
+  <!-- Converging arrows -->
+  <path d="M260 236 V268 Q260 284 276 284 H484 Q500 284 500 300 V318" class="line" marker-end="url(#arrow)"/>
+  <path d="M740 236 V268 Q740 284 724 284 H516 Q500 284 500 300" class="line"/>
+
+  <!-- The shared need -->
+  <rect x="48" y="324" width="904" height="150" rx="14" fill="#f1e3d9" stroke="#a44a28"/>
+  <text x="76" y="362" class="label">THE SAME NEED</text>
+  <g>
+    <rect x="76" y="384" width="120" height="44" rx="8" fill="#ffffff" stroke="#c6c6c1"/>
+    <text x="136" y="412" class="chip" text-anchor="middle">Suggest</text>
+    <rect x="208" y="384" width="124" height="44" rx="8" fill="#ffffff" stroke="#c6c6c1"/>
+    <text x="270" y="412" class="chip" text-anchor="middle">Show why</text>
+    <rect x="344" y="384" width="228" height="44" rx="8" fill="#ffffff" stroke="#c6c6c1"/>
+    <text x="458" y="412" class="chip" text-anchor="middle">Accept, edit or dismiss</text>
+    <rect x="584" y="384" width="96" height="44" rx="8" fill="#ffffff" stroke="#c6c6c1"/>
+    <text x="632" y="412" class="chip" text-anchor="middle">Undo</text>
+    <rect x="692" y="384" width="232" height="44" rx="8" fill="#ffffff" stroke="#c6c6c1"/>
+    <text x="808" y="412" class="chip" text-anchor="middle">Stay quiet when unsure</text>
+  </g>
+  <text x="76" y="454" class="body">Built twice, wording, focus and states would drift apart.</text>
+
+  <path d="M500 474 V514" class="line" marker-end="url(#arrow)"/>
+
+  <!-- The answer -->
+  <rect x="198" y="520" width="604" height="72" rx="14" fill="#1b1a17"/>
+  <text x="500" y="551" class="on-ink" text-anchor="middle">One Suggestion component</text>
+  <text x="500" y="576" class="on-ink-2" text-anchor="middle">variant: card or inline · seven named states · six rules</text>
+</svg>

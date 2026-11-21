@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500" role="img" aria-labelledby="t d">
+  <title id="t">Token pipeline: tokens.json to CSS to components</title>
+  <desc id="d">tokens/tokens.json is the single source. The script npm run tokens writes src/tokens.css. Component CSS reads only semantic variables such as --color-border-focus. A dashed branch from tokens.json to Figma variables is marked pending: it is not built.</desc>
+  <!-- Hand-written. Colours are the portfolio's light tokens: surface #eeeeeb, raised #ffffff, ink #1b1a17,
+       ink-2 #4d4b45, ink-3 #686660, rule-strong #c6c6c1, accent #a44a28, accent-soft #f1e3d9. -->
+  <style>
+    .label { font: 600 13px "Inter Tight", "Helvetica Neue", Arial, sans-serif; letter-spacing: .08em; fill: #a44a28; }
+    .muted-label { font: 600 13px "Inter Tight", "Helvetica Neue", Arial, sans-serif; letter-spacing: .08em; fill: #686660; }
+    .title { font: 600 19px "Inter Tight", "Helvetica Neue", Arial, sans-serif; fill: #1b1a17; }
+    .muted-title { font: 600 19px "Inter Tight", "Helvetica Neue", Arial, sans-serif; fill: #686660; }
+    .body { font: 400 15px "Inter Tight", "Helvetica Neue", Arial, sans-serif; fill: #4d4b45; }
+    .code { font: 400 14px "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; fill: #1b1a17; }
+    .line { stroke: #686660; stroke-width: 1.5; fill: none; }
+    .dashed { stroke: #686660; stroke-width: 1.5; stroke-dasharray: 6 6; fill: none; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#686660"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="500" fill="#eeeeeb"/>
+
+  <!-- 1. Source -->
+  <rect x="32" y="48" width="212" height="208" rx="14" fill="#ffffff" stroke="#a44a28" stroke-width="1.5"/>
+  <text x="54" y="82" class="label">1 · SOURCE</text>
+  <text x="54" y="112" class="title">tokens.json</text>
+  <text x="54" y="138" class="body">Primitives, semantic</text>
+  <text x="54" y="158" class="body">tokens, two densities</text>
+  <rect x="48" y="176" width="180" height="62" rx="6" fill="#f1e3d9"/>
+  <text x="58" y="200" class="code">"focus":</text>
+  <text x="58" y="222" class="code">"{terracotta.600}"</text>
+
+  <path d="M244 152 H272" class="line" marker-end="url(#arrow)"/>
+
+  <!-- 2. Script -->
+  <rect x="278" y="48" width="212" height="208" rx="14" fill="#ffffff" stroke="#c6c6c1"/>
+  <text x="300" y="82" class="label">2 · SCRIPT</text>
+  <text x="300" y="112" class="title">npm run tokens</text>
+  <text x="300" y="138" class="body">build-tokens.mjs writes</text>
+  <text x="300" y="158" class="body">light, dark and densities</text>
+  <rect x="294" y="176" width="180" height="62" rx="6" fill="#eeeeeb"/>
+  <text x="304" y="200" class="code">deterministic,</text>
+  <text x="304" y="222" class="code">checked by tests</text>
+
+  <path d="M490 152 H518" class="line" marker-end="url(#arrow)"/>
+
+  <!-- 3. Output -->
+  <rect x="524" y="48" width="212" height="208" rx="14" fill="#ffffff" stroke="#c6c6c1"/>
+  <text x="546" y="82" class="label">3 · OUTPUT</text>
+  <text x="546" y="112" class="title">tokens.css</text>
+  <text x="546" y="138" class="body">CSS variables, one set</text>
+  <text x="546" y="158" class="body">per theme and density</text>
+  <rect x="540" y="176" width="180" height="62" rx="6" fill="#eeeeeb"/>
+  <text x="550" y="200" class="code">--color-border-</text>
+  <text x="550" y="222" class="code">focus: var(…600)</text>
+
+  <path d="M736 152 H764" class="line" marker-end="url(#arrow)"/>
+
+  <!-- 4. Consumer -->
+  <rect x="770" y="48" width="198" height="208" rx="14" fill="#ffffff" stroke="#c6c6c1"/>
+  <text x="790" y="82" class="label">4 · COMPONENTS</text>
+  <text x="790" y="112" class="title">Component CSS</text>
+  <text x="790" y="138" class="body">Semantic variables</text>
+  <text x="790" y="158" class="body">only, never primitives</text>
+  <rect x="784" y="176" width="170" height="62" rx="6" fill="#eeeeeb"/>
+  <text x="794" y="200" class="code">outline: …</text>
+  <text x="794" y="222" class="code">var(--color-…)</text>
+
+  <!-- Pending branch -->
+  <path d="M138 256 V340 H272" class="dashed" marker-end="url(#arrow)"/>
+  <rect x="278" y="300" width="690" height="96" rx="14" fill="none" stroke="#686660" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <text x="300" y="334" class="muted-label">PENDING · NOT BUILT</text>
+  <text x="300" y="362" class="muted-title">Figma variables from the same file</text>
+  <text x="300" y="384" class="body">Planned direction: tokens.json to Figma. No Figma library exists yet.</text>
+
+  <text x="32" y="452" class="body">Code is the source today: the components and Storybook are built from tokens.css alone.</text>
+</svg>
