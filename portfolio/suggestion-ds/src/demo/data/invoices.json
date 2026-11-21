@@ -1,0 +1,75 @@
+{
+  "_notice": "Example data. Fictional suppliers, invoices and purchase orders made up for a design case study. Nothing here is real.",
+  "invoices": [
+    {
+      "id": "inv-0412",
+      "number": "INV-2026-0412",
+      "supplier": "Nordvik Paper AB",
+      "date": "2026-11-03",
+      "amount": 1240,
+      "currency": "EUR",
+      "reference": "NP-7781",
+      "description": "Office paper, 4 pallets",
+      "candidates": [
+        { "poId": "PO-4471", "confidence": 0.92 },
+        { "poId": "PO-4459", "confidence": 0.41 },
+        { "poId": "PO-4502", "confidence": 0.22 }
+      ]
+    },
+    {
+      "id": "inv-0418",
+      "number": "INV-2026-0418",
+      "supplier": "Kestrel Logistics",
+      "date": "2026-11-05",
+      "amount": 5830,
+      "currency": "EUR",
+      "reference": "",
+      "description": "Pallet freight, northern route, October",
+      "candidates": [
+        { "poId": "PO-4488", "confidence": 0.64 },
+        { "poId": "PO-4493", "confidence": 0.36 },
+        { "poId": "PO-4411", "confidence": 0.2 }
+      ]
+    },
+    {
+      "id": "inv-0423",
+      "number": "INV-2026-0423",
+      "supplier": "Tessel Print Studio",
+      "date": "2026-11-06",
+      "amount": 860,
+      "currency": "EUR",
+      "reference": "TP-118",
+      "description": "Printed catalogues, second run",
+      "candidates": [
+        { "poId": "PO-4390", "confidence": 0.38 },
+        { "poId": "PO-4415", "confidence": 0.31 }
+      ]
+    },
+    {
+      "id": "inv-0431",
+      "number": "INV-2026-0431",
+      "supplier": "Halvard Freight Partners",
+      "date": "2026-11-09",
+      "amount": 18400,
+      "currency": "EUR",
+      "reference": "HF-5530",
+      "description": "Container shipment, port to warehouse",
+      "candidates": [
+        { "poId": "PO-4520", "confidence": 0.95 },
+        { "poId": "PO-4498", "confidence": 0.43 }
+      ]
+    }
+  ],
+  "purchaseOrders": [
+    { "id": "PO-4471", "supplier": "Nordvik Paper AB", "amount": 1204, "currency": "EUR", "reference": "NP-7781", "deliveryDate": "2026-11-12" },
+    { "id": "PO-4459", "supplier": "Nordvik Paper AB", "amount": 2180, "currency": "EUR", "reference": "NP-7702", "deliveryDate": "2026-10-21" },
+    { "id": "PO-4502", "supplier": "Nordvik Paper AB", "amount": 310, "currency": "EUR", "reference": "NP-7790", "deliveryDate": "2026-11-19" },
+    { "id": "PO-4488", "supplier": "Kestrel Logistics", "amount": 5830, "currency": "EUR", "reference": "", "deliveryDate": "2026-09-29" },
+    { "id": "PO-4493", "supplier": "Kestrel Logistics", "amount": 5420, "currency": "EUR", "reference": "", "deliveryDate": "2026-10-30" },
+    { "id": "PO-4411", "supplier": "Kestrel Logistics", "amount": 6100, "currency": "EUR", "reference": "", "deliveryDate": "2026-08-12" },
+    { "id": "PO-4390", "supplier": "Tessel Print Studio", "amount": 1150, "currency": "EUR", "reference": "TP-109", "deliveryDate": "2026-10-02" },
+    { "id": "PO-4415", "supplier": "Tessel Print Studio", "amount": 640, "currency": "EUR", "reference": "TP-121", "deliveryDate": "2026-10-27" },
+    { "id": "PO-4520", "supplier": "Halvard Freight Partners", "amount": 18400, "currency": "EUR", "reference": "HF-5530", "deliveryDate": "2026-11-09" },
+    { "id": "PO-4498", "supplier": "Halvard Freight Partners", "amount": 17900, "currency": "EUR", "reference": "HF-5489", "deliveryDate": "2026-10-14" }
+  ]
+}

@@ -1,0 +1,91 @@
+/*
+ * Screen M2 (AddressStep). Semantic tokens only; control sizes come from the density tokens
+ * (comfortable = 44px targets).
+ *
+ * Mobile-first grid, designed for 390 and fine down to 320: one column by default; the postcode and
+ * city share a row only when the container is at least 20rem wide, and the whole step stays a
+ * centred column on desktop. Every grid child has `min-inline-size: 0` and long values wrap
+ * (`overflow-wrap: anywhere`), so nothing can push the page sideways. No fixed pixel widths.
+ * Layout cannot be checked in jsdom; the Playwright pass at 390px does that.
+ */
+.demo-address {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  box-sizing: border-box;
+  max-inline-size: 36rem;
+  min-inline-size: 0;
+  margin-inline: auto;
+  padding: var(--space-4);
+  container-type: inline-size;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-md);
+  line-height: var(--font-line-height-md);
+  overflow-wrap: anywhere;
+}
+
+.demo-address > *,
+.demo-address__form > * {
+  min-inline-size: 0;
+}
+
+.demo-address__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.demo-address__step {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-line-height-sm);
+}
+
+.demo-address__title {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-2xl);
+  line-height: var(--font-line-height-2xl);
+}
+
+.demo-address__example,
+.demo-address__simulation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-line-height-sm);
+}
+
+.demo-address__form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+/* Postcode and city: stacked by default, side by side from 20rem. */
+.demo-address__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+@container (min-width: 20rem) {
+  .demo-address__row {
+    grid-template-columns: minmax(0, 8rem) minmax(0, 1fr);
+  }
+}
+
+/* The part of the suggested address that changes: underlined, and named for screen readers. */
+.demo-address__changed {
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: var(--border-width-medium);
+  text-underline-offset: 3px;
+}

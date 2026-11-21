@@ -78,9 +78,9 @@ function flatten(node: unknown, prefix: string[] = []): Array<{ path: string; le
   );
 }
 
-/** Every component and pattern source file: the semantic-token and control-height rules hold for both. */
+/** Every component, pattern and demo source file: the semantic-token and control-height rules hold for all three. */
 function styledSourceFiles(): string[] {
-  return ["src/components", "src/patterns"].flatMap((dir) => listFiles(join(root, dir), [".css", ".ts", ".tsx"]));
+  return ["src/components", "src/patterns", "src/demo"].flatMap((dir) => listFiles(join(root, dir), [".css", ".ts", ".tsx"]));
 }
 
 /* ---------- required variables ---------- */
@@ -261,9 +261,10 @@ describe("component styles use only semantic variables", () => {
     expect(findPrimitiveRefs("color: var(--color-text-primary);")).toEqual([]);
   });
 
-  it("no file under src/components or src/patterns references --color-neutral-* or other primitives", () => {
+  it("no file under src/components, src/patterns or src/demo references --color-neutral-* or other primitives", () => {
     const files = styledSourceFiles();
     expect(files.some((file) => file.includes("src/patterns"))).toBe(true);
+    expect(files.some((file) => file.includes("src/demo") && file.endsWith(".css"))).toBe(true);
     const offenders = files.flatMap((file) =>
       findPrimitiveRefs(readFileSync(file, "utf8")).map((ref) => `${file}: ${ref}`),
     );
@@ -300,7 +301,7 @@ describe("density control height is the single source of truth", () => {
     expect(duplicatedHeights(".a { min-block-size: var(--density-control-height); inline-size: 20px; }")).toEqual([]);
   });
 
-  it("no component or pattern CSS restates the control height or keeps a second target-size variable", () => {
+  it("no component, pattern or demo CSS restates the control height or keeps a second target-size variable", () => {
     const files = styledSourceFiles();
     const offenders = files.flatMap((file) => {
       const source = readFileSync(file, "utf8");

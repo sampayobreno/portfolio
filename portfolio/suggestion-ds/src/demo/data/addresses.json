@@ -1,0 +1,33 @@
+{
+  "_notice": "Example data. Fictional shipping addresses and corrections made up for a design case study. Streets and postcodes are illustrative, not a real address database.",
+  "addresses": [
+    {
+      "id": "valencia-postcode",
+      "note": "Postcode does not belong to the city: a clear correction exists.",
+      "initial": { "street": "Carrer de Colón 12", "postcode": "46005", "city": "València", "country": "ES" },
+      "suggested": { "street": "Carrer de Colón 12", "postcode": "46004", "city": "València", "country": "ES" },
+      "confidence": 0.9
+    },
+    {
+      "id": "malaga-accent",
+      "note": "Only the accent differs. Shown as a change to review.",
+      "initial": { "street": "Calle Larios 5", "postcode": "29005", "city": "Malaga", "country": "ES" },
+      "suggested": { "street": "Calle Larios 5", "postcode": "29005", "city": "Málaga", "country": "ES" },
+      "confidence": 0.82
+    },
+    {
+      "id": "coruna-low",
+      "note": "Two possible streets; the best guess is weak.",
+      "initial": { "street": "Rúa Real 20", "postcode": "15003", "city": "A Coruna", "country": "ES" },
+      "suggested": { "street": "Rúa Real 20", "postcode": "15003", "city": "A Coruña", "country": "ES" },
+      "confidence": 0.6
+    },
+    {
+      "id": "clear-address",
+      "note": "Nothing to correct: no suggestion.",
+      "initial": { "street": "Rue François 8", "postcode": "25000", "city": "Besançon", "country": "FR" },
+      "suggested": null,
+      "confidence": 0
+    }
+  ]
+}

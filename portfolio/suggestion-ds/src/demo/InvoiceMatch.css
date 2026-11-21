@@ -1,0 +1,196 @@
+/*
+ * Screen D4 (InvoiceMatch). Semantic tokens only; control sizes come from the density tokens.
+ *
+ * Layout: designed for 1440 and still good at 1024. It reads the width of its own box (container
+ * query), not the viewport: one column by default, and two (record + suggestion) from 60rem.
+ * `min-inline-size: 0` on every grid child lets the candidate table scroll inside its own region
+ * instead of stretching the page.
+ */
+.demo-invoice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  box-sizing: border-box;
+  max-inline-size: 90rem;
+  min-inline-size: 0;
+  margin-inline: auto;
+  padding: var(--space-5);
+  container-type: inline-size;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-md);
+  line-height: var(--font-line-height-md);
+}
+
+.demo-invoice > * {
+  min-inline-size: 0;
+}
+
+.demo-invoice__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.demo-invoice__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.demo-invoice__title {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-2xl);
+  line-height: var(--font-line-height-2xl);
+}
+
+.demo-invoice__heading-3 {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-line-height-lg);
+}
+
+.demo-invoice__example,
+.demo-invoice__simulation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-line-height-sm);
+}
+
+.demo-invoice__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-inline-size: 0;
+}
+
+.demo-invoice__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+/* Invoice facts: a definition list, label above value. */
+.demo-invoice__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--space-3) var(--space-4);
+  margin: 0;
+  padding: var(--space-4);
+  border: var(--border-width-thin) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+}
+
+.demo-invoice__facts > div {
+  min-inline-size: 0;
+}
+
+.demo-invoice__fact-wide {
+  grid-column: 1 / -1;
+}
+
+.demo-invoice__facts dt {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-line-height-sm);
+}
+
+.demo-invoice__facts dd {
+  margin: 0;
+  font-weight: var(--font-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.demo-invoice__po {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+}
+
+.demo-invoice__amount {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+/* The difference is words ("€36.00 lower"), so it never relies on colour. */
+.demo-invoice__amount-diff {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  line-height: var(--font-line-height-xs);
+}
+
+.demo-invoice__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.demo-invoice__hint {
+  flex: 1 1 16rem;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-line-height-sm);
+}
+
+.demo-invoice__bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.demo-invoice__aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+.demo-invoice__reason {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-line-height-sm);
+}
+
+/* The Suggestion is not the page: it sits beside the record, and stays in view while the table scrolls. */
+@container (min-width: 60rem) {
+  .demo-invoice {
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 22rem);
+    column-gap: var(--space-6);
+    align-items: start;
+  }
+  .demo-invoice__header {
+    grid-column: 1 / -1;
+  }
+  .demo-invoice__aside {
+    position: sticky;
+    inset-block-start: var(--space-4);
+  }
+}
+
+/* The discard dialog is portalled to <body>, so its layout lives here and not under .demo-invoice. */
+.demo-dialog__text {
+  margin: 0;
+}
+
+.demo-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
