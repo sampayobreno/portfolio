@@ -5,7 +5,10 @@ import type { Result, SuggestionCandidate, SuggestionState } from "./types";
 export interface UseSuggestionOptions<T> {
   /** Looks for a candidate. Must honour `signal`: it is aborted on unmount and on retry. */
   fetcher: (signal: AbortSignal) => Promise<Result<T>>;
-  /** The person's own value. `undo` restores this exact value. */
+  /**
+   * The person's own value: pass the live field value. `accept` snapshots it, and `undo` restores
+   * that snapshot even if the host has since written the accepted value back into `original`.
+   */
   original: T;
   /** Candidates below this confidence (0..1) become `lowConfidence` instead of `suggested`. */
   minConfidence: number;
@@ -14,24 +17,43 @@ export interface UseSuggestionOptions<T> {
 export interface UseSuggestionResult<T> {
   state: SuggestionState;
   suggestion: SuggestionCandidate<T> | undefined;
-  /** The value to use: the accepted value while `accepted`, otherwise `original`. */
+  /**
+   * The value to render. While `accepted`: the accepted value. Right after `undo`: the pre-accept
+   * snapshot, until the host passes a different `original` (it wrote the snapshot back, or the
+   * person typed). Otherwise: `original`.
+   */
   value: T;
   /** Applies the suggestion, or an edited value. Ignored unless a candidate is on screen (rule 1). */
   accept: (value?: T) => void;
   /** Keeps the person's value. Ignored unless a candidate is on screen. */
   dismiss: () => void;
-  /** Reverts an accepted suggestion to `original` and shows the candidate again (rule 4). */
-  undo: () => void;
+  /**
+   * Reverts an accepted suggestion to the value snapshotted at accept time and shows the candidate
+   * again (rule 4). Returns the restored value so a controlled host can write it back in the same
+   * handler; returns `undefined` when there is nothing to undo.
+   */
+  undo: () => T | undefined;
   /** Looks again. Ignored while `accepted`, so it can never drop an applied value silently. */
   retry: () => void;
 }
 
 const isOpen = (state: SuggestionState) => state === "suggested" || state === "lowConfidence";
 
+/**
+ * State for one Suggestion. Host contract:
+ * - Pass the live field value as `original`, and render `value` (not `original`) in the field.
+ * - The fetcher runs on mount only. When its inputs change (the person edits the field), call
+ *   `retry`; it is ignored while `accepted`, so the person must undo or keep the applied value.
+ * - `undo` returns the restored snapshot so a controlled host can write it back immediately.
+ */
 export function useSuggestion<T>({ fetcher, original, minConfidence }: UseSuggestionOptions<T>): UseSuggestionResult<T> {
   const [state, setStateValue] = useState<SuggestionState>("loading");
   const [suggestion, setSuggestion] = useState<SuggestionCandidate<T> | undefined>(undefined);
-  const [accepted, setAccepted] = useState<{ value: T } | null>(null);
+  // `previous` is the snapshot of the value on screen when the person accepted (rule 4).
+  const [accepted, setAccepted] = useState<{ value: T; previous: T } | null>(null);
+  // After undo: the snapshot, plus the `original` the host was passing at that moment. The snapshot
+  // wins only while `original` is still that stale value; any new `original` takes over again.
+  const [restored, setRestored] = useState<{ value: T; staleOriginal: T } | null>(null);
 
   // Refs keep the latest inputs without restarting the fetch, and let actions read the state
   // synchronously so a double call in one tick acts once.
@@ -42,6 +64,18 @@ export function useSuggestion<T>({ fetcher, original, minConfidence }: UseSugges
   const suggestionRef = useRef<SuggestionCandidate<T> | undefined>(undefined);
   fetcherRef.current = fetcher;
   minConfidenceRef.current = minConfidence;
+
+  const value =
+    state === "accepted" && accepted
+      ? accepted.value
+      : restored && Object.is(original, restored.staleOriginal)
+        ? restored.value
+        : original;
+  const valueRef = useRef(value);
+  const originalRef = useRef(original);
+  const acceptedRef = useRef(accepted);
+  valueRef.current = value;
+  originalRef.current = original;
 
   const setState = useCallback((next: SuggestionState) => {
     stateRef.current = next;
@@ -60,7 +94,9 @@ export function useSuggestion<T>({ fetcher, original, minConfidence }: UseSugges
     controllerRef.current = controller;
     suggestionRef.current = undefined;
     setSuggestion(undefined);
+    acceptedRef.current = null;
     setAccepted(null);
+    setRestored(null);
     setState("loading");
 
     fetcherRef.current(controller.signal).then(
@@ -92,7 +128,10 @@ export function useSuggestion<T>({ fetcher, original, minConfidence }: UseSugges
       const candidate = suggestionRef.current;
       if (!isOpen(stateRef.current) || !candidate) return;
       // `value === undefined` means "the suggestion as proposed"; an edited value replaces it.
-      setAccepted({ value: value === undefined ? candidate.value : value });
+      const next = { value: value === undefined ? candidate.value : value, previous: valueRef.current };
+      acceptedRef.current = next;
+      setAccepted(next);
+      setRestored(null);
       setState("accepted");
     },
     [setState],
@@ -103,11 +142,15 @@ export function useSuggestion<T>({ fetcher, original, minConfidence }: UseSugges
     setState("dismissed");
   }, [setState]);
 
-  const undo = useCallback(() => {
+  const undo = useCallback((): T | undefined => {
     const candidate = suggestionRef.current;
-    if (stateRef.current !== "accepted" || !candidate) return;
+    const snapshot = acceptedRef.current;
+    if (stateRef.current !== "accepted" || !candidate || !snapshot) return undefined;
+    acceptedRef.current = null;
     setAccepted(null);
+    setRestored({ value: snapshot.previous, staleOriginal: originalRef.current });
     setState(openStateFor(candidate));
+    return snapshot.previous;
   }, [openStateFor, setState]);
 
   const retry = useCallback(() => {
@@ -118,7 +161,7 @@ export function useSuggestion<T>({ fetcher, original, minConfidence }: UseSugges
   return {
     state,
     suggestion,
-    value: state === "accepted" && accepted ? accepted.value : original,
+    value,
     accept,
     dismiss,
     undo,

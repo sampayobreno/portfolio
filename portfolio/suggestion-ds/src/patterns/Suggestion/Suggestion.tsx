@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
-import type { ReactNode } from "react";
+import type { FocusEvent, ReactNode } from "react";
 
 import { Button } from "../../components/Button/Button";
 import { Checkbox } from "../../components/Checkbox/Checkbox";
@@ -67,7 +67,10 @@ export interface SuggestionProps<T> {
   suggestion?: SuggestionCandidate<T>;
   /** Called only from a click or key press on Accept, never on render (rule 1). */
   onAccept: (value: T) => void;
-  /** Shows Edit. The host opens its own editor with the suggested value; nothing is applied. */
+  /**
+   * Shows Edit. The host opens its own editor with the suggested value; nothing is applied.
+   * By design Edit skips the low-confidence confirmation: the person checks the value by editing it.
+   */
   onEdit?: (value: T) => void;
   onDismiss: () => void;
   /** Called by the in-place Undo shown while `accepted` (rule 4). */
@@ -98,6 +101,13 @@ const STATE_TONE: Record<SuggestionState, StatusTone | null> = {
   none: null,
 };
 
+/**
+ * How long one press blocks the next. Longer than an OS double-click interval (about 500ms), so a
+ * double click reaches the host once, yet short enough that a host which ignored the first press
+ * (a failed save that stays in `suggested`) gets the next deliberate press.
+ */
+const DOUBLE_ACTIVATION_MS = 600;
+
 function defaultRender(value: unknown): ReactNode {
   return typeof value === "string" || typeof value === "number" ? value : null;
 }
@@ -113,6 +123,10 @@ function defaultRender(value: unknown): ReactNode {
  * 4. Accepting can be undone: an in-place Undo, focused right after Accept.
  * 5. No suggestion is normal: `none` is a quiet status line, never role="alert".
  * 6. Honest label: `labels.automatic` is shown in every state except `none`.
+ *
+ * Host contract: each instance owns one polite live region, so do not render one per table row
+ * without care (many regions announcing at once); show it for the selected record instead.
+ * See `useSuggestion` for the value contract.
  */
 export function Suggestion<T>({
   variant,
@@ -135,27 +149,39 @@ export function Suggestion<T>({
   const rootRef = useRef<HTMLDivElement>(null);
   const [confirmed, setConfirmed] = useState(false);
 
-  // One action per state: a double click, or Accept then Dismiss before the host re-renders,
-  // reaches the host once. The guard resets when the host moves to another state or candidate.
-  const actedRef = useRef(false);
-  // Set when this component caused the state change, so focus follows the person's action
-  // instead of falling back to <body> when the pressed button disappears.
+  // Double-activation guard: a double click, or Accept then Dismiss in quick succession, reaches
+  // the host once. It clears when the host moves to another state or candidate, or after
+  // DOUBLE_ACTIVATION_MS, so a host that ignores a press never leaves the buttons dead.
+  const actedAtRef = useRef<number | null>(null);
+  // Armed by a press so focus follows the person's action instead of falling back to <body> when
+  // the pressed button disappears. Disarmed as soon as focus moves outside the component, so a
+  // later, unrelated state change never pulls focus back.
   const focusAfterActionRef = useRef(false);
 
   useEffect(() => {
-    actedRef.current = false;
+    actedAtRef.current = null;
     setConfirmed(false);
     if (!focusAfterActionRef.current) return;
     focusAfterActionRef.current = false;
-    const target = rootRef.current?.querySelector<HTMLElement>("[data-sds-autofocus]") ?? rootRef.current;
-    target?.focus();
+    const root = rootRef.current;
+    const active = document.activeElement;
+    // Only move focus that is lost (the pressed button unmounted) or still ours.
+    if (!root || (active && active !== document.body && !root.contains(active))) return;
+    const target = root.querySelector<HTMLElement>("[data-sds-autofocus]") ?? root;
+    target.focus();
     // Keyed on the value, not the object, so a host that rebuilds the candidate on every render
-    // does not re-arm the guard between two clicks.
+    // does not clear the guard between two clicks.
   }, [state, suggestion?.value]);
 
+  const handleBlur = (event: FocusEvent<HTMLDivElement>) => {
+    const next = event.relatedTarget;
+    if (next instanceof Node && !event.currentTarget.contains(next)) focusAfterActionRef.current = false;
+  };
+
   const once = (action: () => void) => () => {
-    if (actedRef.current) return;
-    actedRef.current = true;
+    const now = Date.now();
+    if (actedAtRef.current !== null && now - actedAtRef.current < DOUBLE_ACTIVATION_MS) return;
+    actedAtRef.current = now;
     focusAfterActionRef.current = true;
     action();
   };
@@ -193,6 +219,7 @@ export function Suggestion<T>({
       aria-labelledby={state === "none" ? undefined : labelId}
       aria-busy={state === "loading" ? true : undefined}
       tabIndex={-1}
+      onBlur={handleBlur}
     >
       {state !== "none" ? (
         <p className="sds-suggestion__label" id={labelId}>

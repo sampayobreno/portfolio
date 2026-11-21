@@ -155,6 +155,74 @@ describe("Suggestion — rule 4: accepting can be undone", () => {
     expect(result.current.value).toBe("46005");
   });
 
+  it("undo restores the pre-accept snapshot when the host writes the accepted value back into `original`", async () => {
+    const { fetcher, calls } = deferredFetcher<string>();
+    const { result, rerender } = renderHook(({ original }) => useSuggestion({ fetcher, original, minConfidence: 0.5 }), {
+      initialProps: { original: "46005" },
+    });
+    await act(async () => calls[0]!.resolve({ value: "46004", confidence: 0.9, evidence: [] }));
+    act(() => result.current.accept());
+    // Controlled field: the host stores the accepted value as its own value.
+    rerender({ original: result.current.value });
+    expect(result.current.value).toBe("46004");
+    let restored: string | undefined;
+    act(() => {
+      restored = result.current.undo();
+    });
+    expect(restored).toBe("46005");
+    expect(result.current.value).toBe("46005");
+    // Once the host writes the restored value back, `original` is the source again.
+    rerender({ original: "46005" });
+    expect(result.current.value).toBe("46005");
+    // And the person's later typing wins.
+    rerender({ original: "46006" });
+    expect(result.current.value).toBe("46006");
+  });
+
+  it("a plain accept → undo round trip returns the original and the open state", async () => {
+    const { fetcher, calls } = deferredFetcher<string>();
+    const { result } = renderHook(() => useSuggestion({ fetcher, original: "mine", minConfidence: 0.95 }));
+    await act(async () => calls[0]!.resolve({ value: "theirs", confidence: 0.9, evidence: [] }));
+    act(() => result.current.accept());
+    let restored: string | undefined;
+    act(() => {
+      restored = result.current.undo();
+    });
+    expect(restored).toBe("mine");
+    expect(result.current.value).toBe("mine");
+    expect(result.current.state).toBe("lowConfidence");
+  });
+
+  it("object values: undo returns the very snapshot object, deep-equal to the pre-accept value", async () => {
+    type Address = { street: string; postcode: string };
+    const before: Address = { street: "Carrer de Colón 12", postcode: "46005" };
+    const fixed: Address = { street: "Carrer de Colón 12", postcode: "46004" };
+    const { fetcher, calls } = deferredFetcher<Address>();
+    const { result, rerender } = renderHook(({ original }) => useSuggestion({ fetcher, original, minConfidence: 0.5 }), {
+      initialProps: { original: before },
+    });
+    await act(async () => calls[0]!.resolve({ value: fixed, confidence: 0.9, evidence: [] }));
+    act(() => result.current.accept());
+    rerender({ original: { ...result.current.value } });
+    act(() => {
+      result.current.undo();
+    });
+    expect(result.current.value).toBe(before);
+    expect(result.current.value).toEqual({ street: "Carrer de Colón 12", postcode: "46005" });
+  });
+
+  it("undo outside `accepted` returns undefined and changes nothing", async () => {
+    const { fetcher, calls } = deferredFetcher<string>();
+    const { result } = renderHook(() => useSuggestion({ fetcher, original: "mine", minConfidence: 0.5 }));
+    await act(async () => calls[0]!.resolve({ value: "theirs", confidence: 0.9, evidence: [] }));
+    let restored: string | undefined = "sentinel";
+    act(() => {
+      restored = result.current.undo();
+    });
+    expect(restored).toBeUndefined();
+    expect(result.current.state).toBe("suggested");
+  });
+
   it("shows an in-place, keyboard-reachable Undo when accepted", async () => {
     const { onUndo, user } = setup({ state: "accepted" });
     const undo = screen.getByRole("button", { name: "Undo" });
@@ -222,6 +290,39 @@ describe("Suggestion — guarded actions", () => {
     rerender(<Suggestion variant="card" state="suggested" suggestion={{ ...candidate }} onAccept={onAccept} onDismiss={onDismiss} onUndo={onUndo} />);
     await user.click(screen.getByRole("button", { name: "Accept" }));
     expect(onAccept).toHaveBeenCalledTimes(1);
+  });
+
+  it("recovers when the host ignores an accept: a later deliberate click calls onAccept again", async () => {
+    const now = vi.spyOn(Date, "now").mockReturnValue(10_000);
+    const { onAccept, onDismiss, user } = setup();
+    await user.click(screen.getByRole("button", { name: "Accept" }));
+    expect(onAccept).toHaveBeenCalledTimes(1);
+    // The host's save failed: it stays in `suggested` with the same candidate. A moment later…
+    now.mockReturnValue(11_000);
+    await user.click(screen.getByRole("button", { name: "Accept" }));
+    expect(onAccept).toHaveBeenCalledTimes(2);
+    now.mockReturnValue(12_000);
+    await user.click(screen.getByRole("button", { name: "Dismiss" }));
+    expect(onDismiss).toHaveBeenCalledTimes(1);
+    now.mockRestore();
+  });
+
+  it("does not steal focus on a later, unrelated state change after an ignored action", async () => {
+    const user = userEvent.setup();
+    const handlers = { onAccept: vi.fn(), onDismiss: vi.fn(), onUndo: vi.fn() };
+    const view = (state: SuggestionState) => (
+      <>
+        <Suggestion variant="card" state={state} suggestion={candidate} {...handlers} />
+        <button type="button">Elsewhere</button>
+      </>
+    );
+    const { rerender } = render(view("suggested"));
+    await user.click(screen.getByRole("button", { name: "Accept" }));
+    // The host ignored it; the person moves on.
+    await user.click(screen.getByRole("button", { name: "Elsewhere" }));
+    rerender(view("loading"));
+    rerender(view("suggested"));
+    expect(screen.getByRole("button", { name: "Elsewhere" })).toHaveFocus();
   });
 
   it("a double click on Dismiss calls onDismiss exactly once", async () => {
