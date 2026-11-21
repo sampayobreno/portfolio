@@ -1,8 +1,11 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 
+import { htmlLang } from "../i18n";
+import type { Locale } from "../i18n";
 import { Badge, Button, InlineAlert, Select, Suggestion, TextField, useSuggestion } from "../index";
-import { addressStepCopy } from "./addressCopy";
+import { addressCopy } from "./addressCopy";
+import type { AddressCopy } from "./addressCopy";
 import { countryName, suggestAddress } from "./addressLookup";
 import { compareAddress } from "./compareAddress";
 import type { Address } from "./compareAddress";
@@ -11,8 +14,6 @@ import type { SimulationOptions } from "./simulate";
 import "./AddressStep.css";
 
 export { addressStepCopy } from "./addressCopy";
-
-const copy = addressStepCopy;
 
 export type { Address } from "./compareAddress";
 export { compareAddress } from "./compareAddress";
@@ -24,6 +25,8 @@ const MIN_CONFIDENCE = 0.75;
 export const DEFAULT_DEBOUNCE_MS = 300;
 
 export interface AddressStepProps {
+  /** Language of every string, including the country names. Default `en`. `pseudo` is for layout checks. */
+  locale?: Locale;
   /** The address the person starts with (typed earlier, or from a saved profile). */
   initial: Address;
   /** Story and test control for the simulated lookup: latency, or force `error` / `none`. */
@@ -35,7 +38,7 @@ export interface AddressStepProps {
 }
 
 /** The suggested address as one line, with the parts that change marked (underline and a word, not colour alone). */
-function AddressLine({ original, suggested }: { original: Address; suggested: Address }) {
+function AddressLine({ original, suggested, locale, copy }: { original: Address; suggested: Address; locale: Locale; copy: AddressCopy }) {
   const changed = new Set(compareAddress(original, suggested).map((difference) => difference.field));
   const part = (field: keyof Address, text: string) =>
     changed.has(field) ? (
@@ -49,13 +52,19 @@ function AddressLine({ original, suggested }: { original: Address; suggested: Ad
   return (
     <>
       {part("street", suggested.street)}, {part("postcode", suggested.postcode)} {part("city", suggested.city)},{" "}
-      {part("country", countryName(suggested.country))}
+      {part("country", countryName(suggested.country, locale))}
     </>
   );
 }
 
 /** Screen M2: the shipping address step of a mobile checkout. */
-export function AddressStep({ initial, simulate: simulation = {}, debounceMs = DEFAULT_DEBOUNCE_MS, onContinue }: AddressStepProps) {
+export function AddressStep({ locale = "en", ...props }: AddressStepProps) {
+  // A different locale starts the step over: the evidence of an old suggestion would stay in the old language.
+  return <AddressForm key={locale} locale={locale} {...props} />;
+}
+
+function AddressForm({ locale, initial, simulate: simulation = {}, debounceMs = DEFAULT_DEBOUNCE_MS, onContinue }: AddressStepProps & { locale: Locale }) {
+  const copy = useMemo(() => addressCopy(locale), [locale]);
   const id = useId();
   // The fields render this state. It is a controlled value: accept and undo write back into it in the
   // same handler, so it always equals what `useSuggestion` calls `value` (see AddressSuggestion).
@@ -80,7 +89,7 @@ export function AddressStep({ initial, simulate: simulation = {}, debounceMs = D
   };
 
   return (
-    <div className="demo-address" data-density="comfortable">
+    <div className="demo-address" data-density="comfortable" lang={htmlLang(locale)}>
       <header className="demo-address__header">
         <p className="demo-address__step">{copy.step}</p>
         <h2 id={`${id}-title`} className="demo-address__title">
@@ -105,6 +114,8 @@ export function AddressStep({ initial, simulate: simulation = {}, debounceMs = D
         <AddressSuggestion
           key={epoch}
           address={address}
+          locale={locale}
+          copy={copy}
           edits={edits}
           simulation={simulation}
           debounceMs={debounceMs}
@@ -131,6 +142,8 @@ export function AddressStep({ initial, simulate: simulation = {}, debounceMs = D
 
 interface AddressSuggestionProps {
   address: Address;
+  locale: Locale;
+  copy: AddressCopy;
   edits: number;
   simulation: SimulationOptions;
   debounceMs: number;
@@ -153,9 +166,9 @@ interface AddressSuggestionProps {
  *   the typed text stays, and a fresh lookup runs for it.
  * - The slot keeps a minimum height so the fields below do not jump between states.
  */
-function AddressSuggestion({ address, edits, simulation, debounceMs, onChange, onSettle }: AddressSuggestionProps) {
+function AddressSuggestion({ address, locale, copy, edits, simulation, debounceMs, onChange, onSettle }: AddressSuggestionProps) {
   const s = useSuggestion<Address>({
-    fetcher: (signal) => simulate(() => suggestAddress(address), simulation, signal),
+    fetcher: (signal) => simulate(() => suggestAddress(address, locale), simulation, signal),
     original: address,
     minConfidence: MIN_CONFIDENCE,
   });
@@ -186,7 +199,7 @@ function AddressSuggestion({ address, edits, simulation, debounceMs, onChange, o
           state={s.state}
           suggestion={s.suggestion}
           labels={copy.suggestion}
-          renderValue={(value) => <AddressLine original={address} suggested={value} />}
+          renderValue={(value) => <AddressLine original={address} suggested={value} locale={locale} copy={copy} />}
           onAccept={(value) => {
             s.accept(value);
             onChange(value);

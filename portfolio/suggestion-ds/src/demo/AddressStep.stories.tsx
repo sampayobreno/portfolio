@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
 
+import type { Locale } from "../i18n";
 import { AddressStep } from "./AddressStep";
 import type { AddressStepProps } from "./AddressStep";
 import { exampleAddresses } from "./addressLookup";
@@ -18,6 +19,8 @@ const meta = {
   args: { initial: exampleAddresses["valencia-postcode"]!.initial, simulate: { latencyMs: 600 } },
   argTypes: {
     initial: { control: "object" },
+    // Not a control: the Locale toolbar (en, es, fr, pt, pseudo) sets it. The Pseudo-localization story sets it by hand.
+    locale: { table: { disable: true } },
     simulate: {
       control: "object",
       description: 'Simulated lookup. `latencyMs` is a fixed delay; `force` is "error" or "none". There is no server.',
@@ -26,7 +29,10 @@ const meta = {
   parameters: { layout: "fullscreen", viewport: { options: viewports } },
   globals: { viewport: { value: "mobile390", isRotated: false } },
   // A new address or simulation starts the step over, so the controls always show a clean run.
-  render: (args: AddressStepProps) => <AddressStep key={`${JSON.stringify(args.initial)}-${JSON.stringify(args.simulate)}`} {...args} />,
+  render: (args: AddressStepProps, { globals }) => {
+    const locale = args.locale ?? (globals.locale as Locale);
+    return <AddressStep key={`${JSON.stringify(args.initial)}-${locale}-${JSON.stringify(args.simulate)}`} {...args} locale={locale} />;
+  },
 } satisfies Meta<AddressStepProps>;
 export default meta;
 

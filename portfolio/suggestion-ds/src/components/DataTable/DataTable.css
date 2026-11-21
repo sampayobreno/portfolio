@@ -131,6 +131,10 @@
   background: transparent;
   color: inherit;
   font: inherit;
+  /* The header cell does not wrap (a table header keeps its column narrow), but the sort button is a
+     label a person must read in full: a longer translation wraps inside it instead of being cut. */
+  white-space: normal;
+  text-align: start;
   cursor: pointer;
 }
 

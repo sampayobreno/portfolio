@@ -1,10 +1,12 @@
+import { t } from "../i18n";
 import type { Result } from "../patterns/Suggestion/types";
 
 /**
  * SIMULATED LOOKUP. There is no server and no model behind the demos: results are computed from the
  * example JSON in `./data`, after a fixed delay. The same input always gives the same output.
  */
-export const SIMULATION_NOTICE = "Simulated lookup: results come from example data after a fixed delay. No server is called.";
+/** The English text of the notice. The screens show it translated, through `t("demo.simulationNote", locale)`. */
+export const SIMULATION_NOTICE = t("demo.simulationNote", "en");
 
 /** Fixed, so the loading state is visible and the demos are repeatable. Tests pass `latencyMs: 0`. */
 export const DEFAULT_LATENCY_MS = 600;

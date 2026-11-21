@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 
+import type { Locale } from "../i18n";
 import { InvoiceMatch } from "./InvoiceMatch";
 import type { InvoiceMatchProps } from "./InvoiceMatch";
 import { invoices } from "./invoiceMatching";
@@ -17,6 +18,8 @@ const meta = {
   args: { invoiceId: "inv-0412", simulate: { latencyMs: 600 } },
   argTypes: {
     invoiceId: { control: "select", options: invoices.map((invoice) => invoice.id) },
+    // Not a control: the Locale toolbar (en, es, fr, pt, pseudo) sets it. The Pseudo-localization story sets it by hand.
+    locale: { table: { disable: true } },
     simulate: {
       control: "object",
       description: 'Simulated lookup. `latencyMs` is a fixed delay; `force` is "error" or "none". There is no server.',
@@ -25,7 +28,10 @@ const meta = {
   parameters: { layout: "fullscreen", viewport: { options: viewports } },
   globals: { viewport: { value: "desktop1440", isRotated: false } },
   // A new invoice or simulation starts the screen over, so the controls always show a clean run.
-  render: (args: InvoiceMatchProps) => <InvoiceMatch key={`${args.invoiceId}-${JSON.stringify(args.simulate)}`} {...args} />,
+  render: (args: InvoiceMatchProps, { globals }) => {
+    const locale = args.locale ?? (globals.locale as Locale);
+    return <InvoiceMatch key={`${args.invoiceId}-${locale}-${JSON.stringify(args.simulate)}`} {...args} locale={locale} />;
+  },
 } satisfies Meta<InvoiceMatchProps>;
 export default meta;
 

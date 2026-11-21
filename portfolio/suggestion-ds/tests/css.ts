@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 /** Reads a CSS file that sits next to a test: `readCss(__dirname, "X.css")`. */
@@ -93,4 +93,73 @@ export function containerQueryProblems(css: string, root: ParentNode): string[] 
     }
   }
   return problems;
+}
+
+/** The text of every `.css` file under these directories, joined. */
+export function cssUnder(...dirs: string[]): string {
+  const files: string[] = [];
+  const walk = (dir: string) => {
+    for (const name of readdirSync(dir)) {
+      const path = join(dir, name);
+      if (statSync(path).isDirectory()) walk(path);
+      else if (name.endsWith(".css")) files.push(path);
+    }
+  };
+  dirs.forEach(walk);
+  return files.map((file) => readFileSync(file, "utf8")).join("\n");
+}
+
+const INTERACTIVE = 'button, a[href], input, select, textarea, summary, label, [role="button"], [role="radio"], [role="checkbox"], [role="switch"]';
+
+const describeElement = (element: Element) =>
+  `<${element.localName}${element.className && typeof element.className === "string" ? `.${element.className.trim().split(/\s+/).join(".")}` : ""}>`;
+
+/**
+ * Pseudo-localization makes text longer, so an interactive label must be free to wrap. jsdom cannot
+ * measure a layout, so this is a structural check of the CSS: for every interactive element in `root`,
+ * report a `text-overflow: ellipsis` (the text is cut and the end is lost), and a `white-space: nowrap`
+ * or `pre` that reaches its text (the text cannot wrap, so it pushes or clips).
+ *
+ * `white-space` is inherited, so it reaches an element from itself or an ancestor; the nearest element
+ * that matches a rule declaring `white-space` decides (specificity and order are not modelled, which is
+ * enough while a rule that resets it, like `white-space: normal`, targets the element itself).
+ * Text for screen readers only (`.sds-visually-hidden`) is ignored: it is never on screen.
+ * The real check, at 320px, is visual and happens in the browser.
+ */
+export function truncationProblems(css: string, root: ParentNode): string[] {
+  const rules = [...stripComments(css).matchAll(/([^{}]+)\{([^{}]*)\}/g)].flatMap(([, selectors, body]) => {
+    const whiteSpace = /(?:^|[;\s])white-space\s*:\s*([\w-]+)/.exec(body!)?.[1];
+    const ellipsis = /text-overflow\s*:\s*ellipsis/.test(body!);
+    if (!whiteSpace && !ellipsis) return [];
+    return selectors!
+      .split(",")
+      .map((selector) => selector.trim())
+      .filter((selector) => selector && !selector.startsWith("@"))
+      .map((selector) => ({ selector, whiteSpace, ellipsis }));
+  });
+  const noWrap = (value: string | undefined) => value === "nowrap" || value === "pre";
+  const hidden = (element: Element) => element.closest(".sds-visually-hidden") !== null;
+
+  const problems: string[] = [];
+  for (const element of root.querySelectorAll(INTERACTIVE)) {
+    if (hidden(element)) continue;
+    const name = describeElement(element);
+
+    for (const { selector } of rules.filter((rule) => rule.ellipsis)) {
+      if (element.matches(selector) || [...element.querySelectorAll(selector)].some((inner) => !hidden(inner))) {
+        problems.push(`${name}: text-overflow: ellipsis (${selector})`);
+      }
+    }
+
+    for (let node: Element | null = element; node; node = node.parentElement) {
+      const decided = rules.find((rule) => rule.whiteSpace !== undefined && node!.matches(rule.selector));
+      if (!decided) continue;
+      if (noWrap(decided.whiteSpace)) problems.push(`${name}: white-space: ${decided.whiteSpace} (${decided.selector})`);
+      break;
+    }
+    for (const { selector, whiteSpace } of rules.filter((rule) => noWrap(rule.whiteSpace))) {
+      if ([...element.querySelectorAll(selector)].some((inner) => !hidden(inner))) problems.push(`${name}: inner text with white-space: ${whiteSpace} (${selector})`);
+    }
+  }
+  return [...new Set(problems)];
 }

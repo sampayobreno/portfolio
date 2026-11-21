@@ -1,4 +1,4 @@
-import { containerQueryBlocks, containerQueryProblems, containerSelectors, ruleSelectors } from "./css";
+import { containerQueryBlocks, containerQueryProblems, containerSelectors, ruleSelectors, truncationProblems } from "./css";
 
 function dom(html: string): HTMLElement {
   const root = document.createElement("div");
@@ -39,5 +39,33 @@ describe("container query structure check", () => {
       ".grid: has no container ancestor",
     );
     expect(containerQueryProblems(sound, dom('<div class="box"></div>'))).toContain(".grid: matches nothing in the rendered DOM");
+  });
+});
+
+describe("truncation structure check (pseudo-localization)", () => {
+  it("flags ellipsis and nowrap that reach an interactive label, including through an ancestor", () => {
+    const css = `
+      .cell { white-space: nowrap; }
+      .cut { overflow: hidden; text-overflow: ellipsis; }
+      .tag, .tag-wrap { white-space: nowrap; }
+    `;
+    const html = '<table><tr><th class="cell"><button>Sort</button></th><td><a href="#" class="cut">Open</a></td><td><button><span class="tag">x</span></button></td></tr></table>';
+    expect(truncationProblems(css, dom(html))).toEqual([
+      "<button>: white-space: nowrap (.cell)",
+      "<a.cut>: text-overflow: ellipsis (.cut)",
+      "<button>: inner text with white-space: nowrap (.tag)",
+    ]);
+  });
+
+  it("accepts an interactive element that resets white-space on itself, and nowrap on non-interactive or hidden text", () => {
+    const css = `
+      .cell { white-space: nowrap; }
+      .sort { white-space: normal; }
+      .badge { white-space: nowrap; }
+      .sds-visually-hidden { white-space: nowrap; }
+    `;
+    const html =
+      '<table><tr><th class="cell"><button class="sort">Sort</button></th><td><span class="badge">New</span></td><td><label><span class="sds-visually-hidden">Pick</span></label></td></tr></table>';
+    expect(truncationProblems(css, dom(html))).toEqual([]);
   });
 });

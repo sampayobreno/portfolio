@@ -1,6 +1,8 @@
 import { useCallback, useId, useMemo, useRef, useState } from "react";
 import type { RefObject } from "react";
 
+import { htmlLang } from "../i18n";
+import type { Locale } from "../i18n";
 import { Badge, Button, DataTable, Dialog, EmptyState, Radio, Suggestion, ToastProvider, useSuggestion, useToast } from "../index";
 import type { DataTableColumn } from "../index";
 import {
@@ -16,49 +18,58 @@ import {
 import type { Invoice, PurchaseOrder } from "./invoiceMatching";
 import { simulate } from "./simulate";
 import type { SimulationOptions } from "./simulate";
-import { invoiceMatchCopy } from "./invoiceCopy";
+import { invoiceCopy } from "./invoiceCopy";
+import type { InvoiceCopy } from "./invoiceCopy";
 import "./InvoiceMatch.css";
 
 export { invoiceMatchCopy } from "./invoiceCopy";
 
-const copy = invoiceMatchCopy;
-
 export interface InvoiceMatchProps {
   invoiceId: string;
+  /** Language of every string, and of the number and date formats. Default `en`. `pseudo` is for layout checks. */
+  locale?: Locale;
   /** Story and test control for the simulated lookup: latency, or force `error` / `none`. */
   simulate?: SimulationOptions;
 }
 
 /** Screen D4: the exception detail of an invoice that has no purchase order yet. */
-export function InvoiceMatch(props: InvoiceMatchProps) {
+export function InvoiceMatch({ locale = "en", ...props }: InvoiceMatchProps) {
+  // Copy for the locale, built once per locale; the toast's labels belong to the provider.
+  const copy = useMemo(() => invoiceCopy(locale), [locale]);
   return (
-    <ToastProvider density="compact">
-      <InvoiceMatchScreen {...props} />
+    <ToastProvider density="compact" labels={copy.toast}>
+      <InvoiceMatchScreen {...props} locale={locale} copy={copy} />
     </ToastProvider>
   );
 }
 
-function InvoiceMatchScreen({ invoiceId, simulate: simulation = {} }: InvoiceMatchProps) {
+interface ScreenProps extends Omit<InvoiceMatchProps, "locale"> {
+  locale: Locale;
+  copy: InvoiceCopy;
+}
+
+function InvoiceMatchScreen({ invoiceId, simulate: simulation = {}, locale, copy }: ScreenProps) {
   const invoice = findInvoice(invoiceId);
   if (!invoice) {
     return (
-      <div className="demo-invoice" data-density="compact">
+      <div className="demo-invoice" data-density="compact" lang={htmlLang(locale)}>
         <EmptyState title={copy.notFoundTitle} description={copy.notFoundDescription} density="compact" />
       </div>
     );
   }
-  // Keyed by invoice and simulation, so a different invoice starts the screen over.
-  return <InvoiceDetail key={`${invoice.id}-${JSON.stringify(simulation)}`} invoice={invoice} simulation={simulation} />;
+  // Keyed by invoice, simulation and locale, so a different one starts the screen over (the evidence
+  // rows of an old suggestion would otherwise stay in the previous language).
+  return <InvoiceDetail key={`${invoice.id}-${locale}-${JSON.stringify(simulation)}`} invoice={invoice} simulation={simulation} locale={locale} copy={copy} />;
 }
 
-function amountDifference(invoice: Invoice, order: PurchaseOrder): string {
+function amountDifference(invoice: Invoice, order: PurchaseOrder, locale: Locale, copy: InvoiceCopy): string {
   const delta = Math.round((order.amount - invoice.amount) * 100) / 100;
   if (delta === 0) return copy.table.amountSame;
-  const text = formatMoney(Math.abs(delta), order.currency);
+  const text = formatMoney(Math.abs(delta), order.currency, locale);
   return delta < 0 ? copy.table.amountLower(text) : copy.table.amountHigher(text);
 }
 
-function InvoiceDetail({ invoice, simulation }: { invoice: Invoice; simulation: SimulationOptions }) {
+function InvoiceDetail({ invoice, simulation, locale, copy }: { invoice: Invoice; simulation: SimulationOptions; locale: Locale; copy: InvoiceCopy }) {
   const id = useId();
   const toast = useToast();
   const [matchedId, setMatchedId] = useState<string | null>(null);
@@ -72,7 +83,7 @@ function InvoiceDetail({ invoice, simulation }: { invoice: Invoice; simulation: 
 
   // `original` is the live matched PO (null = unmatched); a primitive, so its identity is stable.
   const s = useSuggestion<string | null>({
-    fetcher: (signal) => simulate(() => suggestPurchaseOrder(invoice, copy.evidence), simulation, signal),
+    fetcher: (signal) => simulate(() => suggestPurchaseOrder(invoice, copy.evidence, locale), simulation, signal),
     original: matchedId,
     minConfidence: policy.minConfidence,
   });
@@ -192,20 +203,20 @@ function InvoiceDetail({ invoice, simulation }: { invoice: Invoice; simulation: 
       sortValue: (order) => order.amount,
       cell: (order) => (
         <span className="demo-invoice__amount">
-          <span>{formatMoney(order.amount, order.currency)}</span>
-          <span className="demo-invoice__amount-diff">{amountDifference(invoice, order)}</span>
+          <span>{formatMoney(order.amount, order.currency, locale)}</span>
+          <span className="demo-invoice__amount-diff">{amountDifference(invoice, order, locale, copy)}</span>
         </span>
       ),
     },
-    { id: "delivery", header: copy.table.delivery, sortValue: (order) => order.deliveryDate, cell: (order) => formatDate(order.deliveryDate) },
+    { id: "delivery", header: copy.table.delivery, sortValue: (order) => order.deliveryDate, cell: (order) => formatDate(order.deliveryDate, locale) },
   ];
 
   const reason = noSuggestionReason(invoice);
   const noSuggestionText =
-    reason === "amount-limit" ? copy.noSuggestion["amount-limit"](formatMoney(policy.amountLimit, invoice.currency)) : copy.noSuggestion[reason];
+    reason === "amount-limit" ? copy.noSuggestion["amount-limit"](formatMoney(policy.amountLimit, invoice.currency, locale)) : copy.noSuggestion[reason];
 
   return (
-    <section className="demo-invoice" data-density="compact" aria-labelledby={`${id}-title`}>
+    <section className="demo-invoice" data-density="compact" lang={htmlLang(locale)} aria-labelledby={`${id}-title`}>
       {/* The section is the query container; the grid is its child, so the @container rules can style it. */}
       <div className="demo-invoice__layout">
       <header className="demo-invoice__header">
@@ -233,11 +244,11 @@ function InvoiceDetail({ invoice, simulation }: { invoice: Invoice; simulation: 
             </div>
             <div>
               <dt>{copy.facts.amount}</dt>
-              <dd>{formatMoney(invoice.amount, invoice.currency)}</dd>
+              <dd>{formatMoney(invoice.amount, invoice.currency, locale)}</dd>
             </div>
             <div>
               <dt>{copy.facts.date}</dt>
-              <dd>{formatDate(invoice.date)}</dd>
+              <dd>{formatDate(invoice.date, locale)}</dd>
             </div>
             <div>
               <dt>{copy.facts.reference}</dt>
@@ -257,6 +268,7 @@ function InvoiceDetail({ invoice, simulation }: { invoice: Invoice; simulation: 
           <div ref={tableRef}>
             <DataTable
               aria-label={copy.table.caption}
+              labels={copy.dataTable}
               columns={columns}
               rows={orders}
               getRowId={(order) => order.id}
@@ -311,6 +323,7 @@ function InvoiceDetail({ invoice, simulation }: { invoice: Invoice; simulation: 
           density="compact"
           state={s.state}
           suggestion={s.suggestion}
+          labels={copy.suggestion}
           renderValue={(poId) => (poId === null ? null : `${poId} · ${findPurchaseOrder(poId)?.supplier ?? ""}`)}
           onAccept={(poId) => {
             if (poId !== null) matchViaSuggestion(poId);
@@ -329,7 +342,7 @@ function InvoiceDetail({ invoice, simulation }: { invoice: Invoice; simulation: 
       </aside>
       </div>
 
-      <Dialog open={confirmOpen} onClose={() => setConfirmOpen(false)} title={copy.discard.title} destructive density="compact" returnFocusTo={returnFocusTo}>
+      <Dialog open={confirmOpen} onClose={() => setConfirmOpen(false)} title={copy.discard.title} closeLabel={copy.close} destructive density="compact" returnFocusTo={returnFocusTo}>
         <p className="demo-dialog__text">{copy.discard.body}</p>
         <div className="demo-dialog__actions">
           <Button variant="secondary" density="compact" data-autofocus="" onClick={() => setConfirmOpen(false)}>

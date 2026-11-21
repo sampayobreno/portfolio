@@ -1,32 +1,48 @@
-import data from "./data/addresses.json";
+import { t } from "../i18n";
+import type { Locale } from "../i18n";
+import { suggestionLabels } from "../i18n/labels";
 import type { Address } from "./compareAddress";
-import { SIMULATION_NOTICE } from "./simulate";
 
 /**
- * Every string a person reads on this screen, in one place so it can move to i18n later (English only
- * for now). "Automatic suggestion" is fixed by the pattern and comes from the Suggestion component.
+ * Every string a person reads on screen M2, resolved for one locale (the words live in
+ * `src/i18n/*.json`). "Automatic suggestion" comes from the Suggestion labels: translated, but still
+ * saying it is automatic.
  */
-export const addressStepCopy = {
-  step: "Step 2 of 4",
-  title: "Shipping address",
-  exampleData: "Example data",
-  exampleNote: `${data._notice} The lookup is simulated.`,
-  simulationNote: SIMULATION_NOTICE,
-  fields: { street: "Street", postcode: "Postcode", city: "City", country: "Country" } satisfies Record<keyof Address, string>,
-  /** The options of the country select, by ISO code. */
-  countries: [
-    { value: "ES", label: "Spain" },
-    { value: "FR", label: "France" },
-    { value: "PT", label: "Portugal" },
-    { value: "IT", label: "Italy" },
-  ],
-  notEntered: "Not entered",
-  changedHint: "changed",
-  suggestion: {
-    suggested: "Check the address before you use the suggestion.",
-    accept: "Use suggestion",
-    dismiss: "Keep mine",
-  },
-  continue: "Continue to payment",
-  saved: "Address saved. Next step: payment.",
-};
+export function addressCopy(locale: Locale = "en") {
+  return {
+    step: t("address.step", locale, { current: 2, total: 4 }),
+    title: t("address.title", locale),
+    exampleData: t("demo.exampleData", locale),
+    exampleNote: t("address.exampleNote", locale),
+    simulationNote: t("demo.simulationNote", locale),
+    fields: {
+      street: t("address.field.street", locale),
+      postcode: t("address.field.postcode", locale),
+      city: t("address.field.city", locale),
+      country: t("address.field.country", locale),
+    } satisfies Record<keyof Address, string>,
+    /** The options of the country select, by ISO code. Country names are UI copy, so they are translated. */
+    countries: [
+      { value: "ES", label: t("address.country.ES", locale) },
+      { value: "FR", label: t("address.country.FR", locale) },
+      { value: "PT", label: t("address.country.PT", locale) },
+      { value: "IT", label: t("address.country.IT", locale) },
+    ],
+    notEntered: t("address.notEntered", locale),
+    changedHint: t("address.changedHint", locale),
+    /** The pattern's labels, with the checkout's own wording for the three that name the action. */
+    suggestion: {
+      ...suggestionLabels(locale),
+      suggested: t("address.suggestion.suggested", locale),
+      accept: t("address.suggestion.accept", locale),
+      dismiss: t("address.suggestion.dismiss", locale),
+    },
+    continue: t("address.continue", locale),
+    saved: t("address.saved", locale),
+  };
+}
+
+export type AddressCopy = ReturnType<typeof addressCopy>;
+
+/** The English copy, for tests and anything that does not care about the locale. */
+export const addressStepCopy: AddressCopy = addressCopy("en");
