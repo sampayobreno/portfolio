@@ -1,8 +1,8 @@
 import Image from "next/image";
 import styles from "./ProjectCover.module.css";
 
-// Editorial photo (when the project has one) + an interface sketch drawn in code. A project without a
-// cover image gets a typographic cover instead, so nothing ever points at a missing file.
+// A real screenshot (when the project has one) or a typographic cover with an interface sketch drawn in
+// code, so nothing ever points at a missing file.
 function Mock({ kind }) {
   if (kind === "queue") {
     return (
@@ -72,13 +72,20 @@ function Mock({ kind }) {
   );
 }
 
-export function ProjectCover({ project, priority = false, sizes = "(max-width: 760px) 100vw, 60vw" }) {
+// A cover screenshot carries its own alt text where it is the page's figure (the case page passes `alt`);
+// in cards it stays decorative (alt=""), because the card's link text already names the project.
+export function ProjectCover({ project, priority = false, alt = "", sizes = "(max-width: 760px) 100vw, 60vw" }) {
   const cover = project.cover;
+  if (cover) {
+    return (
+      <div className={`${styles.cover} ${styles.screenshot}`}>
+        <Image src={cover.src} alt={alt} fill preload={priority} sizes={sizes} className={styles.photo} style={{ objectPosition: cover.position ?? "50% 50%" }} />
+      </div>
+    );
+  }
   return (
-    <div className={cover ? styles.cover : `${styles.cover} ${styles.typographic}`}>
-      {cover
-        ? <Image src={cover.src} alt="" fill priority={priority} sizes={sizes} className={styles.photo} />
-        : <span className={styles.typo} aria-hidden="true">{project.title}</span>}
+    <div className={`${styles.cover} ${styles.typographic}`}>
+      <span className={styles.typo} aria-hidden="true">{project.title}</span>
       <div className={styles.mockWrap} aria-hidden="true"><Mock kind={project.mock} /></div>
     </div>
   );

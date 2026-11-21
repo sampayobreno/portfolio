@@ -51,8 +51,10 @@ export function CaseGuide({ sections, label, variant = "inline", contentLang }) 
       </nav>
       <div className={variant === "floating" ? `${styles.pillWrap} ${styles.pillWrapWide}` : styles.pillWrap} data-open={open || undefined}>
         {open && <div className={styles.pillPanel} id="case-guide-panel">{list}</div>}
-        <button type="button" className={styles.pill} aria-expanded={open} aria-controls="case-guide-panel" aria-label={`${label}: ${current.label}`} onClick={() => setOpen((value) => !value)}>
-          <span className={styles.pillCount}>{String(active + 1).padStart(2, "0")} / {count}</span>
+        {/* The name is the visible text with the guide's label before it (WCAG 2.5.3: the name contains what is shown). */}
+        <button type="button" className={styles.pill} aria-expanded={open} aria-controls="case-guide-panel" onClick={() => setOpen((value) => !value)}>
+          <span className={styles.srOnly}>{label}:</span>{" "}
+          <span className={styles.pillCount}>{String(active + 1).padStart(2, "0")} / {count}</span>{" "}
           <span className={styles.pillLabel} lang={contentLang}>{current.label}</span>
           <span className={styles.pillProgress} aria-hidden="true"><span style={{ transform: `scaleX(${(active + 1) / sections.length})` }} /></span>
         </button>

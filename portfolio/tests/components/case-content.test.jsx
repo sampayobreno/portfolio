@@ -1,10 +1,11 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { CaseContent } from "@/components/site/CaseContent";
+import { ProjectCard } from "@/components/site/ProjectCard";
 import { getPortfolioCase } from "@/lib/portfolioCases3";
 
 vi.mock("next/image", () => ({
-  default: ({ fill: _fill, priority: _priority, ...props }) => <img alt="" {...props} />,
+  default: ({ fill: _fill, priority: _priority, preload: _preload, ...props }) => <img alt="" {...props} />,
 }));
 
 beforeAll(() => {
@@ -52,5 +53,54 @@ describe("CaseContent for the concept cases", () => {
     const guideList = container.querySelector("nav ol");
     expect(guideList).toHaveAttribute("lang", "en");
     expect(guideList).toHaveTextContent("Problem");
+  });
+
+  it("renders case 3 in its own section order, with numbered figures, alt text and a code excerpt", () => {
+    const project = getPortfolioCase("one-pattern-two-products", "en");
+    const { container } = render(<CaseContent project={project} lang="en" />);
+    const guideLabels = [...container.querySelectorAll("nav ol a")].map((link) => link.textContent.replace(/^\d+/, ""));
+    expect(guideLabels).toEqual(["Result", "The system problem", "The pattern", "Foundations", "Decisions", "Accessibility and languages", "Validation", "AI in the process", "Reflection"]);
+    const sectionIds = [...container.querySelectorAll("article section[id]")].map((section) => section.id);
+    expect(sectionIds).toEqual(["result", "problem", "pattern", "foundations", "decisions", "accessibility", "validation", "ai", "reflection"]);
+    // Every figure image carries the alt text from the data and a numbered caption.
+    const figures = [...container.querySelectorAll("section figure")];
+    const images = figures.filter((figure) => figure.querySelector("img"));
+    expect(images.length).toBe(Object.values(project.figures).flat().filter((figure) => figure.src).length);
+    images.forEach((figure, i) => {
+      expect(figure.querySelector("img").getAttribute("alt").length).toBeGreaterThan(40);
+      expect(figure.querySelector("figcaption")).toHaveTextContent(`Fig. ${i + 1}`);
+    });
+    // Code excerpts are keyboard-scrollable and named; diagrams scroll inside a named region.
+    const code = container.querySelector("pre");
+    expect(code).toHaveAttribute("tabindex", "0");
+    expect(code.getAttribute("aria-label")).toMatch(/^Code excerpt/);
+    expect(within(container.querySelector("#problem")).getByRole("region", { name: /Figure 1, scrolls sideways/ })).toBeInTheDocument();
+    // The validation list keeps human checks open.
+    expect(within(container.querySelector("#validation")).getAllByText(/To be validated/).length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("shows the cover screenshot with its alt text and credit on the case page, and keeps it decorative in cards", () => {
+    const project = getPortfolioCase("invoice-exceptions", "en");
+    const { container, unmount } = render(<CaseContent project={project} lang="en" />);
+    const cover = container.querySelector("figure img");
+    expect(cover).toHaveAttribute("src", project.cover.src);
+    expect(cover).toHaveAttribute("alt", project.cover.alt);
+    expect(screen.getAllByText("Screenshot from the Suggestion DS demo").length).toBeGreaterThan(0);
+    unmount();
+    const card = render(<ProjectCard project={project} index={0} lang="en" />);
+    expect(card.container.querySelector("img")).toHaveAttribute("alt", "");
+  });
+
+  it("keeps the figure captions and the cover credit in English on /fr", () => {
+    const { container } = render(<CaseContent project={getPortfolioCase("one-pattern-two-products", "fr")} lang="fr" />);
+    expect(container.querySelector("figure figcaption").closest("[lang]")).toHaveAttribute("lang", "en");
+    expect(container.querySelector("#result figcaption, section figure figcaption").closest("[lang]")).toHaveAttribute("lang", "en");
+  });
+
+  it("names the mobile section pill with its visible text, so voice control can say what is shown", () => {
+    render(<CaseContent project={getPortfolioCase("invoice-exceptions", "en")} lang="en" />);
+    const pill = screen.getByRole("button", { expanded: false, name: /^Case sections:/ });
+    expect(pill).toHaveAccessibleName("Case sections: 01 / 07 Problem");
+    expect(pill).not.toHaveAttribute("aria-label");
   });
 });

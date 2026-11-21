@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import shell from "./EditorialShell.module.css";
 import styles from "./CasePage.module.css";
@@ -6,18 +7,57 @@ import { ProjectCard } from "./ProjectCard";
 import { ProjectCover } from "./ProjectCover";
 import { RollText } from "./RollText";
 import { Words } from "./Words";
-import { CASE_SECTIONS, getPortfolioCases, getWorkLabels } from "@/lib/portfolioCases3";
+import { getCaseSections, getPortfolioCases, getWorkLabels } from "@/lib/portfolioCases3";
 
 const isExternal = (href) => /^https?:\/\//.test(href);
+const FIGURE_SIZES = "(max-width: 900px) 100vw, 62vw";
 
-// Case study template (snapshot → problem → evidence → options → decisions → solution → outcomes →
-// reflection) for the three concept projects. The case text is English; on /fr the page chrome is
-// French, a short notice says so, and the English content carries lang="en".
+// Section text: a string, or paragraphs where an item may be { list: [...] }. The first section opens with a lead.
+function SectionText({ value, lead }) {
+  const blocks = Array.isArray(value) ? value : [value];
+  return blocks.map((block, i) => {
+    if (block && typeof block === "object") {
+      return <ul key={i} className={styles.list} data-reveal>{block.list.map((item) => <li key={item}>{item}</li>)}</ul>;
+    }
+    return <p key={i} className={lead && i === 0 ? `${styles.text} ${styles.textLead}` : styles.text} data-reveal>{block}</p>;
+  });
+}
+
+// One figure: an image with its alt text and caption, or a short code excerpt. Diagrams and wide grids
+// ("scroll") keep a readable size on small screens and scroll sideways inside their own region.
+function CaseFigure({ figure, number }) {
+  if (figure.code) {
+    return (
+      <figure className={`${styles.figure} ${styles.codeFigure}`} data-reveal>
+        <pre className={styles.code} tabIndex={0} aria-label={`Code excerpt: ${figure.caption}`}><code data-language={figure.language}>{figure.code}</code></pre>
+        <figcaption className={styles.caption}>{figure.caption}</figcaption>
+      </figure>
+    );
+  }
+  const layout = figure.layout === "narrow" ? styles.figureNarrow : "";
+  const image = <Image src={figure.src} alt={figure.alt} width={figure.width} height={figure.height} sizes={figure.layout === "narrow" ? "(max-width: 560px) 100vw, 28rem" : FIGURE_SIZES} className={styles.figureImage} />;
+  return (
+    <figure className={`${styles.figure} ${layout}`} data-reveal>
+      {figure.layout === "scroll"
+        ? <div className={styles.figureScroll} style={{ "--scroll-width": `${figure.scrollWidth ?? 40}rem` }} tabIndex={0} role="region" aria-label={`Figure ${number}, scrolls sideways on small screens`}>{image}</div>
+        : image}
+      <figcaption className={styles.caption}><span className={styles.figureNumber}>Fig. {number}</span> {figure.caption}</figcaption>
+    </figure>
+  );
+}
+
+// Case study template for the three concept projects. Cases 1 and 2 use the shared sections (problem →
+// evidence → options → decisions → solution → outcomes → reflection); a case may bring its own order
+// (`sectionOrder`). Figures follow the text of their section. The case text is English; on /fr the page
+// chrome is French, a short notice says so, and the English content carries lang="en".
 export function CaseContent({ project, lang = "en" }) {
   const fr = lang === "fr";
   const prefix = fr ? "/fr" : "";
   const contentLang = project.contentLang && project.contentLang !== lang ? project.contentLang : undefined;
-  const sections = CASE_SECTIONS.map(([id, label]) => ({ id, label }));
+  const sections = getCaseSections(project).map(([id, label]) => ({ id, label }));
+  // Image figures are numbered in reading order; code excerpts are not.
+  let figureCount = 0;
+  const figuresFor = (id) => (project.figures?.[id] ?? []).map((figure) => ({ figure, number: figure.code ? undefined : ++figureCount }));
   const all = getPortfolioCases(lang);
   const links = [
     [project.demoHref, "Live demo"],
@@ -58,34 +98,44 @@ export function CaseContent({ project, lang = "en" }) {
 
         <figure className={styles.cover}>
           <div className={styles.inner}>
-            <div data-reveal="mask" style={{ "--d": 200 }}><ProjectCover project={project} priority sizes="(max-width: 760px) 100vw, 1400px" /></div>
-            <figcaption>{project.cover ? `${fr ? "Image d’ambiance" : "Mood image"} · ${project.cover.credit}` : fr ? "Esquisse d’interface, illustrative" : "Interface sketch, illustrative"}</figcaption>
+            <div data-reveal="mask" style={{ "--d": 200 }} lang={contentLang}><ProjectCover project={project} priority alt={project.cover?.alt} sizes="(max-width: 760px) 100vw, 1400px" /></div>
+            {project.cover
+              ? <figcaption lang={contentLang}>{project.cover.credit}</figcaption>
+              : <figcaption>{fr ? "Esquisse d’interface, illustrative" : "Interface sketch, illustrative"}</figcaption>}
           </div>
         </figure>
 
         <div className={`${styles.inner} ${styles.body}`}>
           <CaseGuide sections={sections} label={fr ? "Sections du cas" : "Case sections"} contentLang={contentLang} />
           <div className={styles.sections} lang={contentLang}>
-            {sections.map(({ id, label }, i) => (
-              <section key={id} id={id} className={styles.section} aria-labelledby={`${id}-title`}>
-                <p className={styles.sectionLabel} data-reveal><span className="eyebrow-num">{String(i + 1).padStart(2, "0")}</span> / {label.toUpperCase()}</p>
-                {id === "decisions" ? (
-                  <>
-                    <h2 id={`${id}-title`} className={styles.sectionTitle} data-reveal>What was decided, and why.</h2>
-                    <ol className={styles.decisions}>
-                      {project.sections.decisions.map(([title, body], n) => (
-                        <li key={title} data-reveal style={{ "--d": n * 120 }}><span>{String(n + 1).padStart(2, "0")}</span><div><h3>{title}</h3><p>{body}</p></div></li>
-                      ))}
-                    </ol>
-                  </>
-                ) : (
-                  <>
-                    <h2 id={`${id}-title`} className={styles.srOnly}>{label}</h2>
-                    <p className={id === "problem" ? `${styles.text} ${styles.textLead}` : styles.text} data-reveal>{project.sections[id]}</p>
-                  </>
-                )}
-              </section>
-            ))}
+            {sections.map(({ id, label }, i) => {
+              const figures = figuresFor(id);
+              return (
+                <section key={id} id={id} className={styles.section} aria-labelledby={`${id}-title`}>
+                  <p className={styles.sectionLabel} data-reveal><span className="eyebrow-num">{String(i + 1).padStart(2, "0")}</span> / {label.toUpperCase()}</p>
+                  {id === "decisions" ? (
+                    <>
+                      <h2 id={`${id}-title`} className={styles.sectionTitle} data-reveal>What was decided, and why.</h2>
+                      <ol className={styles.decisions}>
+                        {project.sections.decisions.map(([title, body], n) => (
+                          <li key={title} data-reveal style={{ "--d": n * 120 }}><span>{String(n + 1).padStart(2, "0")}</span><div><h3>{title}</h3><p>{body}</p></div></li>
+                        ))}
+                      </ol>
+                    </>
+                  ) : (
+                    <>
+                      <h2 id={`${id}-title`} className={styles.srOnly}>{label}</h2>
+                      <div className={styles.prose}><SectionText value={project.sections[id]} lead={i === 0} /></div>
+                    </>
+                  )}
+                  {figures.length > 0 && (
+                    <div className={styles.figures}>
+                      {figures.map(({ figure, number }) => <CaseFigure key={figure.src ?? figure.caption} figure={figure} number={number} />)}
+                    </div>
+                  )}
+                </section>
+              );
+            })}
           </div>
         </div>
 
