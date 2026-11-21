@@ -1,0 +1,29 @@
+/* The whole control is the native select, so the full box is clickable. */
+.sds-select__control {
+  padding-inline: 0;
+}
+
+.sds-select__input {
+  align-self: stretch;
+  inline-size: 100%;
+  padding-inline: var(--density-padding-inline) calc(var(--density-padding-inline) + var(--space-5));
+  appearance: none;
+  cursor: pointer;
+}
+
+.sds-select__input:disabled {
+  cursor: not-allowed;
+}
+
+.sds-select__chevron {
+  position: absolute;
+  inset-inline-end: var(--density-padding-inline);
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  color: var(--color-text-secondary);
+  pointer-events: none;
+}
+
+.sds-select__control[data-disabled] .sds-select__chevron {
+  color: var(--color-text-muted);
+}

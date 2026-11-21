@@ -1,0 +1,4 @@
+/* Layout and states live in ../shared.css; only text-field specifics here. */
+.sds-field__control:has(> .sds-field__input[type="number"]) .sds-field__input {
+  font-variant-numeric: tabular-nums;
+}

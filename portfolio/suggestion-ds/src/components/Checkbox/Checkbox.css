@@ -1,0 +1,42 @@
+.sds-checkbox__box {
+  border-radius: var(--radius-sm);
+}
+
+.sds-checkbox__box svg {
+  opacity: 0;
+}
+
+.sds-checkbox__dash {
+  display: none;
+}
+
+.sds-choice__input:checked + .sds-checkbox__box,
+.sds-choice__input:indeterminate + .sds-checkbox__box {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.sds-choice__input:checked + .sds-checkbox__box svg,
+.sds-choice__input:indeterminate + .sds-checkbox__box svg {
+  opacity: 1;
+}
+
+/* Indeterminate shows a dash, so it differs from checked by shape, not only by colour. */
+.sds-choice__input:indeterminate + .sds-checkbox__box .sds-checkbox__check {
+  display: none;
+}
+.sds-choice__input:indeterminate + .sds-checkbox__box .sds-checkbox__dash {
+  display: inline;
+}
+
+.sds-choice__input:checked:disabled + .sds-checkbox__box,
+.sds-choice__input:indeterminate:disabled + .sds-checkbox__box {
+  background: var(--color-surface-sunken);
+  border-color: var(--color-border-subtle);
+  color: var(--color-text-muted);
+}
+
+.sds-choice__row[data-invalid] .sds-choice__input:checked + .sds-checkbox__box,
+.sds-choice__row[data-invalid] .sds-choice__input:indeterminate + .sds-checkbox__box {
+  border-color: var(--color-status-danger);
+}

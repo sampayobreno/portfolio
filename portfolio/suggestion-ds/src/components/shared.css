@@ -1,0 +1,133 @@
+/*
+ * Shared by the form controls. Semantic tokens only (no primitive colour scales).
+ *
+ * Target size: controls are at least 44px tall in comfortable density and take
+ * --density-control-height (32px) in compact, which is above the 24px minimum.
+ */
+:root,
+[data-density="comfortable"] {
+  --sds-target-size: 44px;
+}
+
+[data-density="compact"] {
+  --sds-target-size: var(--density-control-height);
+}
+
+/* Visible keyboard focus, the same ring on every control. */
+.sds-focus-ring {
+  outline: var(--border-width-medium) solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.sds-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-sans);
+}
+
+.sds-field__label {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-line-height-sm);
+}
+
+.sds-field__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  min-block-size: var(--sds-target-size);
+  padding-inline: var(--density-padding-inline);
+  border: var(--border-width-thin) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  color: var(--color-text-primary);
+}
+
+.sds-field__control:hover:not([data-disabled]) {
+  border-color: var(--color-border-strong);
+}
+
+.sds-field__control:focus-within {
+  border-color: var(--color-border-focus);
+  outline: var(--border-width-medium) solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.sds-field__control[data-invalid] {
+  border-color: var(--color-status-danger);
+  border-width: var(--border-width-medium);
+}
+
+.sds-field__control[data-disabled] {
+  border-color: var(--color-border-subtle);
+  background: var(--color-surface-sunken);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.sds-field__input {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--density-padding-block) 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--font-size-md);
+  line-height: var(--font-line-height-md);
+  outline: none;
+}
+
+.sds-field__input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.sds-field__input:disabled {
+  cursor: not-allowed;
+}
+
+.sds-field__affix {
+  flex: none;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-line-height-sm);
+}
+
+.sds-field__control[data-disabled] .sds-field__affix {
+  color: var(--color-text-muted);
+}
+
+.sds-field__help {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-line-height-sm);
+}
+
+.sds-field__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  margin: 0;
+  color: var(--color-status-danger);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-line-height-sm);
+}
+
+.sds-field__error-icon {
+  flex: none;
+  margin-block-start: 2px;
+}
+
+@media (forced-colors: active) {
+  .sds-field__control:focus-within {
+    outline-color: Highlight;
+  }
+}
