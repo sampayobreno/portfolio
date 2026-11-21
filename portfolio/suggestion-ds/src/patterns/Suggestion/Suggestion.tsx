@@ -59,6 +59,21 @@ export const defaultSuggestionLabels: SuggestionLabels = {
   retry: "Try again",
 };
 
+/**
+ * How tall the loading placeholder is, in the units of the result it stands in for. The skeleton draws the
+ * same rows (value, evidence rows, actions) with the same spacing as the result, so when the answer
+ * arrives the content below the suggestion does not jump. Only the host knows what it will show, so it
+ * passes the expected shape; the defaults suit a one-line value with three one-line evidence rows.
+ */
+export interface SuggestionLoadingShape {
+  /** Lines of the suggested value. Default 1. */
+  valueLines?: number;
+  /** Evidence rows. Default 3. */
+  evidenceRows?: number;
+  /** Lines of the values inside each evidence row. Default 1. */
+  evidenceLines?: number;
+}
+
 export interface SuggestionProps<T> {
   /** `inline` sits inside a form, under the field it corrects. `card` sits in a side panel. */
   variant: "inline" | "card";
@@ -80,6 +95,14 @@ export interface SuggestionProps<T> {
   /** How to show the suggested value. Defaults to the value itself when it is a string or number. */
   renderValue?: (value: T) => ReactNode;
   labels?: Partial<SuggestionLabels>;
+  /** The expected size of the result, so the loading placeholder reserves it (see `SuggestionLoadingShape`). */
+  loadingShape?: SuggestionLoadingShape;
+  /**
+   * A stand-in for the suggested value while loading, for example the value the person typed. It is laid out
+   * invisibly (and hidden from assistive tech) so the placeholder wraps over as many lines as the answer is
+   * likely to in this language and width. When absent the placeholder uses `loadingShape.valueLines`.
+   */
+  loadingPreview?: ReactNode;
   density?: Density;
   className?: string;
 }
@@ -112,6 +135,66 @@ function defaultRender(value: unknown): ReactNode {
   return typeof value === "string" || typeof value === "number" ? value : null;
 }
 
+function bars(lines: number) {
+  return Array.from({ length: Math.max(1, Math.round(lines)) }, (_, index) => <span key={index} className="sds-suggestion__skeleton-bar" />);
+}
+
+/**
+ * The loading placeholder. It reuses the classes of the result's rows (value, evidence list, actions), so
+ * padding, gaps, borders and the narrow-container layout are the result's own, and fills them with bars
+ * one text line tall. Hidden from assistive tech: the status line says "loading".
+ */
+function Skeleton({ shape, preview, labels, density }: { shape: SuggestionLoadingShape | undefined; preview: ReactNode; labels: SuggestionLabels; density: Density | undefined }) {
+  const valueLines = shape?.valueLines ?? 1;
+  const evidenceRows = shape?.evidenceRows ?? 3;
+  const evidenceLines = shape?.evidenceLines ?? 1;
+  return (
+    <div className="sds-suggestion__skeleton" aria-hidden="true">
+      <div className="sds-suggestion__value">
+        {preview !== undefined && preview !== null ? (
+          <span className="sds-suggestion__value-main sds-suggestion__skeleton-ghost">
+            <span className="sds-suggestion__skeleton-ghost-text">{preview}</span>
+          </span>
+        ) : (
+          <span className="sds-suggestion__value-main sds-suggestion__skeleton-lines" data-part="value">
+            {bars(valueLines)}
+          </span>
+        )}
+        <span className="sds-suggestion__confidence sds-suggestion__skeleton-lines" data-part="confidence">
+          {bars(1)}
+        </span>
+      </div>
+      <p className="sds-suggestion__evidence-heading sds-suggestion__skeleton-lines" data-part="heading">
+        {bars(1)}
+      </p>
+      <ul className="sds-suggestion__evidence">
+        {Array.from({ length: Math.max(0, Math.round(evidenceRows)) }, (_, index) => (
+          <li key={index} className="sds-suggestion__evidence-item">
+            <span className="sds-suggestion__evidence-label sds-suggestion__skeleton-lines" data-part="label">
+              {bars(1)}
+            </span>
+            <span className="sds-suggestion__evidence-values sds-suggestion__skeleton-lines" data-part="values">
+              {bars(evidenceLines)}
+            </span>
+            <span className="sds-suggestion__evidence-tag sds-suggestion__skeleton-lines" data-part="tag">
+              {bars(1)}
+            </span>
+          </li>
+        ))}
+      </ul>
+      {/* Real buttons, disabled and see-through: the labels wrap in this language and width exactly as the result's will. */}
+      <div className="sds-suggestion__actions">
+        <Button variant="secondary" density={density} disabled tabIndex={-1} className="sds-suggestion__skeleton-button">
+          {labels.accept}
+        </Button>
+        <Button variant="secondary" density={density} disabled tabIndex={-1} className="sds-suggestion__skeleton-button">
+          {labels.dismiss}
+        </Button>
+      </div>
+    </div>
+  );
+}
+
 /**
  * "Automatic suggestion with human confirmation". One component for both products:
  * matching an invoice to a purchase order (card) and correcting a typed address (inline).
@@ -139,6 +222,8 @@ export function Suggestion<T>({
   onRetry,
   renderValue = defaultRender,
   labels: labelOverrides,
+  loadingShape,
+  loadingPreview,
   density,
   className,
 }: SuggestionProps<T>) {
@@ -233,16 +318,19 @@ export function Suggestion<T>({
       {/* One polite live region for every state, kept mounted so changes are announced (never role="alert"). */}
       <div className="sds-suggestion__status sds-tone" data-tone={tone ?? undefined} role="status" aria-live="polite">
         {tone ? <StatusIcon tone={tone} /> : null}
-        <span>{message[state]}</span>
+        {/* While loading, an invisible copy of the line that will replace this one keeps the row as tall as the next one. */}
+        <span className={state === "loading" ? "sds-suggestion__status-text" : undefined}>
+          <span>{message[state]}</span>
+          {state === "loading" ? (
+            <span className="sds-suggestion__reserve" aria-hidden="true">
+              <StatusIcon tone="info" />
+              <span>{labels.suggested}</span>
+            </span>
+          ) : null}
+        </span>
       </div>
 
-      {state === "loading" ? (
-        <div className="sds-suggestion__skeleton" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </div>
-      ) : null}
+      {state === "loading" ? <Skeleton shape={loadingShape} preview={loadingPreview} labels={labels} density={density} /> : null}
 
       {open ? (
         <>

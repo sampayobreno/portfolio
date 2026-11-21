@@ -91,25 +91,95 @@
   font-weight: var(--font-weight-medium);
 }
 
-/* Loading */
+/*
+ * Loading. The skeleton mirrors the result (value, evidence rows, actions) and reuses their classes, so it
+ * takes the same room and the content below does not jump when the answer arrives. Each bar is one text
+ * line tall (--sds-line) with the line's leading left transparent, so it reads as a short bar.
+ */
 .sds-suggestion__skeleton {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--density-gap);
+  min-inline-size: 0;
 }
 
-.sds-suggestion__skeleton > span {
+.sds-suggestion__skeleton .sds-suggestion__skeleton-lines {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 0;
+  min-inline-size: 0;
+}
+
+.sds-suggestion__skeleton .sds-suggestion__skeleton-lines[data-part="value"] {
+  --sds-line: var(--font-line-height-lg);
+  /* Full row: the confidence drops under the value, as it does for a long value in a narrow container. */
+  flex: 1 1 100%;
+}
+.sds-suggestion__skeleton .sds-suggestion__skeleton-lines[data-part="confidence"] {
+  --sds-line: var(--font-line-height-xs);
+  inline-size: 4rem;
+}
+.sds-suggestion__skeleton .sds-suggestion__skeleton-lines[data-part="heading"] {
+  --sds-line: var(--font-line-height-sm);
+  max-inline-size: 60%;
+}
+.sds-suggestion__skeleton .sds-suggestion__skeleton-lines[data-part="label"],
+.sds-suggestion__skeleton .sds-suggestion__skeleton-lines[data-part="values"] {
+  --sds-line: var(--font-line-height-sm);
+}
+.sds-suggestion__skeleton .sds-suggestion__skeleton-lines[data-part="tag"] {
+  --sds-line: var(--font-line-height-xs);
+  inline-size: 3.5rem;
+}
+
+.sds-suggestion__skeleton-bar {
   display: block;
-  block-size: var(--space-3);
+  box-sizing: border-box;
+  block-size: var(--sds-line);
+  border-block: var(--space-1) solid transparent;
   border-radius: var(--radius-sm);
   background: var(--color-surface-sunken);
+  background-clip: padding-box;
   animation: sds-suggestion-pulse 1.4s ease-in-out infinite;
 }
-.sds-suggestion__skeleton > span:nth-child(2) {
-  inline-size: 80%;
-}
-.sds-suggestion__skeleton > span:nth-child(3) {
+.sds-suggestion__skeleton .sds-suggestion__skeleton-lines[data-part="values"] > .sds-suggestion__skeleton-bar:last-child:not(:first-child) {
   inline-size: 55%;
+}
+
+/* A disabled Button with see-through text: it takes the room of the real one and reads as a block. */
+.sds-suggestion__skeleton .sds-suggestion__skeleton-button {
+  border-color: transparent;
+  background: var(--color-surface-sunken);
+  color: transparent;
+  opacity: 1;
+  animation: sds-suggestion-pulse 1.4s ease-in-out infinite;
+}
+
+/* The stand-in for the value: laid out like the text (invisible, so it is not read as low-contrast text), drawn as a block. */
+.sds-suggestion__skeleton-ghost {
+  flex: 1 1 100%;
+  background: var(--color-surface-sunken);
+  border-radius: var(--radius-sm);
+  user-select: none;
+  animation: sds-suggestion-pulse 1.4s ease-in-out infinite;
+}
+.sds-suggestion__skeleton-ghost-text {
+  visibility: hidden;
+}
+
+/* While loading, the status text is stacked with an invisible copy of the next message (icon included, so it wraps the same) so the row is as tall as it. */
+.sds-suggestion__status-text {
+  display: grid;
+}
+.sds-suggestion__status-text > * {
+  grid-area: 1 / 1;
+}
+.sds-suggestion__reserve {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  visibility: hidden;
 }
 
 @keyframes sds-suggestion-pulse {
@@ -237,7 +307,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sds-suggestion__skeleton > span {
+  .sds-suggestion__skeleton-bar,
+  .sds-suggestion__skeleton-button,
+  .sds-suggestion__skeleton-ghost {
     animation: none;
   }
 }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-21T12:38:08.679Z",
+  "generatedAt": "2026-11-21T13:26:24.871Z",
   "tools": {
     "playwright": "1.65.1",
     "axeCorePlaywright": "4.14.0",
@@ -1262,7 +1262,7 @@
           "id": "color-contrast",
           "nodes": 1,
           "targets": [
-            "p:nth-child(1)"
+            "#_r_0_ > span"
           ],
           "reason": null
         }
@@ -1280,7 +1280,7 @@
           "id": "color-contrast",
           "nodes": 1,
           "targets": [
-            "p:nth-child(1)"
+            "#_r_0_ > span"
           ],
           "reason": null
         }
@@ -3527,8 +3527,8 @@
   "layout": {
     "note": "Measured in headless Chrome by scripts/a11y-layout.mjs. Automated keyboard assertions here do not replace the human keyboard and screen reader walk-throughs in docs/manual-checklist.md.",
     "summary": {
-      "total": 19,
-      "passed": 19,
+      "total": 20,
+      "passed": 20,
       "failed": 0
     },
     "checks": [
@@ -3609,7 +3609,7 @@
       {
         "id": "C2-no-clipped-evidence-tags",
         "pass": true,
-        "summary": "50 combinations, 320 tags/headers measured, 0 combinations with clipped or spilling text",
+        "summary": "50 combinations, 360 tags/headers measured, 0 combinations with clipped or spilling text",
         "data": {
           "failures": []
         }
@@ -3624,90 +3624,282 @@
       },
       {
         "id": "C2-slot-height-change",
-        "informational": true,
         "pass": true,
-        "summary": "en@390: loading 128px -> result 549px (delta 421px); en@320: loading 128px -> result 619px (delta 491px)",
+        "summary": "loading to suggested (postcode correction and accent only), 20 combinations (2 stories x 2 widths x 5 locales): largest shift 0px (budget 4px). Loading to low confidence (not asserted, adds a warning box and a confirmation): 78 to 122px",
         "data": {
-          "rows": [
+          "budgetPx": 4,
+          "suggested": [
             {
+              "story": "demo-c2--postcode-correction",
               "width": 390,
               "locale": "en",
-              "loadingHeight": 128,
+              "loadingHeight": 549,
               "resultHeight": 549,
-              "delta": 421,
-              "contentBelowShiftsBy": 421
+              "delta": 0,
+              "contentBelowShiftsBy": 0
             },
             {
+              "story": "demo-c2--postcode-correction",
               "width": 390,
               "locale": "es",
-              "loadingHeight": 128,
+              "loadingHeight": 577,
               "resultHeight": 577,
-              "delta": 449,
-              "contentBelowShiftsBy": 449
+              "delta": 0,
+              "contentBelowShiftsBy": 0
             },
             {
+              "story": "demo-c2--postcode-correction",
               "width": 390,
               "locale": "fr",
-              "loadingHeight": 128,
+              "loadingHeight": 599,
               "resultHeight": 599,
-              "delta": 471,
-              "contentBelowShiftsBy": 471
+              "delta": 0,
+              "contentBelowShiftsBy": 0
             },
             {
+              "story": "demo-c2--postcode-correction",
               "width": 390,
               "locale": "pt",
-              "loadingHeight": 128,
+              "loadingHeight": 577,
               "resultHeight": 577,
-              "delta": 449,
-              "contentBelowShiftsBy": 449
+              "delta": 0,
+              "contentBelowShiftsBy": 0
             },
             {
+              "story": "demo-c2--postcode-correction",
               "width": 390,
               "locale": "pseudo",
-              "loadingHeight": 128,
+              "loadingHeight": 619,
               "resultHeight": 619,
-              "delta": 491,
-              "contentBelowShiftsBy": 491
+              "delta": 0,
+              "contentBelowShiftsBy": 0
             },
             {
+              "story": "demo-c2--postcode-correction",
               "width": 320,
               "locale": "en",
-              "loadingHeight": 128,
+              "loadingHeight": 619,
               "resultHeight": 619,
-              "delta": 491,
-              "contentBelowShiftsBy": 491
+              "delta": 0,
+              "contentBelowShiftsBy": 0
             },
             {
+              "story": "demo-c2--postcode-correction",
               "width": 320,
               "locale": "es",
-              "loadingHeight": 128,
+              "loadingHeight": 619,
               "resultHeight": 619,
-              "delta": 491,
-              "contentBelowShiftsBy": 491
+              "delta": 0,
+              "contentBelowShiftsBy": 0
             },
             {
+              "story": "demo-c2--postcode-correction",
               "width": 320,
               "locale": "fr",
-              "loadingHeight": 128,
+              "loadingHeight": 619,
               "resultHeight": 619,
-              "delta": 491,
-              "contentBelowShiftsBy": 491
+              "delta": 0,
+              "contentBelowShiftsBy": 0
             },
             {
+              "story": "demo-c2--postcode-correction",
               "width": 320,
               "locale": "pt",
-              "loadingHeight": 128,
+              "loadingHeight": 619,
               "resultHeight": 619,
-              "delta": 491,
-              "contentBelowShiftsBy": 491
+              "delta": 0,
+              "contentBelowShiftsBy": 0
             },
             {
+              "story": "demo-c2--postcode-correction",
               "width": 320,
               "locale": "pseudo",
-              "loadingHeight": 128,
+              "loadingHeight": 643,
               "resultHeight": 643,
-              "delta": 515,
-              "contentBelowShiftsBy": 515
+              "delta": 0,
+              "contentBelowShiftsBy": 0
+            },
+            {
+              "story": "demo-c2--accent-only",
+              "width": 390,
+              "locale": "en",
+              "loadingHeight": 549,
+              "resultHeight": 549,
+              "delta": 0,
+              "contentBelowShiftsBy": 0
+            },
+            {
+              "story": "demo-c2--accent-only",
+              "width": 390,
+              "locale": "es",
+              "loadingHeight": 549,
+              "resultHeight": 549,
+              "delta": 0,
+              "contentBelowShiftsBy": 0
+            },
+            {
+              "story": "demo-c2--accent-only",
+              "width": 390,
+              "locale": "fr",
+              "loadingHeight": 571,
+              "resultHeight": 571,
+              "delta": 0,
+              "contentBelowShiftsBy": 0
+            },
+            {
+              "story": "demo-c2--accent-only",
+              "width": 390,
+              "locale": "pt",
+              "loadingHeight": 549,
+              "resultHeight": 549,
+              "delta": 0,
+              "contentBelowShiftsBy": 0
+            },
+            {
+              "story": "demo-c2--accent-only",
+              "width": 390,
+              "locale": "pseudo",
+              "loadingHeight": 591,
+              "resultHeight": 591,
+              "delta": 0,
+              "contentBelowShiftsBy": 0
+            },
+            {
+              "story": "demo-c2--accent-only",
+              "width": 320,
+              "locale": "en",
+              "loadingHeight": 619,
+              "resultHeight": 619,
+              "delta": 0,
+              "contentBelowShiftsBy": 0
+            },
+            {
+              "story": "demo-c2--accent-only",
+              "width": 320,
+              "locale": "es",
+              "loadingHeight": 619,
+              "resultHeight": 619,
+              "delta": 0,
+              "contentBelowShiftsBy": 0
+            },
+            {
+              "story": "demo-c2--accent-only",
+              "width": 320,
+              "locale": "fr",
+              "loadingHeight": 619,
+              "resultHeight": 619,
+              "delta": 0,
+              "contentBelowShiftsBy": 0
+            },
+            {
+              "story": "demo-c2--accent-only",
+              "width": 320,
+              "locale": "pt",
+              "loadingHeight": 619,
+              "resultHeight": 619,
+              "delta": 0,
+              "contentBelowShiftsBy": 0
+            },
+            {
+              "story": "demo-c2--accent-only",
+              "width": 320,
+              "locale": "pseudo",
+              "loadingHeight": 643,
+              "resultHeight": 643,
+              "delta": 0,
+              "contentBelowShiftsBy": 0
+            }
+          ],
+          "lowConfidence": [
+            {
+              "story": "demo-c2--low-confidence",
+              "width": 390,
+              "locale": "en",
+              "loadingHeight": 549,
+              "resultHeight": 647,
+              "delta": 98,
+              "contentBelowShiftsBy": 98
+            },
+            {
+              "story": "demo-c2--low-confidence",
+              "width": 390,
+              "locale": "es",
+              "loadingHeight": 549,
+              "resultHeight": 647,
+              "delta": 98,
+              "contentBelowShiftsBy": 98
+            },
+            {
+              "story": "demo-c2--low-confidence",
+              "width": 390,
+              "locale": "fr",
+              "loadingHeight": 571,
+              "resultHeight": 669,
+              "delta": 98,
+              "contentBelowShiftsBy": 98
+            },
+            {
+              "story": "demo-c2--low-confidence",
+              "width": 390,
+              "locale": "pt",
+              "loadingHeight": 549,
+              "resultHeight": 647,
+              "delta": 98,
+              "contentBelowShiftsBy": 98
+            },
+            {
+              "story": "demo-c2--low-confidence",
+              "width": 390,
+              "locale": "pseudo",
+              "loadingHeight": 591,
+              "resultHeight": 669,
+              "delta": 78,
+              "contentBelowShiftsBy": 78
+            },
+            {
+              "story": "demo-c2--low-confidence",
+              "width": 320,
+              "locale": "en",
+              "loadingHeight": 619,
+              "resultHeight": 697,
+              "delta": 78,
+              "contentBelowShiftsBy": 78
+            },
+            {
+              "story": "demo-c2--low-confidence",
+              "width": 320,
+              "locale": "es",
+              "loadingHeight": 619,
+              "resultHeight": 697,
+              "delta": 78,
+              "contentBelowShiftsBy": 78
+            },
+            {
+              "story": "demo-c2--low-confidence",
+              "width": 320,
+              "locale": "fr",
+              "loadingHeight": 619,
+              "resultHeight": 697,
+              "delta": 78,
+              "contentBelowShiftsBy": 78
+            },
+            {
+              "story": "demo-c2--low-confidence",
+              "width": 320,
+              "locale": "pt",
+              "loadingHeight": 619,
+              "resultHeight": 697,
+              "delta": 78,
+              "contentBelowShiftsBy": 78
+            },
+            {
+              "story": "demo-c2--low-confidence",
+              "width": 320,
+              "locale": "pseudo",
+              "loadingHeight": 643,
+              "resultHeight": 765,
+              "delta": 122,
+              "contentBelowShiftsBy": 122
             }
           ]
         }
@@ -4341,6 +4533,24 @@
           "closed": true,
           "focusReturned": true,
           "opener": "Discard match"
+        }
+      },
+      {
+        "id": "dialog-long-content-initial-focus",
+        "pass": true,
+        "summary": "long content (panel scrolls: true): focus starts on the dialog itself true, scrollTop 0, title in view true; one Tab moves focus to a control inside it true",
+        "data": {
+          "state": {
+            "panelScrolls": true,
+            "scrollTop": 0,
+            "focusOnPanel": true,
+            "focusedElement": "div",
+            "titleVisible": true
+          },
+          "afterTab": {
+            "inside": true,
+            "onPanel": false
+          }
         }
       }
     ],

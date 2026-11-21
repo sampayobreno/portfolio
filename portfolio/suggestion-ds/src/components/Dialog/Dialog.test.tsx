@@ -252,6 +252,121 @@ describe("Dialog", () => {
     });
   });
 
+  describe("long content: the panel scrolls", () => {
+    // jsdom does no layout, so the layout facts the dialog reads are stubbed: a panel 400px tall whose content is
+    // 1200px tall, and controls placed by `data-top` (the panel's visible area is 0 to 400).
+    const PANEL_CLIENT = 400;
+    const PANEL_SCROLL = 1200;
+    const rect = (top: number, height: number) => ({ x: 0, y: top, top, bottom: top + height, left: 0, right: 200, width: 200, height, toJSON: () => ({}) }) as DOMRect;
+    const focusCalls: Array<{ element: Element; options: FocusOptions | undefined }> = [];
+
+    beforeEach(() => {
+      focusCalls.length = 0;
+      vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
+        if (this.classList.contains("sds-dialog")) return rect(0, PANEL_CLIENT);
+        return rect(Number((this as HTMLElement).dataset.top ?? 0), 44);
+      });
+      const panelOnly = (value: number) =>
+        function (this: Element) {
+          return this.classList.contains("sds-dialog") ? value : 0;
+        };
+      Object.defineProperty(HTMLElement.prototype, "scrollHeight", { configurable: true, get: panelOnly(PANEL_SCROLL) });
+      Object.defineProperty(HTMLElement.prototype, "clientHeight", { configurable: true, get: panelOnly(PANEL_CLIENT) });
+      const realFocus = HTMLElement.prototype.focus;
+      vi.spyOn(HTMLElement.prototype, "focus").mockImplementation(function (this: HTMLElement, options?: FocusOptions) {
+        focusCalls.push({ element: this, options });
+        return realFocus.call(this, options);
+      });
+    });
+
+    afterEach(() => {
+      vi.restoreAllMocks();
+      Reflect.deleteProperty(HTMLElement.prototype, "scrollHeight");
+      Reflect.deleteProperty(HTMLElement.prototype, "clientHeight");
+    });
+
+    const clauses = Array.from({ length: 14 }, (_, index) => <p key={index}>Clause {index + 1}</p>);
+
+    it("starts on the dialog itself, not on a footer action below the fold, and does not scroll to it", async () => {
+      render(
+        <Harness>
+          {clauses}
+          <Button variant="primary" data-top="1100">
+            Accept terms
+          </Button>
+        </Harness>,
+      );
+      await userEvent.click(opener());
+      const dialog = screen.getByRole("dialog");
+      expect(dialog).toHaveFocus();
+      expect(screen.getByRole("button", { name: "Accept terms" })).not.toHaveFocus();
+      const initial = focusCalls.find((call) => call.element === dialog);
+      expect(initial?.options).toMatchObject({ preventScroll: true });
+      expect(focusCalls.some((call) => call.element.textContent === "Accept terms")).toBe(false);
+      expect(dialog.scrollTop).toBe(0);
+    });
+
+    it("still starts on the first control when that control is inside the visible area", async () => {
+      render(
+        <Harness>
+          <TextField label="Reason" data-top="20" />
+          {clauses}
+          <Button variant="primary" data-top="1100">
+            Accept terms
+          </Button>
+        </Harness>,
+      );
+      await userEvent.click(opener());
+      expect(screen.getByRole("textbox", { name: "Reason" })).toHaveFocus();
+    });
+
+    it("keeps data-autofocus working in long content", async () => {
+      render(
+        <Harness>
+          {clauses}
+          <Button variant="primary" data-top="1100" data-autofocus="">
+            Accept terms
+          </Button>
+        </Harness>,
+      );
+      await userEvent.click(opener());
+      expect(screen.getByRole("button", { name: "Accept terms" })).toHaveFocus();
+    });
+
+    it("a destructive dialog starts on the dialog too when its safe action is below the fold, never on the danger action", async () => {
+      render(
+        <Harness destructive>
+          {clauses}
+          <Button variant="secondary" data-top="1050">
+            Keep match
+          </Button>
+          <Button variant="danger" data-top="1100">
+            Discard match
+          </Button>
+        </Harness>,
+      );
+      await userEvent.click(opener());
+      expect(screen.getByRole("alertdialog")).toHaveFocus();
+      expect(screen.getByRole("button", { name: "Discard match" })).not.toHaveFocus();
+    });
+
+    it("Tab from the dialog goes to the first control and Shift+Tab wraps to the last, so keyboard users can still reach everything", async () => {
+      render(
+        <Harness>
+          {clauses}
+          <Button variant="primary" data-top="1100">
+            Accept terms
+          </Button>
+        </Harness>,
+      );
+      await userEvent.click(opener());
+      await userEvent.tab({ shift: true });
+      expect(screen.getByRole("dialog")).toContainElement(document.activeElement as HTMLElement);
+      expect(document.activeElement).not.toBe(screen.getByRole("dialog"));
+      expect(document.activeElement).toBe(screen.getByRole("button", { name: "Close" }));
+    });
+  });
+
   describe("destructive", () => {
     it("is an alertdialog with a danger icon next to the title", async () => {
       const { baseElement } = render(<Harness destructive />);

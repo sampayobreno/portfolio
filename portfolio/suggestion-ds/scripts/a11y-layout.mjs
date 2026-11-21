@@ -9,6 +9,9 @@
 
 const LOCALES = ["en", "es", "fr", "pt", "pseudo"];
 
+/** Largest shift of the content below the suggestion, loading to suggested, that still counts as "no jump". */
+const SLOT_SHIFT_BUDGET_PX = 4;
+
 const C1 = "demo-c1--suggested";
 const C2 = "demo-c2--postcode-correction";
 
@@ -16,18 +19,93 @@ function storyUrl(baseUrl, id, { locale = "en", theme = "light" } = {}) {
   return `${baseUrl}/iframe.html?id=${id}&viewMode=story&globals=theme:${theme};locale:${locale}`;
 }
 
-async function openStory(browser, baseUrl, id, { width, height = 900, locale = "en", theme = "light" }) {
-  const context = await browser.newContext({ viewport: { width, height }, reducedMotion: "reduce", colorScheme: theme });
-  const page = await context.newPage();
-  await page.goto(storyUrl(baseUrl, id, { locale, theme }), { waitUntil: "load" });
+export const SETTLE_MS = 1300; // the demos simulate a 600 ms lookup; give every story time to settle
+
+/**
+ * Call before `page.goto`. Records every failure Storybook reports on its channel while the story renders:
+ * a render phase of "errored" or "aborted", and playFunctionThrewException, storyThrewException, storyErrored and
+ * storyMissing. It has to be a recording, not a look at the final state: when a play function throws, the render
+ * phase goes through "errored" and still ends at "finished", with the story drawn as it was.
+ */
+export async function installStoryErrorWatch(page) {
+  await page.addInitScript(() => {
+    window.__sdsStoryProblems = [];
+    const note = (name, payload) => {
+      const text = payload && typeof payload === "object" ? (payload.message ?? payload.error?.message ?? payload.newPhase ?? "") : String(payload ?? "");
+      if (name === "storyRenderPhaseChanged") {
+        if (payload && (payload.newPhase === "errored" || payload.newPhase === "aborted")) window.__sdsStoryProblems.push(`render phase "${payload.newPhase}"`);
+      } else if (["playFunctionThrewException", "storyThrewException", "storyErrored", "storyMissing"].includes(name)) {
+        window.__sdsStoryProblems.push(`${name}: ${text}`.slice(0, 200));
+      }
+    };
+    let channel;
+    Object.defineProperty(window, "__STORYBOOK_ADDONS_CHANNEL__", {
+      configurable: true,
+      get: () => channel,
+      set: (value) => {
+        channel = value;
+        if (value && typeof value.emit === "function") {
+          const emit = value.emit.bind(value);
+          value.emit = (name, ...args) => {
+            try {
+              note(name, args[0]);
+            } catch {
+              /* never break the story because of the watch */
+            }
+            return emit(name, ...args);
+          };
+        }
+      },
+    });
+  });
+}
+
+/**
+ * Waits until Storybook has rendered the story and run its play function, lets fonts and the simulated lookups
+ * settle, and then makes sure what is on screen is the story and not a failure. It throws when the story or its
+ * play function reported an error (see installStoryErrorWatch, which must have been called before navigation),
+ * when the story root is empty, and when Storybook's error display is showing, so a broken story can never be
+ * scanned and reported as clean.
+ */
+export async function waitForStoryReady(page, { settleMs = SETTLE_MS, timeout = 20_000 } = {}) {
   await page.waitForFunction(
     () => ["completed", "played", "finished", "errored", "aborted"].includes(window.__STORYBOOK_PREVIEW__?.currentRender?.phase),
     undefined,
-    { timeout: 20_000 },
+    { timeout },
   );
   await page.evaluate(() => document.fonts.ready);
-  await page.waitForTimeout(1300);
-  return { page, close: () => context.close() };
+  await page.waitForTimeout(settleMs);
+  const shown = await page.evaluate(() => {
+    const root = document.querySelector("#storybook-root");
+    const errorDisplay = document.querySelector(".sb-errordisplay");
+    const errorVisible =
+      document.body.classList.contains("sb-show-errordisplay") ||
+      Boolean(errorDisplay && getComputedStyle(errorDisplay).display !== "none" && errorDisplay.getClientRects().length > 0);
+    return {
+      problems: window.__sdsStoryProblems ?? null,
+      hasContent: Boolean(root && root.children.length > 0),
+      errorVisible,
+      errorText: errorVisible ? (errorDisplay?.textContent ?? "").trim().slice(0, 160) : "",
+    };
+  });
+  if (shown.problems === null) throw new Error("installStoryErrorWatch(page) was not called before navigation");
+  if (shown.problems.length > 0) throw new Error(`the story reported a failure: ${[...new Set(shown.problems)].join("; ")}`);
+  if (shown.errorVisible) throw new Error(`Storybook's error display is showing: ${shown.errorText}`);
+  if (!shown.hasContent) throw new Error("the story root (#storybook-root) is empty");
+}
+
+async function openStory(browser, baseUrl, id, { width, height = 900, locale = "en", theme = "light" }) {
+  const context = await browser.newContext({ viewport: { width, height }, reducedMotion: "reduce", colorScheme: theme });
+  try {
+    const page = await context.newPage();
+    await installStoryErrorWatch(page);
+    await page.goto(storyUrl(baseUrl, id, { locale, theme }), { waitUntil: "load" });
+    await waitForStoryReady(page);
+    return { page, close: () => context.close() };
+  } catch (error) {
+    await context.close().catch(() => {});
+    throw new Error(`${id}: ${error instanceof Error ? error.message : error}`);
+  }
 }
 
 /* ---------- in-page measurement helpers (serialised into the page) ---------- */
@@ -228,6 +306,53 @@ async function focusWalk(page, maxStops = 40) {
   return stops;
 }
 
+/**
+ * Height of the C2 suggestion slot while it loads and once the result is in, for the same address (the story's
+ * own `initial`), per width and locale. The loading height is read as soon as the placeholder is on screen,
+ * before the simulated 600 ms lookup answers.
+ */
+export async function measureSlotHeights({ browser, baseUrl, stories = ["demo-c2--postcode-correction"], widths = [390, 320], locales = LOCALES }) {
+  const rows = [];
+  const measureSlot = (page) =>
+    page.evaluate(() => {
+      const slot = document.querySelector(".demo-address__slot");
+      const form = document.querySelector(".demo-address__form");
+      const slotRect = slot?.getBoundingClientRect();
+      const next = slot?.nextElementSibling ?? form?.lastElementChild;
+      return { slotHeight: slotRect ? Math.round(slotRect.height * 10) / 10 : null, nextTop: next ? Math.round(next.getBoundingClientRect().top * 10) / 10 : null };
+    });
+  for (const story of stories) {
+    for (const width of widths) {
+      for (const locale of locales) {
+        const context = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: "reduce", colorScheme: "light" });
+        const page = await context.newPage();
+        try {
+          await installStoryErrorWatch(page);
+          await page.goto(storyUrl(baseUrl, story, { locale }), { waitUntil: "load" });
+          await page.waitForSelector('.demo-address__slot .sds-suggestion[aria-busy="true"]', { timeout: 10_000 });
+          await page.evaluate(() => document.fonts.ready);
+          const loadingBox = await measureSlot(page);
+          await page.waitForSelector('.demo-address__slot .sds-suggestion:not([aria-busy])', { timeout: 10_000 });
+          await page.waitForTimeout(300);
+          const resultBox = await measureSlot(page);
+          rows.push({
+            story,
+            width,
+            locale,
+            loadingHeight: loadingBox.slotHeight,
+            resultHeight: resultBox.slotHeight,
+            delta: loadingBox.slotHeight !== null && resultBox.slotHeight !== null ? Math.round((resultBox.slotHeight - loadingBox.slotHeight) * 10) / 10 : null,
+            contentBelowShiftsBy: loadingBox.nextTop !== null && resultBox.nextTop !== null ? Math.round((resultBox.nextTop - loadingBox.nextTop) * 10) / 10 : null,
+          });
+        } finally {
+          await context.close();
+        }
+      }
+    }
+  }
+  return rows;
+}
+
 /* ---------- the checks ---------- */
 
 export async function runLayoutChecks({ browser, baseUrl, log = () => {} }) {
@@ -346,43 +471,24 @@ export async function runLayoutChecks({ browser, baseUrl, log = () => {} }) {
     data: { failures: c1ClipFails },
   });
 
-  /* 4. C2 suggestion slot height, loading vs result. */
-  const slotRows = [];
-  for (const width of [390, 320]) {
-    for (const locale of LOCALES) {
-      const measureSlot = (page) =>
-        page.evaluate(() => {
-          const slot = document.querySelector(".demo-address__slot");
-          const form = document.querySelector(".demo-address__form");
-          const slotRect = slot?.getBoundingClientRect();
-          const next = slot?.nextElementSibling ?? form?.lastElementChild;
-          return { slotHeight: slotRect ? Math.round(slotRect.height * 10) / 10 : null, nextTop: next ? Math.round(next.getBoundingClientRect().top * 10) / 10 : null };
-        });
-      const loading = await openStory(browser, baseUrl, "demo-c2--loading", { width, height: 844, locale });
-      const loadingBox = await measureSlot(loading.page);
-      await loading.close();
-      const result = await openStory(browser, baseUrl, "demo-c2--postcode-correction", { width, height: 844, locale });
-      const resultBox = await measureSlot(result.page);
-      await result.close();
-      slotRows.push({
-        width,
-        locale,
-        loadingHeight: loadingBox.slotHeight,
-        resultHeight: resultBox.slotHeight,
-        delta: loadingBox.slotHeight !== null && resultBox.slotHeight !== null ? Math.round((resultBox.slotHeight - loadingBox.slotHeight) * 10) / 10 : null,
-        contentBelowShiftsBy: loadingBox.nextTop !== null && resultBox.nextTop !== null ? Math.round((resultBox.nextTop - loadingBox.nextTop) * 10) / 10 : null,
-      });
-    }
-  }
+  /* 4. C2 suggestion slot height, loading vs result (the placeholder must reserve the result's room). */
+  const slotRows = await measureSlotHeights({
+    browser,
+    baseUrl,
+    stories: ["demo-c2--postcode-correction", "demo-c2--accent-only", "demo-c2--low-confidence"],
+  });
+  const suggestedRows = slotRows.filter((row) => row.story !== "demo-c2--low-confidence");
+  const lowRows = slotRows.filter((row) => row.story === "demo-c2--low-confidence");
+  const worst = suggestedRows.reduce((max, row) => Math.max(max, Math.abs(row.delta ?? 0)), 0);
+  const range = (rows) => `${Math.min(...rows.map((r) => r.delta ?? 0))} to ${Math.max(...rows.map((r) => r.delta ?? 0))}px`;
   record({
     id: "C2-slot-height-change",
-    informational: true,
-    pass: true,
-    summary: slotRows
-      .filter((row) => row.locale === "en")
-      .map((row) => `en@${row.width}: loading ${row.loadingHeight}px -> result ${row.resultHeight}px (delta ${row.delta}px)`)
-      .join("; "),
-    data: { rows: slotRows },
+    // Loading to suggested must not move the content below by more than a few px. Loading to none or error
+    // collapses upward and is not part of this check. Low confidence adds a warning box and a confirmation
+    // the placeholder cannot know about, so it is recorded, not asserted.
+    pass: worst <= SLOT_SHIFT_BUDGET_PX,
+    summary: `loading to suggested (postcode correction and accent only), ${suggestedRows.length} combinations (2 stories x 2 widths x ${LOCALES.length} locales): largest shift ${worst}px (budget ${SLOT_SHIFT_BUDGET_PX}px). Loading to low confidence (not asserted, adds a warning box and a confirmation): ${range(lowRows)}`,
+    data: { budgetPx: SLOT_SHIFT_BUDGET_PX, suggested: suggestedRows, lowConfidence: lowRows },
   });
 
   /* 5. Target sizes. */
@@ -521,6 +627,39 @@ export async function runLayoutChecks({ browser, baseUrl, log = () => {} }) {
       record({ id: `dialog-keyboard-${label}`, pass: false, summary: `check could not run: ${String(error).split("\n")[0]}`, data: { error: String(error).slice(0, 400) } });
     } finally {
       await close();
+    }
+  }
+
+  /* 9. Dialog with long content: the story opens it in its play function; the panel must start at the top. */
+  {
+    let opened;
+    try {
+      opened = await openStory(browser, baseUrl, "components-dialog--long-content", { width: 1024, height: 700 });
+      const state = await opened.page.evaluate(() => {
+        const panel = document.querySelector("[role=dialog]");
+        const title = panel?.querySelector(".sds-dialog__title");
+        const panelRect = panel?.getBoundingClientRect();
+        const titleRect = title?.getBoundingClientRect();
+        return {
+          panelScrolls: Boolean(panel && panel.scrollHeight > panel.clientHeight + 1),
+          scrollTop: panel?.scrollTop ?? null,
+          focusOnPanel: document.activeElement === panel,
+          focusedElement: document.activeElement?.tagName.toLowerCase() ?? null,
+          titleVisible: Boolean(panelRect && titleRect && titleRect.top >= panelRect.top && titleRect.bottom <= panelRect.bottom),
+        };
+      });
+      await opened.page.keyboard.press("Tab");
+      const afterTab = await opened.page.evaluate(() => ({ inside: Boolean(document.activeElement?.closest("[role=dialog]")), onPanel: document.activeElement === document.querySelector("[role=dialog]") }));
+      record({
+        id: "dialog-long-content-initial-focus",
+        pass: state.panelScrolls && state.focusOnPanel && state.scrollTop === 0 && state.titleVisible && afterTab.inside && !afterTab.onPanel,
+        summary: `long content (panel scrolls: ${state.panelScrolls}): focus starts on the dialog itself ${state.focusOnPanel}, scrollTop ${state.scrollTop}, title in view ${state.titleVisible}; one Tab moves focus to a control inside it ${afterTab.inside && !afterTab.onPanel}`,
+        data: { state, afterTab },
+      });
+    } catch (error) {
+      record({ id: "dialog-long-content-initial-focus", pass: false, summary: `check could not run: ${String(error).split("\n")[0]}`, data: { error: String(error).slice(0, 400) } });
+    } finally {
+      await opened?.close();
     }
   }
 

@@ -82,8 +82,12 @@
 }
 
 /*
- * The suggestion slot. Its height depends on the state (loading, a few evidence rows, a quiet line),
- * so it reserves room for the loading state; the fields below then do not jump while the person types.
+ * The suggestion slot. The loading placeholder mirrors the result (value, four evidence rows, the two actions,
+ * with the real labels and a stand-in for the value), so the slot is as tall while loading as it is with a
+ * suggestion, and Continue does not jump when the answer arrives (measured: 0px at 390 and 320 in en, es, fr, pt
+ * and the pseudo-locale; see docs/a11y-report.md). The minimum below is only the floor for the quiet states.
+ * Loading to none or error collapses upward. Loading to low confidence grows, because that state adds a warning
+ * and a confirmation the placeholder cannot know about.
  */
 .demo-address__slot {
   min-block-size: calc(var(--space-8) * 2);

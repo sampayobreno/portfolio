@@ -21,6 +21,8 @@ export interface DialogProps {
   /**
    * Put the actions in `children`. Mark the one that should start focused with `data-autofocus`;
    * otherwise focus starts on the first tabbable element (the close button comes last in the tab order).
+   * If the content is long enough to scroll and that element is below the fold, focus starts on the dialog
+   * itself instead, at the top, so people do not begin in the middle of it.
    */
   children: ReactNode;
   /**
@@ -63,6 +65,18 @@ const HOST_ATTRIBUTE = "data-sds-live-region";
 
 function isBodyLike(element: Element | null): boolean {
   return !element || element === document.body || element === document.documentElement;
+}
+
+/** True when the panel's content is taller than the panel, so part of it is out of view and the panel scrolls. */
+function panelScrolls(panel: HTMLElement): boolean {
+  return panel.scrollHeight > panel.clientHeight + 1;
+}
+
+/** True when the element sits entirely inside the panel's visible area at the current scroll position. */
+function isFullyVisibleIn(element: HTMLElement, panel: HTMLElement): boolean {
+  const box = element.getBoundingClientRect();
+  const visible = panel.getBoundingClientRect();
+  return box.top >= visible.top && box.bottom <= visible.bottom;
 }
 
 /** Focuses a container that is not natively focusable, then removes the temporary tabindex on blur. */
@@ -129,10 +143,21 @@ export function Dialog({ open, onClose, title, destructive = false, children, re
     document.body.style.overflow = "hidden";
 
     const items = tabbables(panel);
-    const preferred =
-      panel.querySelector<HTMLElement>("[data-autofocus]") ??
-      (live.current.destructive ? items.find((element) => element.dataset.variant !== "danger") : items[0]);
-    (preferred ?? panel).focus();
+    const explicit = panel.querySelector<HTMLElement>("[data-autofocus]");
+    const first = live.current.destructive ? items.find((element) => element.dataset.variant !== "danger") : items[0];
+    if (explicit) {
+      explicit.focus();
+    } else if (first && !panelScrolls(panel)) {
+      first.focus();
+    } else if (first && isFullyVisibleIn(first, panel)) {
+      // The panel scrolls, but the first control is already in view (a field at the top of a long form).
+      first.focus({ preventScroll: true });
+    } else {
+      // A long dialog whose first control is below the fold: focusing it would scroll the panel to the bottom and
+      // people would start mid-dialog. Focus the dialog itself (named by its title), at the top, and let Tab walk down.
+      panel.scrollTop = 0;
+      panel.focus({ preventScroll: true });
+    }
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {

@@ -30,7 +30,7 @@ export type {
 } from "./components/DataTable/DataTable";
 export type { FeedbackTone, StatusTone } from "./components/types";
 export { Suggestion, defaultSuggestionLabels } from "./patterns/Suggestion/Suggestion";
-export type { SuggestionLabels, SuggestionProps } from "./patterns/Suggestion/Suggestion";
+export type { SuggestionLabels, SuggestionLoadingShape, SuggestionProps } from "./patterns/Suggestion/Suggestion";
 export { useSuggestion } from "./patterns/Suggestion/useSuggestion";
 export type { UseSuggestionOptions, UseSuggestionResult } from "./patterns/Suggestion/useSuggestion";
 export type { Result, SuggestionCandidate, SuggestionEvidence, SuggestionState } from "./patterns/Suggestion/types";

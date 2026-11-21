@@ -5,6 +5,8 @@
  *   npm run a11y                  build Storybook, run axe + layout checks, write docs/a11y-report.json
  *   npm run a11y -- --reuse-build skip the Storybook build and use the existing storybook-static/
  *   npm run a11y -- --no-layout   axe only
+ *   npm run a11y -- --self-test   negative controls: prove axe and the readiness gate can fail (no build needed)
+ *   npm run a11y -- --only=<regex> audit only the stories whose id matches (prints a summary, writes no report)
  *   npm run a11y -- --layout-only run only the layout checks and merge them into the existing report (fast loop)
  *   npm run a11y -- --save-baseline  also store this run as the "first run" baseline (docs/a11y-baseline.json)
  *
@@ -28,7 +30,8 @@ import { fileURLToPath } from "node:url";
 import AxeBuilder from "@axe-core/playwright";
 import { chromium } from "playwright";
 
-import { runLayoutChecks } from "./a11y-layout.mjs";
+import { SETTLE_MS, installStoryErrorWatch, runLayoutChecks, waitForStoryReady } from "./a11y-layout.mjs";
+import { runSelfTest } from "./a11y-selftest.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const staticDir = join(root, "storybook-static");
@@ -41,10 +44,11 @@ const reuseBuild = args.has("--reuse-build");
 const withLayout = !args.has("--no-layout");
 const saveBaseline = args.has("--save-baseline");
 const layoutOnly = args.has("--layout-only");
+const selfTest = args.has("--self-test");
+const only = process.argv.slice(2).find((arg) => arg.startsWith("--only="))?.slice("--only=".length);
 
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const THEMES = ["light", "dark"];
-const SETTLE_MS = 1300; // demo stories simulate a 600 ms lookup; give every story time to settle
 const CONCURRENCY = 4;
 // Playwright's real mouse applies :hover, so these stories are also audited with each control hovered in turn.
 const HOVER_STORIES = new Set([
@@ -120,20 +124,6 @@ async function readJson(path) {
   return JSON.parse(await readFile(path, "utf8"));
 }
 
-/** Wait until Storybook finished rendering and playing the story, then let the demo lookups settle. */
-async function waitForStory(page) {
-  await page.waitForFunction(
-    () => {
-      const phase = window.__STORYBOOK_PREVIEW__?.currentRender?.phase;
-      return ["completed", "played", "finished", "errored", "aborted"].includes(phase);
-    },
-    undefined,
-    { timeout: 20_000 },
-  );
-  await page.evaluate(() => document.fonts.ready);
-  await page.waitForTimeout(SETTLE_MS);
-}
-
 function toRun(entry, theme, state, result) {
   return {
     story: entry.id,
@@ -165,8 +155,9 @@ async function auditStory(browser, baseUrl, entry, theme) {
   const runs = [];
   try {
     const url = `${baseUrl}/iframe.html?id=${encodeURIComponent(entry.id)}&viewMode=story&globals=theme:${theme}`;
+    await installStoryErrorWatch(page);
     await page.goto(url, { waitUntil: "load" });
-    await waitForStory(page);
+    await waitForStoryReady(page);
     runs.push(toRun(entry, theme, "rest", await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze()));
 
     if (HOVER_STORIES.has(entry.id)) {
@@ -252,8 +243,21 @@ function summarise(runs) {
   };
 }
 
+async function runSelfTestMode() {
+  let browser;
+  try {
+    browser = await chromium.launch({ channel: "chrome", headless: true });
+    const outcome = await runSelfTest(browser, (line) => console.log(`  ${line}`));
+    console.log(`Self-test: ${outcome.passed} passed, ${outcome.failed} failed`);
+    process.exitCode = outcome.failed > 0 ? 1 : 0;
+  } finally {
+    if (browser) await browser.close().catch(() => {});
+  }
+}
+
 async function main() {
-  if (!reuseBuild) await runBuild();
+  if (selfTest) return runSelfTestMode();
+  if (!reuseBuild && !only) await runBuild();
   if (!existsSync(join(staticDir, "index.json"))) throw new Error("storybook-static/index.json is missing; run without --reuse-build");
 
   const { server, baseUrl } = await startStaticServer();
@@ -275,14 +279,14 @@ async function main() {
       return;
     }
     const index = await readJson(join(staticDir, "index.json"));
-    const entries = Object.values(index.entries).filter((entry) => entry.type === "story");
+    const entries = Object.values(index.entries).filter((entry) => entry.type === "story" && (!only || new RegExp(only).test(entry.id)));
     console.log(`Auditing ${entries.length} stories x ${THEMES.length} themes in headless Chrome ${chromeVersion} ...`);
 
     const jobs = entries.flatMap((entry) => THEMES.map((theme) => ({ entry, theme })));
     const runGroups = await pool(jobs, CONCURRENCY, async ({ entry, theme }) => {
       const group = await auditStory(browser, baseUrl, entry, theme);
       for (const run of group) {
-        const flag = run.error ? "ERROR" : run.violations.length ? `${run.violations.length} violation(s)` : "ok";
+        const flag = run.error ? `ERROR ${run.error.split("\n")[0]}` : run.violations.length ? `${run.violations.length} violation(s)` : "ok";
         console.log(`  ${run.story} [${theme}, ${run.state}]: ${flag}`);
       }
       return group;
@@ -295,7 +299,7 @@ async function main() {
 
     const totals = { stories: entries.length, themes: THEMES, ...summary };
 
-    if (saveBaseline) {
+    if (saveBaseline && !only) {
       await mkdir(docsDir, { recursive: true });
       await writeFile(
         baselinePath,
@@ -337,13 +341,19 @@ async function main() {
       totals,
     };
 
-    if (withLayout) {
+    if (withLayout && !only) {
       console.log("Running layout, target-size and focus checks ...");
       report.layout = await runLayoutChecks({ browser, baseUrl, log: (line) => console.log(`  ${line}`) });
       if (existsSync(baselinePath)) {
         const base = (await readJson(baselinePath)).layout;
         if (base) report.layout.firstRun = base;
       }
+    }
+
+    if (only) {
+      console.log(`\n--only=${only}: ${runs.length} runs, ${totals.runsWithErrors} with errors, ${totals.violationInstances} violation instances. No report written.`);
+      process.exitCode = totals.violationInstances > 0 || totals.runsWithErrors > 0 ? 1 : 0;
+      return;
     }
 
     await mkdir(docsDir, { recursive: true });

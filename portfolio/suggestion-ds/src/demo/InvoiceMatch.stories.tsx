@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import type { Locale } from "../i18n";
+import { invoiceCopy } from "./invoiceCopy";
 import { InvoiceMatch } from "./InvoiceMatch";
 import type { InvoiceMatchProps } from "./InvoiceMatch";
 import { invoices } from "./invoiceMatching";
@@ -39,19 +40,22 @@ type Story = StoryObj<typeof meta>;
 
 /** The system suggests the most likely purchase order, and shows what matches and what differs. */
 export const Suggested: Story = {
-  play: async ({ canvasElement }) => {
-    await within(canvasElement).findByRole("button", { name: "Accept" });
+  play: async ({ canvasElement, args, globals }) => {
+    // Names come from the copy the demo renders, so the stories also play under the Locale toolbar.
+    const copy = invoiceCopy(args.locale ?? (globals.locale as Locale));
+    await within(canvasElement).findByRole("button", { name: copy.suggestion.accept });
   },
 };
 
 /** Accept shows a toast with Undo and an in-place Undo. Both work. */
 export const AcceptAndUndo: Story = {
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement, args, globals }) => {
+    const copy = invoiceCopy(args.locale ?? (globals.locale as Locale));
     const canvas = within(canvasElement);
-    await userEvent.click(await canvas.findByRole("button", { name: "Accept" }));
-    await expect(canvas.getByText("Matched to PO-4471")).toBeInTheDocument();
-    await userEvent.click(canvas.getByRole("button", { name: "Undo" }));
-    await expect(canvas.getByText("Unmatched")).toBeInTheDocument();
+    await userEvent.click(await canvas.findByRole("button", { name: copy.suggestion.accept }));
+    await expect(canvas.getByText(copy.statusMatched("PO-4471"))).toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("button", { name: copy.suggestion.undo }));
+    await expect(canvas.getByText(copy.statusUnmatched)).toBeInTheDocument();
   },
 };
 
@@ -60,10 +64,11 @@ export const LowConfidence: Story = { args: { invoiceId: "inv-0418" } };
 
 /** Edit puts the suggested PO in the table to review; Dismiss then asks before discarding that work. */
 export const EditThenDismiss: Story = {
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement, args, globals }) => {
+    const copy = invoiceCopy(args.locale ?? (globals.locale as Locale));
     const canvas = within(canvasElement);
-    await userEvent.click(await canvas.findByRole("button", { name: "Edit" }));
-    await userEvent.click(canvas.getByRole("button", { name: "Dismiss" }));
+    await userEvent.click(await canvas.findByRole("button", { name: copy.suggestion.edit }));
+    await userEvent.click(canvas.getByRole("button", { name: copy.suggestion.dismiss }));
     await waitFor(() => expect(within(document.body).getByRole("alertdialog")).toBeInTheDocument());
   },
 };

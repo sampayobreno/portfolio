@@ -492,6 +492,59 @@ describe("Suggestion — states and announcements", () => {
     expect(container.querySelector(".sds-suggestion__skeleton")).toHaveAttribute("aria-hidden", "true");
   });
 
+  describe("the loading placeholder reserves the result's room", () => {
+    it("mirrors the result: a value row, a heading, evidence rows (3 by default, `loadingShape` sets them) and two actions", () => {
+      const { container, rerender, ...handlers } = setup({ state: "loading", suggestion: undefined });
+      const skeleton = container.querySelector(".sds-suggestion__skeleton") as HTMLElement;
+      expect(skeleton.querySelector(".sds-suggestion__value")).not.toBeNull();
+      expect(skeleton.querySelector(".sds-suggestion__evidence-heading")).not.toBeNull();
+      expect(skeleton.querySelectorAll(".sds-suggestion__evidence-item")).toHaveLength(3);
+      expect(skeleton.querySelectorAll(".sds-suggestion__actions .sds-button")).toHaveLength(2);
+      rerender(
+        <Suggestion variant="card" state="loading" loadingShape={{ valueLines: 2, evidenceRows: 4, evidenceLines: 2 }} onAccept={handlers.onAccept} onDismiss={handlers.onDismiss} onUndo={handlers.onUndo} />,
+      );
+      const shaped = container.querySelector(".sds-suggestion__skeleton") as HTMLElement;
+      expect(shaped.querySelectorAll(".sds-suggestion__evidence-item")).toHaveLength(4);
+      expect(shaped.querySelectorAll('[data-part="value"] .sds-suggestion__skeleton-bar')).toHaveLength(2);
+      expect(shaped.querySelectorAll('[data-part="values"] .sds-suggestion__skeleton-bar')).toHaveLength(8);
+    });
+
+    it("uses the real, translated labels for the actions so they wrap as the result's will, yet exposes no control", () => {
+      setup({ state: "loading", suggestion: undefined, labels: { accept: "Utiliser la suggestion", dismiss: "Garder la mienne" } });
+      const skeleton = document.querySelector(".sds-suggestion__skeleton") as HTMLElement;
+      const buttons = [...skeleton.querySelectorAll<HTMLButtonElement>(".sds-button")];
+      expect(buttons.map((button) => button.textContent)).toEqual(["Utiliser la suggestion", "Garder la mienne"]);
+      buttons.forEach((button) => {
+        expect(button).toBeDisabled();
+        expect(button).toHaveAttribute("tabindex", "-1");
+      });
+      expect(screen.queryByRole("button")).toBeNull();
+    });
+
+    it("lays out a stand-in for the value when the host passes one, hidden from assistive tech", () => {
+      setup({ state: "loading", suggestion: undefined, loadingPreview: "Calle Mayor 12, 46004 València" });
+      const ghost = document.querySelector(".sds-suggestion__skeleton-ghost") as HTMLElement;
+      expect(ghost).toHaveTextContent("Calle Mayor 12, 46004 València");
+      expect(ghost.querySelector(".sds-suggestion__skeleton-ghost-text")).not.toBeNull();
+      expect(ghost.closest(".sds-suggestion__skeleton")).toHaveAttribute("aria-hidden", "true");
+      expect(document.querySelector('[data-part="value"]')).toBeNull();
+    });
+
+    it("keeps the status row as tall as the next message with an invisible copy, which is not announced", () => {
+      setup({ state: "loading", suggestion: undefined, labels: { suggested: "Check this before you use it." } });
+      const reserve = document.querySelector(".sds-suggestion__reserve") as HTMLElement;
+      expect(reserve).toHaveTextContent("Check this before you use it.");
+      expect(reserve).toHaveAttribute("aria-hidden", "true");
+      expect(screen.getByRole("status")).toHaveAttribute("aria-live", "polite");
+    });
+
+    it("renders no placeholder and no invisible copy once the answer is in", () => {
+      setup({ state: "suggested" });
+      expect(document.querySelector(".sds-suggestion__skeleton")).toBeNull();
+      expect(document.querySelector(".sds-suggestion__reserve")).toBeNull();
+    });
+  });
+
   it("error offers Try again when onRetry is given", async () => {
     const { onRetry, user } = setup({ state: "error" });
     expect(screen.getByRole("status")).toHaveTextContent("Could not load a suggestion.");
@@ -610,7 +663,9 @@ describe("Suggestion — CSS", () => {
 
   it("calms the skeleton and transitions under prefers-reduced-motion", () => {
     const blocks = reducedMotionBlocks(css).join("\n");
-    expect(blocks).toMatch(/\.sds-suggestion__skeleton[^{]*\{[^}]*animation:\s*none/);
+    expect(blocks).toMatch(/\.sds-suggestion__skeleton-bar[^{]*\{[^}]*animation:\s*none/);
+    expect(blocks).toMatch(/\.sds-suggestion__skeleton-button[^{]*\{[^}]*animation:\s*none/);
+    expect(blocks).toMatch(/\.sds-suggestion__skeleton-ghost[^{]*\{[^}]*animation:\s*none/);
   });
 
   it("marks changed values with a text decoration, not only colour", () => {

@@ -21,6 +21,13 @@ export { compareAddress } from "./compareAddress";
 /** Candidates below this are shown with a warning and an extra confirmation. */
 const MIN_CONFIDENCE = 0.75;
 
+/**
+ * What the loading placeholder reserves: the suggested address and the four rows of evidence (street, postcode,
+ * city, country), each with its values on one line. The result then takes the room that is already there and the
+ * fields below do not jump. See `SuggestionLoadingShape`.
+ */
+const LOADING_SHAPE = { valueLines: 1, evidenceRows: 4, evidenceLines: 1 } as const;
+
 /** How long the person must stop editing before the lookup runs again. */
 export const DEFAULT_DEBOUNCE_MS = 300;
 
@@ -164,7 +171,7 @@ interface AddressSuggestionProps {
  *   `retry` is ignored while `accepted`; there an edit means the person has moved on from the
  *   suggestion, so after the quiet time the parent remounts this component (a new `key`): Undo is gone,
  *   the typed text stays, and a fresh lookup runs for it.
- * - The slot keeps a minimum height so the fields below do not jump between states.
+ * - The slot's loading placeholder mirrors the result's size (see LOADING_SHAPE), so the fields below do not jump when it answers.
  */
 function AddressSuggestion({ address, locale, copy, edits, simulation, debounceMs, onChange, onSettle }: AddressSuggestionProps) {
   const s = useSuggestion<Address>({
@@ -199,6 +206,8 @@ function AddressSuggestion({ address, locale, copy, edits, simulation, debounceM
           state={s.state}
           suggestion={s.suggestion}
           labels={copy.suggestion}
+          loadingShape={LOADING_SHAPE}
+          loadingPreview={<AddressLine original={address} suggested={address} locale={locale} copy={copy} />}
           renderValue={(value) => <AddressLine original={address} suggested={value} locale={locale} copy={copy} />}
           onAccept={(value) => {
             s.accept(value);

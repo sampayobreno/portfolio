@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
 
 import type { Locale } from "../i18n";
+import { addressCopy } from "./addressCopy";
 import { AddressStep } from "./AddressStep";
 import type { AddressStepProps } from "./AddressStep";
 import { exampleAddresses } from "./addressLookup";
@@ -40,19 +41,22 @@ type Story = StoryObj<typeof meta>;
 
 /** The postcode does not belong to the city. The suggestion shows yours against the correction. */
 export const PostcodeCorrection: Story = {
-  play: async ({ canvasElement }) => {
-    await within(canvasElement).findByRole("button", { name: "Use suggestion" });
+  play: async ({ canvasElement, args, globals }) => {
+    const copy = addressCopy(args.locale ?? (globals.locale as Locale));
+    await within(canvasElement).findByRole("button", { name: copy.suggestion.accept });
   },
 };
 
 /** Use suggestion fills the fields; Undo puts back exactly what was typed. */
 export const UseAndUndo: Story = {
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement, args, globals }) => {
+    // The names come from the same copy the demo renders, so the story also plays under the Locale toolbar.
+    const copy = addressCopy(args.locale ?? (globals.locale as Locale));
     const canvas = within(canvasElement);
-    await userEvent.click(await canvas.findByRole("button", { name: "Use suggestion" }));
-    await expect(canvas.getByRole("textbox", { name: "Postcode" })).toHaveValue("46004");
-    await userEvent.click(canvas.getByRole("button", { name: "Undo" }));
-    await expect(canvas.getByRole("textbox", { name: "Postcode" })).toHaveValue("46005");
+    await userEvent.click(await canvas.findByRole("button", { name: copy.suggestion.accept }));
+    await expect(canvas.getByRole("textbox", { name: copy.fields.postcode })).toHaveValue("46004");
+    await userEvent.click(canvas.getByRole("button", { name: copy.suggestion.undo }));
+    await expect(canvas.getByRole("textbox", { name: copy.fields.postcode })).toHaveValue("46005");
   },
 };
 
@@ -69,7 +73,10 @@ export const LookupFailed: Story = { args: { simulate: { latencyMs: 300, force: 
 
 export const ForcedNone: Story = { args: { simulate: { latencyMs: 300, force: "none" } } };
 
-/** The lookup never answers, so the loading state stays for inspection. */
+/**
+ * The lookup never answers, so the loading state stays for inspection. The placeholder is as tall as the result of
+ * the postcode example (compare with Postcode correction), so Continue does not jump when the answer arrives.
+ */
 export const Loading: Story = { args: { simulate: { latencyMs: 600_000 } } };
 
 export const At320: Story = { globals: { viewport: { value: "mobile320", isRotated: false } } };
