@@ -97,7 +97,7 @@
 /* Density: comfortable (default) */
 :root,
 [data-density="comfortable"] {
-  --density-control-height: 40px;
+  --density-control-height: 44px;
   --density-padding-inline: 16px;
   --density-padding-block: 8px;
   --density-gap: 12px;

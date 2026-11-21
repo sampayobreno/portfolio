@@ -260,3 +260,55 @@ describe("component styles use only semantic variables", () => {
     expect(offenders).toEqual([]);
   });
 });
+
+/* ---------- control height has one source of truth ---------- */
+
+describe("density control height is the single source of truth", () => {
+  const px = (value: string) => Number.parseFloat(value);
+  const comfortable = px(json.density.comfortable["control-height"]!.$value);
+  const compact = px(json.density.compact["control-height"]!.$value);
+
+  // Declarations that size a box. A pixel literal that equals a density control height would
+  // restate the token and could drift from it.
+  const SIZE_DECLARATION = /(?:^|[;{\s])(min-block-size|min-inline-size|min-height|min-width|block-size|inline-size|height|width)\s*:\s*([^;}]+)/g;
+
+  function duplicatedHeights(source: string): string[] {
+    return [...source.matchAll(SIZE_DECLARATION)].flatMap(([, property, value]) => {
+      const literal = /^\s*(\d+(?:\.\d+)?)px\s*$/.exec(value!);
+      return literal && [comfortable, compact].includes(Number(literal[1])) ? [`${property}: ${value!.trim()}`] : [];
+    });
+  }
+
+  it("holds at least 44px for comfortable and 24px for compact (WCAG target size)", () => {
+    expect(comfortable).toBeGreaterThanOrEqual(44);
+    expect(compact).toBeGreaterThanOrEqual(24);
+  });
+
+  it("the scanner flags a hardcoded height equal to a density token", () => {
+    expect(duplicatedHeights(`.a { min-block-size: ${comfortable}px; }`)).toHaveLength(1);
+    expect(duplicatedHeights(`.a { height:${compact}px }`)).toHaveLength(1);
+    expect(duplicatedHeights(".a { min-block-size: var(--density-control-height); inline-size: 20px; }")).toEqual([]);
+  });
+
+  it("no component CSS restates the control height or keeps a second target-size variable", () => {
+    const files = listFiles(join(root, "src/components"), [".css", ".ts", ".tsx"]);
+    const offenders = files.flatMap((file) => {
+      const source = readFileSync(file, "utf8");
+      return [
+        ...duplicatedHeights(source).map((hit) => `${file}: ${hit}`),
+        ...(source.includes("--sds-target-size") ? [`${file}: --sds-target-size`] : []),
+      ];
+    });
+    expect(offenders).toEqual([]);
+  });
+
+  it("controls size themselves from var(--density-control-height)", () => {
+    for (const file of ["src/components/shared.css", "src/components/Button/Button.css", "src/components/internal/choice.css"]) {
+      expect(readFileSync(join(root, file), "utf8"), file).toMatch(/min-block-size:\s*var\(--density-control-height\)/);
+    }
+  });
+
+  it("does not ship the unused .sds-focus-ring rule", () => {
+    expect(readFileSync(join(root, "src/components/shared.css"), "utf8")).not.toContain("sds-focus-ring");
+  });
+});

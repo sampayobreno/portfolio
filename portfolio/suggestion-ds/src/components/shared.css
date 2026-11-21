@@ -1,23 +1,10 @@
 /*
  * Shared by the form controls. Semantic tokens only (no primitive colour scales).
  *
- * Target size: controls are at least 44px tall in comfortable density and take
- * --density-control-height (32px) in compact, which is above the 24px minimum.
+ * Target size: controls use --density-control-height directly, the single source
+ * of truth (44px comfortable, 32px compact, above the 24px WCAG 2.2 floor).
+ * Do not restate that number in component CSS; tests/tokens.test.ts enforces it.
  */
-:root,
-[data-density="comfortable"] {
-  --sds-target-size: 44px;
-}
-
-[data-density="compact"] {
-  --sds-target-size: var(--density-control-height);
-}
-
-/* Visible keyboard focus, the same ring on every control. */
-.sds-focus-ring {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: 2px;
-}
 
 .sds-field {
   display: flex;
@@ -40,7 +27,7 @@
   align-items: center;
   gap: var(--space-2);
   box-sizing: border-box;
-  min-block-size: var(--sds-target-size);
+  min-block-size: var(--density-control-height);
   padding-inline: var(--density-padding-inline);
   border: var(--border-width-thin) solid var(--color-border-default);
   border-radius: var(--radius-md);

@@ -7,14 +7,14 @@
   font-family: var(--font-family-sans);
 }
 
-/* The whole row is the click target: 44px comfortable, 32px compact. */
+/* The whole row is the click target and follows --density-control-height. */
 .sds-choice__row {
   display: inline-flex;
   align-items: center;
   align-self: flex-start;
   gap: var(--space-3);
   box-sizing: border-box;
-  min-block-size: var(--sds-target-size);
+  min-block-size: var(--density-control-height);
   cursor: pointer;
 }
 
