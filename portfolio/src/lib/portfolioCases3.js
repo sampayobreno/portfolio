@@ -104,7 +104,7 @@ const cases = [
         ["Manual matching never waits for the system", "While the lookup runs, the clerk can already pick an order by hand. A match made during loading stands: the late suggestion is not shown and nothing is applied over it."],
       ],
       solution:
-        "The exception detail screen: the invoice and its candidate orders on the left, the suggested order and its evidence in a panel on the right, and the three actions at the foot of the panel (Accept and Dismiss carry the same weight; Edit is a lighter action beside them). It runs as a working demo built from the design system’s own components: data table, badges, radio buttons, dialog, toast and the Suggestion pattern in its card variant. The pattern has seven states, from loading to dismissed, and the demo works in English, Spanish, French and Portuguese. At 1024 px it collapses to one column, with the panel below the record.",
+        "The exception detail screen: the invoice and its candidate orders on the left, the suggested order and its evidence in a panel on the right, and the three actions at the foot of the panel (Accept and Dismiss carry the same weight; Edit is a lighter action beside them). It runs as a working demo built from the design system’s own components: data table, badges, radio buttons, dialog, toast and the Suggestion pattern in its card variant. The pattern has seven states, from loading to dismissed, and the demo works in English, Spanish, French and Portuguese. At 1024 px it collapses to one column, with the panel below the record. The demo runs locally from the repository (in Storybook); links will be added when it is published.",
       outcomes:
         "No business result is claimed: there are no users and no real invoices. What exists, and was checked by script: a working demo on fictional data, zero axe violations across all 101 of the design system’s Storybook stories, this demo among them (224 runs: both themes, plus hover), and every layout check at 1440 and 1024 px passing. The first layout run did find a real problem here: at 1024 px the screen was still in two columns, because the container query started too early. The breakpoint moved from 60 to 64 rem. Usability with accounts payable staff: To be validated. Screen reader behaviour in VoiceOver and NVDA: To be validated.",
       reflection:
@@ -187,7 +187,7 @@ const cases = [
         ["The suggestion slot keeps its room", "While the lookup loads, the slot is as tall as the result will be, so the Continue button does not jump when the answer arrives. The suggestion sits after every field it covers, country included."],
       ],
       solution:
-        "The address step of a mobile checkout at 390 px, with touch targets of at least 44 by 44 px. It is a working demo built from the design system: text fields, a select, an inline alert, and the Suggestion pattern in its inline variant with an in-place Undo. The screen says what it is: an Example data badge and a note state that the addresses are made up and the lookup is simulated. It works in English, Spanish, French and Portuguese, and in a pseudo-locale that makes every string about 35 percent longer.",
+        "The address step of a mobile checkout at 390 px, with touch targets of at least 44 by 44 px. It is a working demo built from the design system: text fields, a select, an inline alert, and the Suggestion pattern in its inline variant with an in-place Undo. The screen says what it is: an Example data badge and a note state that the addresses are made up and the lookup is simulated. It works in English, Spanish, French and Portuguese, and in a pseudo-locale that makes every string about 35 percent longer. The demo runs locally from the repository (in Storybook); links will be added when it is published.",
       outcomes:
         "No business result is claimed. Checked by script: no horizontal overflow at 390 and 320 px in five languages and five states (50 combinations), a smallest target of 44 by 44 px, and a layout shift of 0 px when the suggestion arrives (budget 4 px, 20 combinations). One shift remains on purpose: a low-confidence answer adds a warning and a checkbox, so the slot grows by 78 to 122 px in that state. Usability with real shoppers: To be validated.",
       reflection:
@@ -260,7 +260,7 @@ const cases = [
     sectionOrder: SYSTEM_SECTIONS,
     sections: {
       result: [
-        "What exists and works: a small design system in React and TypeScript, built for two concept products. It has one token file that generates the CSS, ten components with the Suggestion pattern as the tenth, 101 Storybook stories, and two working demos, Invoice Exceptions on desktop and Address Correction on mobile, in four languages and a pseudo-locale.",
+        "What exists: a small design system in React and TypeScript, built for two concept products. It has one token file that generates the CSS, ten components with the Suggestion pattern as the tenth, 101 Storybook stories, and two demos, Invoice Exceptions on desktop and Address Correction on mobile, in four languages and a pseudo-locale. Demos run locally in Storybook; links follow once published.",
         "The checks are real and can be re-run: 546 unit and component tests in 21 files pass, and an axe scan of every story found 0 violations in 224 runs. The first layout pass failed 6 of 19 checks; the final run passes 20 of 20. These are automated checks, not a claim of WCAG conformance, and no person has used the system yet.",
       ],
       problem:
@@ -428,11 +428,8 @@ export function getCaseMetadata(slug, lang = "en") {
     title: `${item.title} — ${item.headline}`,
     description: item.summary,
   };
-  if (lang === "fr") {
-    // The French route renders the same English text: one signal only, the canonical points at the English page.
-    // Alternates mirror the English route, so en and fr never contradict each other.
-    return { ...metadata, robots: { index: true, follow: true }, alternates: { canonical: `/work/${slug}`, languages: { "en-CA": `/work/${slug}`, "fr-CA": `/fr/work/${slug}` } } };
-  }
+  // The French route renders the same English text: one signal only, the canonical points at the English page.
+  // Alternates mirror the English route, so en and fr never contradict each other.
   return { ...metadata, robots: { index: true, follow: true }, alternates: { canonical: `/work/${slug}`, languages: { "en-CA": `/work/${slug}`, "fr-CA": `/fr/work/${slug}` } } };
 }
 

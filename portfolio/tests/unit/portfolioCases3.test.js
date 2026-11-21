@@ -201,6 +201,14 @@ describe("portfolio cases (three concept projects)", () => {
     expect(getCaseMetadata("harbor", "en")).toEqual({});
   });
 
+  it("says the demos run locally and sets no demo, Storybook or GitHub link while nothing is published", () => {
+    for (const slug of SLUGS) {
+      const item = getPortfolioCase(slug, "en");
+      for (const key of ["demoHref", "storybookHref", "githubHref"]) expect(item[key]).toBeUndefined();
+      expect(strings(item.sections).join(" ")).toMatch(/locally[^.]*Storybook[^.]*\.[^.]*(links|published)|Storybook[^.]*links/i);
+    }
+  });
+
   it("lists the three case URLs in the sitemap and none of the old examples", () => {
     const urls = sitemap().map((entry) => entry.url);
     for (const slug of SLUGS) expect(urls).toContain(`https://brenosampaio.vercel.app/work/${slug}`);
