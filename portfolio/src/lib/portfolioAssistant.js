@@ -29,7 +29,7 @@ const responses = {
     actionContact: "Falar com Breno", prompts: ["Quais idiomas Breno fala?", "Como falar com Breno?"]
   },
   es: {
-    projects: "El sitio muestra tres **proyectos conceptuales** independientes, con datos ficticios (sin cliente ni usuarios reales): **Invoice Exceptions**, una herramienta financiera de escritorio que sugiere un pedido de compra para una factura sin correspondencia; **Address Correction**, un checkout móvil que sugiere la corrección de una dirección escrita; y **One Pattern, Two Products**, el pequeño design system detrás de ambos. La biblioteca de Figma sigue pendiente y la validación con personas reales está por hacer. Los casos están en inglés. Para cualquier otra cosa, contacta con él.",
+    projects: "El sitio muestra tres **proyectos conceptuales** independientes, con datos ficticios (sin cliente ni usuarios reales): **Invoice Exceptions**, una herramienta financiera de escritorio que sugiere un pedido de compra para una factura sin correspondencia; **Address Correction**, un checkout móvil que sugiere la corrección de una dirección introducida; y **One Pattern, Two Products**, el pequeño design system detrás de ambos. La biblioteca de Figma sigue pendiente y la validación con personas reales está por hacer. Los casos están en inglés. Para cualquier otra cosa, contacta con él.",
     languages: "Breno habla portugués nativo, francés C1, español B2, inglés B2 e italiano B1.",
     contact: "Puedes contactar con Breno en **sampayobreno@gmail.com** o mediante la sección de contacto.",
     practice: "La práctica de Breno se centra en Product Design y en el prototipado frontend para explorar interacciones y estados. Su trayectoria incluye operaciones multilingües.",

@@ -19,6 +19,11 @@ describe("current portfolio assistant", () => {
       expect(reply).not.toMatch(/Harbor|Waypoint|Atlas|Tessera|example|exemple|ejemplo|exemplo/i);
     }
   });
+  it("calls the typed address \"dirección introducida\" in Spanish, not \"escrita\"", () => {
+    const reply = getAssistantKnowledgeResult("Háblame de tus proyectos", "es").reply;
+    expect(reply).toContain("dirección introducida");
+    expect(reply).not.toContain("dirección escrita");
+  });
   it("reports the confirmed language levels without suggesting legacy cases", () => {
     const answer = getAssistantKnowledgeResult("Quais idiomas Breno fala?", "pt");
     expect(answer.reply).toContain("espanhol B2");
