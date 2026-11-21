@@ -45,6 +45,9 @@ const isOpen = (state: SuggestionState) => state === "suggested" || state === "l
  * - The fetcher runs on mount only. When its inputs change (the person edits the field), call
  *   `retry`; it is ignored while `accepted`, so the person must undo or keep the applied value.
  * - `undo` returns the restored snapshot so a controlled host can write it back immediately.
+ * - For an object `T`, keep the identity of `original` stable between renders (state, or `useMemo`
+ *   keyed on its fields): it is compared with `Object.is`, so a fresh object on every render would
+ *   hide the post-undo snapshot and make `value` follow `original` before the host writes it back.
  */
 export function useSuggestion<T>({ fetcher, original, minConfidence }: UseSuggestionOptions<T>): UseSuggestionResult<T> {
   const [state, setStateValue] = useState<SuggestionState>("loading");
@@ -65,12 +68,15 @@ export function useSuggestion<T>({ fetcher, original, minConfidence }: UseSugges
   fetcherRef.current = fetcher;
   minConfidenceRef.current = minConfidence;
 
+  // The snapshot only bridges the render(s) before the host writes the restored value back. The
+  // moment `original` differs from the stale value it is dropped for good (adjusting state during
+  // render, so no commit shows the old snapshot), otherwise the person typing exactly the old
+  // accepted value later would snap back to the snapshot.
+  const restoredLive = restored !== null && Object.is(original, restored.staleOriginal);
+  if (restored !== null && !restoredLive) setRestored(null);
+
   const value =
-    state === "accepted" && accepted
-      ? accepted.value
-      : restored && Object.is(original, restored.staleOriginal)
-        ? restored.value
-        : original;
+    state === "accepted" && accepted ? accepted.value : restored !== null && restoredLive ? restored.value : original;
   const valueRef = useRef(value);
   const originalRef = useRef(original);
   const acceptedRef = useRef(accepted);

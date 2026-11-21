@@ -179,6 +179,29 @@ describe("Suggestion — rule 4: accepting can be undone", () => {
     expect(result.current.value).toBe("46006");
   });
 
+  it("drops the snapshot as soon as `original` moves away: typing the old accepted value afterwards is the person's value", async () => {
+    const { fetcher, calls } = deferredFetcher<string>();
+    const { result, rerender } = renderHook(({ original }) => useSuggestion({ fetcher, original, minConfidence: 0.5 }), {
+      initialProps: { original: "46005" },
+    });
+    await act(async () => calls[0]!.resolve({ value: "46004", confidence: 0.9, evidence: [] }));
+    act(() => result.current.accept());
+    rerender({ original: result.current.value }); // controlled host wrote "46004" back
+    act(() => {
+      result.current.undo();
+    });
+    expect(result.current.value).toBe("46005"); // snapshot wins while `original` is still the stale "46004"
+    rerender({ original: "46005" }); // host writes the restored value back
+    expect(result.current.value).toBe("46005");
+    // The person now types exactly the value that was accepted earlier. It must not snap back.
+    rerender({ original: "46004" });
+    expect(result.current.value).toBe("46004");
+    rerender({ original: "46005" });
+    expect(result.current.value).toBe("46005");
+    rerender({ original: "46004" });
+    expect(result.current.value).toBe("46004");
+  });
+
   it("a plain accept → undo round trip returns the original and the open state", async () => {
     const { fetcher, calls } = deferredFetcher<string>();
     const { result } = renderHook(() => useSuggestion({ fetcher, original: "mine", minConfidence: 0.95 }));

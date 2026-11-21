@@ -170,6 +170,7 @@ const HOST_CONTRACT: Array<[string, string]> = [
   ["Pass the live field value as `original`", "Give useSuggestion the value the person sees and edits, not a value captured once."],
   ["Render `s.value`", "Show the hook's value in the field. Accept snapshots what was on screen; undo restores that snapshot even if you wrote the accepted value back into `original`. `undo()` also returns it."],
   ["The hook fetches on mount only", "When the inputs change (the person edits the field), call `retry`. It is ignored while `accepted`, so an applied value is never dropped silently."],
+  ["Keep `original` stable for object values", "The hook compares `original` with Object.is. For an object T pass state or a memoised object, never a fresh literal on every render, or the post-undo snapshot cannot hold until you write it back."],
   ["Edit bypasses the low-confidence confirmation", "By design: Edit opens the host's editor with the suggested value, and the person checks it by editing it. Nothing is applied until they save."],
   ["One live region per instance", "Each Suggestion announces its own state changes. Avoid rendering many instances in table rows; show one for the selected record."],
 ];
