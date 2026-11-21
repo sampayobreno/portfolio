@@ -1,0 +1,504 @@
+/*
+ * Layout, target-size, focus-ring and keyboard checks that run in the same headless Chrome as the axe pass.
+ * Imported by a11y-report.mjs; exports runLayoutChecks({ browser, baseUrl, log }).
+ *
+ * Everything here is measured from the rendered page (bounding boxes, computed styles, document.activeElement
+ * after real keyboard presses). Nothing is estimated. What a person would judge (screen reader announcements,
+ * whether a walk-through feels logical) is NOT covered here; see docs/manual-checklist.md.
+ */
+
+const LOCALES = ["en", "es", "fr", "pt", "pseudo"];
+
+const C1 = "demo-c1--suggested";
+const C2 = "demo-c2--postcode-correction";
+
+function storyUrl(baseUrl, id, { locale = "en", theme = "light" } = {}) {
+  return `${baseUrl}/iframe.html?id=${id}&viewMode=story&globals=theme:${theme};locale:${locale}`;
+}
+
+async function openStory(browser, baseUrl, id, { width, height = 900, locale = "en", theme = "light" }) {
+  const context = await browser.newContext({ viewport: { width, height }, reducedMotion: "reduce", colorScheme: theme });
+  const page = await context.newPage();
+  await page.goto(storyUrl(baseUrl, id, { locale, theme }), { waitUntil: "load" });
+  await page.waitForFunction(
+    () => ["completed", "played", "finished", "errored", "aborted"].includes(window.__STORYBOOK_PREVIEW__?.currentRender?.phase),
+    undefined,
+    { timeout: 20_000 },
+  );
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(1300);
+  return { page, close: () => context.close() };
+}
+
+/* ---------- in-page measurement helpers (serialised into the page) ---------- */
+
+const measureOverflow = () => {
+  const doc = document.documentElement;
+  const root = document.querySelector(".demo-address, .demo-invoice");
+  const offenders = [];
+  for (const el of document.querySelectorAll("#storybook-root *")) {
+    const rect = el.getBoundingClientRect();
+    if (rect.width === 0 && rect.height === 0) continue;
+    if (rect.right > doc.clientWidth + 1 || rect.left < -1) {
+      // An element inside its own scrolling region is clipped on purpose; report only the ones that are not.
+      let clippedByAncestor = false;
+      for (let node = el.parentElement; node && node !== document.body; node = node.parentElement) {
+        const overflowX = getComputedStyle(node).overflowX;
+        if (overflowX !== "visible" && node.getBoundingClientRect().right <= doc.clientWidth + 1) {
+          clippedByAncestor = true;
+          break;
+        }
+      }
+      if (!clippedByAncestor) offenders.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0] ?? ""}`);
+    }
+  }
+  return {
+    documentScrollWidth: doc.scrollWidth,
+    documentClientWidth: doc.clientWidth,
+    rootScrollWidth: root?.scrollWidth ?? null,
+    rootClientWidth: root?.clientWidth ?? null,
+    offenders: offenders.slice(0, 6),
+  };
+};
+
+const measureClipping = () => {
+  const results = [];
+  const check = (el, kind) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.width === 0 && rect.height === 0) return;
+    const doc = document.documentElement;
+    // The visible box a nowrap tag must stay inside: its nearest positioned/clipping container or the viewport.
+    const container = el.closest(".sds-suggestion__evidence-item, .sds-suggestion, th, td") ?? el.parentElement;
+    const containerRect = container.getBoundingClientRect();
+    const style = getComputedStyle(el);
+    const textClipped = el.scrollWidth > el.clientWidth + 1 && style.overflowX !== "visible";
+    const spillsContainer = rect.right > containerRect.right + 1;
+    const spillsViewport = rect.right > doc.clientWidth + 1;
+    if (textClipped || spillsContainer || spillsViewport) {
+      results.push({
+        kind,
+        text: (el.textContent ?? "").trim().slice(0, 40),
+        textClipped,
+        spillsContainer,
+        spillsViewport,
+        width: Math.round(rect.width),
+      });
+    }
+  };
+  for (const el of document.querySelectorAll(".sds-suggestion__evidence-tag")) check(el, "evidence-tag");
+  for (const el of document.querySelectorAll("th")) check(el, "table-header");
+  const checked = document.querySelectorAll(".sds-suggestion__evidence-tag, th").length;
+  return { checked, problems: results };
+};
+
+const collectTargets = () => {
+  const selector = [
+    "a[href]",
+    "button",
+    "input:not([type=hidden])",
+    "select",
+    "textarea",
+    "[role=button]",
+    "[role=checkbox]",
+    "[role=radio]",
+    "[role=switch]",
+    '[tabindex]:not([tabindex="-1"])',
+  ].join(",");
+  const out = [];
+  const seen = new Set();
+  for (const el of document.querySelectorAll(selector)) {
+    if (el.closest("[inert], [hidden]") || el.hasAttribute("disabled")) continue;
+    let target = el;
+    // A visually hidden native checkbox/radio is activated through its label row: that row is the target.
+    if (el instanceof HTMLInputElement && (el.type === "checkbox" || el.type === "radio")) {
+      target = el.closest("label") ?? el;
+    }
+    if (seen.has(target)) continue;
+    seen.add(target);
+    const rect = target.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) continue;
+    const style = getComputedStyle(target);
+    if (style.visibility === "hidden" || style.display === "none") continue;
+    const label = (el.getAttribute("aria-label") ?? el.textContent ?? "").trim().replace(/\s+/g, " ").slice(0, 40) || el.tagName.toLowerCase();
+    out.push({
+      element: `${el.tagName.toLowerCase()}${el.id ? `#${el.id}` : ""}`,
+      label,
+      width: Math.round(rect.width * 10) / 10,
+      height: Math.round(rect.height * 10) / 10,
+    });
+  }
+  return out;
+};
+
+/** Press Tab through the page and describe the focus indicator at every stop. */
+async function focusWalk(page, maxStops = 40) {
+  const stops = [];
+  const first = await page.evaluate(() => {
+    document.activeElement?.blur?.();
+    return null;
+  });
+  void first;
+  for (let i = 0; i < maxStops; i += 1) {
+    await page.keyboard.press("Tab");
+    const info = await page.evaluate(() => {
+      const el = document.activeElement;
+      if (!el || el === document.body) return { body: true };
+      const style = getComputedStyle(el);
+      const rect = el.getBoundingClientRect();
+      const toRgba = (css) => {
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 1;
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        ctx.clearRect(0, 0, 1, 1);
+        ctx.fillStyle = css;
+        ctx.fillRect(0, 0, 1, 1);
+        const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
+        return { r, g, b, a: a / 255 };
+      };
+      const over = (top, bottom) => ({
+        r: top.r * top.a + bottom.r * (1 - top.a),
+        g: top.g * top.a + bottom.g * (1 - top.a),
+        b: top.b * top.a + bottom.b * (1 - top.a),
+        a: 1,
+      });
+      // Effective background: composite ancestors' backgrounds over white.
+      const chain = [];
+      for (let node = el; node; node = node.parentElement) chain.push(toRgba(getComputedStyle(node).backgroundColor));
+      let background = { r: 255, g: 255, b: 255, a: 1 };
+      for (const layer of chain.reverse()) if (layer.a > 0) background = over(layer, background);
+      const lum = ({ r, g, b }) => {
+        const f = (v) => {
+          const s = v / 255;
+          return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+        };
+        return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+      };
+      const ratio = (a, b) => {
+        const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+        return (hi + 0.05) / (lo + 0.05);
+      };
+      const outlineWidth = parseFloat(style.outlineWidth) || 0;
+      const hasOutline = style.outlineStyle !== "none" && outlineWidth > 0;
+      let outlineContrast = null;
+      if (hasOutline) {
+        const colour = toRgba(style.outlineColor);
+        outlineContrast = Math.round(ratio(over(colour, background), background) * 100) / 100;
+      }
+      const hasShadow = style.boxShadow !== "none";
+      const insideViewport = rect.top >= 0 && rect.left >= 0 && rect.bottom <= window.innerHeight && rect.right <= window.innerWidth;
+      const name = (el.getAttribute("aria-label") ?? el.textContent ?? "").trim().replace(/\s+/g, " ").slice(0, 40) || el.tagName.toLowerCase();
+      return {
+        body: false,
+        element: `${el.tagName.toLowerCase()}${el.id ? `#${el.id}` : ""}`,
+        name,
+        focusVisible: el.matches(":focus-visible"),
+        outlineStyle: style.outlineStyle,
+        outlineWidth,
+        outlineOffset: style.outlineOffset,
+        outlineContrast,
+        boxShadow: hasShadow ? style.boxShadow.slice(0, 80) : "none",
+        hasIndicator: hasOutline || hasShadow,
+        insideViewport,
+        key: `${el.tagName}|${rect.x}|${rect.y}`,
+      };
+    });
+    if (info.body) {
+      stops.push({ wrapped: true });
+      break;
+    }
+    if (stops.length && stops[0].key === info.key) break;
+    stops.push(info);
+  }
+  return stops;
+}
+
+/* ---------- the checks ---------- */
+
+export async function runLayoutChecks({ browser, baseUrl, log = () => {} }) {
+  const checks = [];
+  const record = (check) => {
+    checks.push(check);
+    log(`${check.pass ? "PASS" : "FAIL"} ${check.id}: ${check.summary}`);
+  };
+
+  /* 1. C1 columns by bounding boxes. */
+  const columnResults = {};
+  for (const width of [1440, 1024]) {
+    const { page, close } = await openStory(browser, baseUrl, C1, { width });
+    try {
+      const boxes = await page.evaluate(() => {
+        const rect = (selector) => {
+          const el = document.querySelector(selector);
+          const r = el?.getBoundingClientRect();
+          return r ? { x: r.x, y: r.y, right: r.right, bottom: r.bottom, width: r.width } : null;
+        };
+        return { main: rect(".demo-invoice__main"), aside: rect(".demo-invoice__aside") };
+      });
+      const twoColumns = Boolean(boxes.main && boxes.aside && boxes.aside.x >= boxes.main.right - 1);
+      const oneColumn = Boolean(boxes.main && boxes.aside && boxes.aside.y >= boxes.main.bottom - 1 && Math.abs(boxes.aside.x - boxes.main.x) < 2);
+      const overflow = await page.evaluate(measureOverflow);
+      columnResults[width] = { boxes, twoColumns, oneColumn, overflow };
+    } finally {
+      await close();
+    }
+  }
+  record({
+    id: "C1-columns-1440",
+    pass: columnResults[1440].twoColumns,
+    summary: `aside right of main: ${columnResults[1440].twoColumns} (main right edge ${Math.round(columnResults[1440].boxes.main?.right ?? 0)}px, aside left edge ${Math.round(columnResults[1440].boxes.aside?.x ?? 0)}px)`,
+    data: columnResults[1440].boxes,
+  });
+  record({
+    id: "C1-columns-1024",
+    pass: columnResults[1024].oneColumn,
+    summary: `aside below main, same left edge: ${columnResults[1024].oneColumn} (main bottom ${Math.round(columnResults[1024].boxes.main?.bottom ?? 0)}px, aside top ${Math.round(columnResults[1024].boxes.aside?.y ?? 0)}px)`,
+    data: columnResults[1024].boxes,
+  });
+  for (const width of [1440, 1024]) {
+    const o = columnResults[width].overflow;
+    record({
+      id: `C1-overflow-${width}`,
+      pass: o.documentScrollWidth <= o.documentClientWidth && (o.rootScrollWidth ?? 0) <= (o.rootClientWidth ?? 0) && o.offenders.length === 0,
+      summary: `document ${o.documentScrollWidth}/${o.documentClientWidth}, demo root ${o.rootScrollWidth}/${o.rootClientWidth}, unclipped offenders ${o.offenders.length}`,
+      data: o,
+    });
+  }
+
+  /* 2. C2 overflow and clipping at 390 and 320, five locales, several states. */
+  const c2States = [
+    "demo-c2--postcode-correction",
+    "demo-c2--low-confidence",
+    "demo-c2--accent-only",
+    "demo-c2--lookup-failed",
+    "demo-c2--loading",
+  ];
+  const overflowRows = [];
+  const clippingRows = [];
+  for (const width of [390, 320]) {
+    for (const locale of LOCALES) {
+      for (const state of c2States) {
+        const { page, close } = await openStory(browser, baseUrl, state, { width, height: 844, locale });
+        try {
+          const overflow = await page.evaluate(measureOverflow);
+          const clipping = await page.evaluate(measureClipping);
+          overflowRows.push({ width, locale, state, ...overflow });
+          clippingRows.push({ width, locale, state, ...clipping });
+        } finally {
+          await close();
+        }
+      }
+    }
+  }
+  const overflowFails = overflowRows.filter(
+    (row) => row.documentScrollWidth > row.documentClientWidth || (row.rootScrollWidth ?? 0) > (row.rootClientWidth ?? 0) || row.offenders.length > 0,
+  );
+  record({
+    id: "C2-no-horizontal-overflow",
+    pass: overflowFails.length === 0,
+    summary: `${overflowRows.length} combinations (2 widths x ${LOCALES.length} locales x ${c2States.length} states), ${overflowFails.length} with overflow`,
+    data: { failures: overflowFails },
+  });
+  const clipFails = clippingRows.filter((row) => row.problems.length > 0);
+  record({
+    id: "C2-no-clipped-evidence-tags",
+    pass: clipFails.length === 0,
+    summary: `${clippingRows.length} combinations, ${clippingRows.reduce((n, row) => n + row.checked, 0)} tags/headers measured, ${clipFails.length} combinations with clipped or spilling text`,
+    data: { failures: clipFails },
+  });
+
+  /* 3. C1 clipping (evidence tags and table headers) at 1440 and 1024, five locales. */
+  const c1ClipRows = [];
+  for (const width of [1440, 1024]) {
+    for (const locale of LOCALES) {
+      for (const state of ["demo-c1--suggested", "demo-c1--low-confidence"]) {
+        const { page, close } = await openStory(browser, baseUrl, state, { width, locale });
+        try {
+          c1ClipRows.push({ width, locale, state, ...(await page.evaluate(measureClipping)), overflow: await page.evaluate(measureOverflow) });
+        } finally {
+          await close();
+        }
+      }
+    }
+  }
+  const c1ClipFails = c1ClipRows.filter(
+    (row) => row.problems.length > 0 || row.overflow.documentScrollWidth > row.overflow.documentClientWidth || row.overflow.offenders.length > 0,
+  );
+  record({
+    id: "C1-no-clipped-text-or-overflow",
+    pass: c1ClipFails.length === 0,
+    summary: `${c1ClipRows.length} combinations (2 widths x ${LOCALES.length} locales x 2 states), ${c1ClipFails.length} with clipped text or overflow`,
+    data: { failures: c1ClipFails },
+  });
+
+  /* 4. C2 suggestion slot height, loading vs result. */
+  const slotRows = [];
+  for (const width of [390, 320]) {
+    for (const locale of LOCALES) {
+      const measureSlot = (page) =>
+        page.evaluate(() => {
+          const slot = document.querySelector(".demo-address__slot");
+          const form = document.querySelector(".demo-address__form");
+          const slotRect = slot?.getBoundingClientRect();
+          const next = slot?.nextElementSibling ?? form?.lastElementChild;
+          return { slotHeight: slotRect ? Math.round(slotRect.height * 10) / 10 : null, nextTop: next ? Math.round(next.getBoundingClientRect().top * 10) / 10 : null };
+        });
+      const loading = await openStory(browser, baseUrl, "demo-c2--loading", { width, height: 844, locale });
+      const loadingBox = await measureSlot(loading.page);
+      await loading.close();
+      const result = await openStory(browser, baseUrl, "demo-c2--postcode-correction", { width, height: 844, locale });
+      const resultBox = await measureSlot(result.page);
+      await result.close();
+      slotRows.push({
+        width,
+        locale,
+        loadingHeight: loadingBox.slotHeight,
+        resultHeight: resultBox.slotHeight,
+        delta: loadingBox.slotHeight !== null && resultBox.slotHeight !== null ? Math.round((resultBox.slotHeight - loadingBox.slotHeight) * 10) / 10 : null,
+        contentBelowShiftsBy: loadingBox.nextTop !== null && resultBox.nextTop !== null ? Math.round((resultBox.nextTop - loadingBox.nextTop) * 10) / 10 : null,
+      });
+    }
+  }
+  record({
+    id: "C2-slot-height-change",
+    informational: true,
+    pass: true,
+    summary: slotRows
+      .filter((row) => row.locale === "en")
+      .map((row) => `en@${row.width}: loading ${row.loadingHeight}px -> result ${row.resultHeight}px (delta ${row.delta}px)`)
+      .join("; "),
+    data: { rows: slotRows },
+  });
+
+  /* 5. Target sizes. */
+  const targetSets = [];
+  {
+    const { page, close } = await openStory(browser, baseUrl, C2, { width: 390, height: 844 });
+    try {
+      const suggested = await page.evaluate(collectTargets);
+      targetSets.push({ screen: "C2 @390 (suggestion shown)", min: 44, targets: suggested });
+      await page.getByRole("button", { name: "Use suggestion" }).click();
+      await page.waitForTimeout(400);
+      targetSets.push({ screen: "C2 @390 (after Use suggestion: toast and undo)", min: 44, targets: await page.evaluate(collectTargets) });
+    } finally {
+      await close();
+    }
+  }
+  {
+    const { page, close } = await openStory(browser, baseUrl, C1, { width: 1440 });
+    try {
+      targetSets.push({ screen: "C1 @1440 (suggestion shown)", min: 24, targets: await page.evaluate(collectTargets) });
+      await page.getByRole("button", { name: "Accept", exact: true }).click();
+      await page.waitForTimeout(400);
+      targetSets.push({ screen: "C1 @1440 (after Accept: toast and undo)", min: 24, targets: await page.evaluate(collectTargets) });
+    } finally {
+      await close();
+    }
+  }
+  for (const set of targetSets) {
+    const small = set.targets.filter((target) => target.width < set.min || target.height < set.min);
+    record({
+      id: `targets-${set.screen.split(" (")[0].replace(/\s+/g, "")}-${set.screen.includes("after") ? "after" : "initial"}`,
+      pass: small.length === 0 && set.targets.length > 0,
+      summary: `${set.screen}: ${set.targets.length} interactive targets, minimum required ${set.min}x${set.min}, ${small.length} smaller`,
+      data: { min: set.min, count: set.targets.length, smallest: [...set.targets].sort((a, b) => Math.min(a.width, a.height) - Math.min(b.width, b.height)).slice(0, 3), failures: small },
+    });
+  }
+
+  /* 6. Focus indicators on real Tab presses. */
+  for (const [screen, id, width] of [
+    ["C2 @390", C2, 390],
+    ["C1 @1440", C1, 1440],
+  ]) {
+    for (const theme of ["light", "dark"]) {
+      const { page, close } = await openStory(browser, baseUrl, id, { width, height: 844, theme });
+      try {
+        const stops = (await focusWalk(page)).filter((stop) => !stop.wrapped);
+        const failures = stops.filter((stop) => !stop.hasIndicator || !stop.focusVisible || !stop.insideViewport || (stop.outlineContrast !== null && stop.outlineContrast < 3));
+        record({
+          id: `focus-${screen.split(" ")[0]}-${theme}`,
+          pass: stops.length > 0 && failures.length === 0,
+          summary: `${screen} ${theme}: ${stops.length} Tab stops, ${failures.length} without a visible, in-viewport indicator or with outline contrast under 3:1 (lowest outline contrast ${Math.min(...stops.map((s) => s.outlineContrast ?? Infinity))})`,
+          data: { stops: stops.map(({ key, body, wrapped, ...rest }) => rest), failures: failures.map(({ key, ...rest }) => rest) },
+        });
+      } finally {
+        await close();
+      }
+    }
+  }
+
+  /* 7. Toast: live region exists before the toast, announces it, and outlives the default 8 s. */
+  {
+    const { page, close } = await openStory(browser, baseUrl, C2, { width: 390, height: 844 });
+    try {
+      const before = await page.evaluate(() => {
+        const region = document.querySelector('[aria-live]:not([aria-live="off"])');
+        return region ? { live: region.getAttribute("aria-live"), role: region.getAttribute("role"), toasts: region.children.length } : null;
+      });
+      await page.getByRole("button", { name: "Use suggestion" }).click();
+      await page.waitForTimeout(400);
+      const after = await page.evaluate(() => {
+        const region = document.querySelector('[aria-live]:not([aria-live="off"])');
+        return region ? { text: (region.textContent ?? "").trim().replace(/\s+/g, " ").slice(0, 120), buttons: [...region.querySelectorAll("button")].map((b) => (b.textContent || b.getAttribute("aria-label") || "").trim()) } : null;
+      });
+      await page.waitForTimeout(9000);
+      const stillThere = await page.evaluate(() => {
+        const region = document.querySelector('[aria-live]:not([aria-live="off"])');
+        return Boolean(region && region.textContent && region.textContent.trim().length > 0);
+      });
+      record({
+        id: "toast-live-region-and-duration",
+        pass: Boolean(before && after && after.buttons.some((label) => /undo|desfazer|deshacer|annuler/i.test(label)) && stillThere),
+        summary: `region present before toast: ${Boolean(before)} (aria-live=${before?.live}); toast text appears inside it with an Undo button: ${Boolean(after && after.buttons.length)}; still visible 9.4 s after raising (default is 8 s without Undo, 20 s with Undo): ${stillThere}`,
+        data: { before, after, stillThereAfter9400ms: stillThere },
+      });
+    } finally {
+      await close();
+    }
+  }
+
+  /* 8. Dialog: focus moves in, Tab/Shift+Tab stay inside, Escape closes, focus returns to the opener. */
+  for (const [id, label, opener] of [
+    ["components-dialog--default", "dialog", "Add note"],
+    ["components-dialog--destructive", "alertdialog", null],
+  ]) {
+    const { page, close } = await openStory(browser, baseUrl, id, { width: 1024 });
+    try {
+      const openerButton = opener ? page.getByRole("button", { name: opener }) : page.locator("#storybook-root button").first();
+      const openerLabel = (await openerButton.textContent())?.trim() ?? "";
+      await openerButton.focus();
+      await openerButton.click();
+      await page.waitForTimeout(300);
+      const role = label;
+      const inDialog = () => page.evaluate((r) => Boolean(document.activeElement?.closest(`[role=${r}]`)), role);
+      const focusInAtOpen = await inDialog();
+      let trapped = true;
+      for (let i = 0; i < 8; i += 1) {
+        await page.keyboard.press("Tab");
+        if (!(await inDialog())) trapped = false;
+      }
+      for (let i = 0; i < 8; i += 1) {
+        await page.keyboard.press("Shift+Tab");
+        if (!(await inDialog())) trapped = false;
+      }
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(300);
+      const closed = await page.evaluate((r) => !document.querySelector(`[role=${r}]`), role);
+      const focusReturned = await page.evaluate((text) => (document.activeElement?.textContent ?? "").trim() === text, openerLabel);
+      record({
+        id: `dialog-keyboard-${label}`,
+        pass: focusInAtOpen && trapped && closed && focusReturned,
+        summary: `${label}: focus inside on open ${focusInAtOpen}; 16 Tab/Shift+Tab presses stay inside ${trapped}; Escape closes ${closed}; focus back on "${openerLabel}" ${focusReturned}`,
+        data: { focusInAtOpen, trapped, closed, focusReturned, opener: openerLabel },
+      });
+    } finally {
+      await close();
+    }
+  }
+
+  const failed = checks.filter((check) => !check.pass && !check.informational);
+  return {
+    note: "Measured in headless Chrome by scripts/a11y-layout.mjs. Automated keyboard assertions here do not replace the human keyboard and screen reader walk-throughs in docs/manual-checklist.md.",
+    summary: { total: checks.length, passed: checks.length - failed.length, failed: failed.length },
+    checks,
+  };
+}
