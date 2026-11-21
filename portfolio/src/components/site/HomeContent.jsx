@@ -4,7 +4,7 @@ import { ProcessStory } from "@/components/site/ProcessStory";
 import { Words } from "@/components/site/Words";
 import { RollText } from "@/components/site/RollText";
 import { ProjectCard } from "@/components/site/ProjectCard";
-import { getExampleProjects } from "@/lib/exampleProjects";
+import { getPortfolioCases, getWorkLabels } from "@/lib/portfolioCases3";
 import { ContactForm } from "@/components/site/ContactForm";
 import { getT } from "@/lib/i18n";
 import { getPortfolioEditorial } from "@/lib/portfolioEditorial";
@@ -16,7 +16,7 @@ import process from "./HomeProcess.module.css";
 import about from "./HomeAbout.module.css";
 import contact from "./HomeContact.module.css";
 
-// Selected work shows example projects (design direction) until real projects are chosen.
+// Selected work shows the three concept projects (fictional data, labelled as such).
 const SHOW_SELECTED_WORK = true;
 
 export function HomeContent({ lang = "en" }) {
@@ -24,7 +24,7 @@ export function HomeContent({ lang = "en" }) {
   const t = getT(lang);
   const prefix = lang === "fr" ? "/fr" : "";
   const { links } = portfolioProfileFacts;
-  const featured = getExampleProjects(lang).slice(0, 3);
+  const featured = getPortfolioCases(lang).slice(0, 3);
   const order = (n) => String(SHOW_SELECTED_WORK ? n : n - 1).padStart(2, "0");
 
   return (
@@ -75,7 +75,7 @@ export function HomeContent({ lang = "en" }) {
           <div className={work.grid}>
             {featured.map((project, i) => <ProjectCard key={project.slug} project={project} index={i} lang={lang} size={i === 0 ? "large" : "default"} />)}
           </div>
-          <p className={work.note}>{lang === "fr" ? "Projets d’exemple pour la direction de design — produits, rôles et résultats fictifs." : "Example projects for design direction — fictional products, roles and outcomes."}</p>
+          <p className={work.note}>{getWorkLabels(lang).homeNote}</p>
         </div>
       </section>}
 

@@ -1,29 +1,22 @@
 import { notFound } from "next/navigation";
 import { CaseContent } from "@/components/site/CaseContent";
-import { EXAMPLE_SLUGS, getExampleProject } from "@/lib/exampleProjects";
+import { PORTFOLIO_CASE_SLUGS, getCaseMetadata, getPortfolioCase } from "@/lib/portfolioCases3";
 
-// Example case studies (design direction only). Unknown slugs 404.
+// The three concept projects. Unknown slugs 404 (the old example projects are no longer routes).
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return EXAMPLE_SLUGS.map((slug) => ({ slug }));
+  return PORTFOLIO_CASE_SLUGS.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const project = getExampleProject(slug, "en");
-  if (!project) return {};
-  return {
-    title: `${project.title} — ${project.headline}`,
-    description: project.summary,
-    robots: { index: false, follow: true },
-    alternates: { canonical: `/work/${slug}`, languages: { "en-CA": `/work/${slug}`, "fr-CA": `/fr/work/${slug}` } },
-  };
+  return getCaseMetadata(slug, "en");
 }
 
-export default async function ExampleCasePage({ params }) {
+export default async function CasePage({ params }) {
   const { slug } = await params;
-  const project = getExampleProject(slug, "en");
+  const project = getPortfolioCase(slug, "en");
   if (!project) notFound();
   return <CaseContent project={project} lang="en" />;
 }
