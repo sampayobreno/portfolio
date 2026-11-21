@@ -6,6 +6,7 @@ import { CaseGuide } from "./CaseGuide";
 import { ProjectCard } from "./ProjectCard";
 import { ProjectCover } from "./ProjectCover";
 import { RollText } from "./RollText";
+import { ScrollRegion } from "./ScrollRegion";
 import { Words } from "./Words";
 import { getCaseSections, getPortfolioCases, getWorkLabels } from "@/lib/portfolioCases3";
 
@@ -24,13 +25,14 @@ function SectionText({ value, lead }) {
 }
 
 // One figure: an image with its alt text and caption, or a short code excerpt. Diagrams and wide grids
-// ("scroll") keep a readable size on small screens and scroll sideways inside their own region.
+// ("scroll") keep a readable size on small screens and scroll sideways inside their own region, which is only focusable
+// and named while it actually overflows.
 function CaseFigure({ figure, number }) {
   if (figure.code) {
     return (
       <figure className={`${styles.figure} ${styles.codeFigure}`} data-reveal>
-        {/* A named region, so the label is announced and the scrollable excerpt is reachable by keyboard. */}
-        <pre className={styles.code} tabIndex={0} role="region" aria-label={`Code excerpt: ${figure.caption}`}><code data-language={figure.language}>{figure.code}</code></pre>
+        {/* A named, focusable region only while the excerpt is wider than its box (see ScrollRegion). */}
+        <ScrollRegion as="pre" className={styles.code} label={`Code excerpt: ${figure.caption}`}><code data-language={figure.language}>{figure.code}</code></ScrollRegion>
         <figcaption className={styles.caption}>{figure.caption}</figcaption>
       </figure>
     );
@@ -40,7 +42,7 @@ function CaseFigure({ figure, number }) {
   return (
     <figure className={`${styles.figure} ${layout}`} data-reveal>
       {figure.layout === "scroll"
-        ? <div className={styles.figureScroll} style={{ "--scroll-width": `${figure.scrollWidth ?? 40}rem` }} tabIndex={0} role="region" aria-label={`Figure ${number}, scrolls sideways on small screens`}>{image}</div>
+        ? <ScrollRegion className={styles.figureScroll} style={{ "--scroll-width": `${figure.scrollWidth ?? 40}rem` }} label={`Figure ${number}, scrolls sideways`}>{image}</ScrollRegion>
         : image}
       <figcaption className={styles.caption}><span className={styles.figureNumber}>Fig. {number}</span> {figure.caption}</figcaption>
     </figure>

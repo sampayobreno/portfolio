@@ -70,13 +70,12 @@ describe("CaseContent for the concept cases", () => {
       expect(figure.querySelector("img").getAttribute("alt").length).toBeGreaterThan(40);
       expect(figure.querySelector("figcaption")).toHaveTextContent(`Fig. ${i + 1}`);
     });
-    // Code excerpts are keyboard-scrollable and named; diagrams scroll inside a named region.
+    // Nothing overflows without layout (jsdom), so no figure or excerpt is a tab stop or a named region yet;
+    // scroll-region.test.jsx covers the overflowing case.
     const code = container.querySelector("pre");
-    expect(code).toHaveAttribute("tabindex", "0");
-    expect(code.getAttribute("aria-label")).toMatch(/^Code excerpt/);
-    expect(code).toHaveAttribute("role", "region");
-    expect(within(container.querySelector("#decisions")).getByRole("region", { name: /^Code excerpt: Excerpt, shortened and annotated/ })).toBeInTheDocument();
-    expect(within(container.querySelector("#problem")).getByRole("region", { name: /Figure 1, scrolls sideways/ })).toBeInTheDocument();
+    expect(code).not.toHaveAttribute("tabindex");
+    expect(code).not.toHaveAttribute("role");
+    expect(container.querySelectorAll("section [tabindex], section [role='region']")).toHaveLength(0);
     // The validation list keeps human checks open.
     expect(within(container.querySelector("#validation")).getAllByText(/To be validated/).length).toBeGreaterThanOrEqual(2);
   });
