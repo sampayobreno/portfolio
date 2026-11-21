@@ -1,0 +1,9 @@
+/* Storybook canvas only: gives stories the DS base surface and typography. */
+body {
+  margin: 0;
+  background: var(--color-surface-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-md);
+  line-height: var(--font-line-height-md);
+}
