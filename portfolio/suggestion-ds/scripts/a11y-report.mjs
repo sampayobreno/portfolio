@@ -21,10 +21,9 @@
  * reduced so that contrast is measured on settled colours, not mid-transition.
  */
 import { spawn } from "node:child_process";
-import { createReadStream, existsSync } from "node:fs";
-import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
-import { createServer } from "node:http";
-import { dirname, extname, join, normalize, resolve, sep } from "node:path";
+import { existsSync } from "node:fs";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import AxeBuilder from "@axe-core/playwright";
@@ -32,6 +31,7 @@ import { chromium } from "playwright";
 
 import { SETTLE_MS, installStoryErrorWatch, runLayoutChecks, waitForStoryReady } from "./a11y-layout.mjs";
 import { runSelfTest } from "./a11y-selftest.mjs";
+import { startStaticServer } from "./static-server.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const staticDir = join(root, "storybook-static");
@@ -66,19 +66,7 @@ const HOVER_STORIES = new Set([
 ]);
 const HOVER_TARGETS = 'a[href], button:not(:disabled), input:not([type=hidden]):not(:disabled), select:not(:disabled), textarea:not(:disabled), [role=button], summary, label';
 
-const MIME = {
-  ".html": "text/html; charset=utf-8",
-  ".js": "text/javascript; charset=utf-8",
-  ".mjs": "text/javascript; charset=utf-8",
-  ".css": "text/css; charset=utf-8",
-  ".json": "application/json; charset=utf-8",
-  ".svg": "image/svg+xml",
-  ".woff2": "font/woff2",
-  ".woff": "font/woff",
-  ".png": "image/png",
-  ".ico": "image/x-icon",
-  ".map": "application/json",
-};
+
 
 function runBuild() {
   return new Promise((resolveBuild, rejectBuild) => {
@@ -89,34 +77,6 @@ function runBuild() {
     });
     child.on("exit", (code) => (code === 0 ? resolveBuild() : rejectBuild(new Error(`storybook build exited with ${code}`))));
     child.on("error", rejectBuild);
-  });
-}
-
-function startStaticServer() {
-  const server = createServer(async (request, response) => {
-    try {
-      const url = new URL(request.url ?? "/", "http://127.0.0.1");
-      let relative = normalize(decodeURIComponent(url.pathname)).replace(/^([/\\])+/, "");
-      if (relative === "") relative = "index.html";
-      const file = resolve(staticDir, relative);
-      if (file !== staticDir && !file.startsWith(staticDir + sep)) {
-        response.writeHead(403).end("Forbidden");
-        return;
-      }
-      const info = await stat(file);
-      const target = info.isDirectory() ? join(file, "index.html") : file;
-      response.writeHead(200, { "content-type": MIME[extname(target)] ?? "application/octet-stream", "cache-control": "no-store" });
-      createReadStream(target).pipe(response);
-    } catch {
-      response.writeHead(404).end("Not found");
-    }
-  });
-  return new Promise((resolveServer, rejectServer) => {
-    server.once("error", rejectServer);
-    server.listen(0, "127.0.0.1", () => {
-      const { port } = server.address();
-      resolveServer({ server, baseUrl: `http://127.0.0.1:${port}` });
-    });
   });
 }
 
@@ -260,7 +220,7 @@ async function main() {
   if (!reuseBuild && !only) await runBuild();
   if (!existsSync(join(staticDir, "index.json"))) throw new Error("storybook-static/index.json is missing; run without --reuse-build");
 
-  const { server, baseUrl } = await startStaticServer();
+  const { server, baseUrl } = await startStaticServer(staticDir);
   let browser;
   try {
     browser = await chromium.launch({ channel: "chrome", headless: true });
