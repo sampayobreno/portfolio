@@ -401,7 +401,7 @@ describe("InvoiceMatch D4: styles", () => {
   it("every @container rule styles a descendant of a container, in the rendered DOM (a container cannot restyle itself)", async () => {
     await setup();
     expect(containerQueryProblems(css, document.body)).toEqual([]);
-    expect(css).toMatch(/@container[^{]*min-width:\s*60rem/);
+    expect(css).toMatch(/@container[^{]*min-width:\s*64rem/);
   });
 
   it("lets grid children shrink so the candidate table scrolls inside its own region", () => {

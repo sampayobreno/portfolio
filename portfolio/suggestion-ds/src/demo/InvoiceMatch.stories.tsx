@@ -81,5 +81,5 @@ export const ForcedNone: Story = { args: { simulate: { latencyMs: 300, force: "n
 /** The lookup never answers, so the loading state stays for inspection. */
 export const Loading: Story = { args: { simulate: { latencyMs: 600_000 } } };
 
-/** The same screen at 1024: the suggestion keeps its column, the table scrolls inside its own region. */
+/** The same screen at 1024: one column, the suggestion panel below the record. The table scrolls inside its own region if it has to. */
 export const At1024: Story = { globals: { viewport: { value: "desktop1024", isRotated: false } } };

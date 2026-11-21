@@ -65,6 +65,28 @@ describe("TextField", () => {
     expect(screen.getByLabelText("Name")).toHaveAccessibleDescription("Extra context Help");
   });
 
+  it("focuses the input when the box around it is pressed (padding, prefix, suffix), so the whole box is the target", async () => {
+    const user = userEvent.setup();
+    render(<TextField label="Amount" prefix="EUR" suffix="/ month" />);
+    const input = screen.getByLabelText("Amount");
+    const box = input.closest(".sds-field__control") as HTMLElement;
+    await user.click(box);
+    expect(input).toHaveFocus();
+    input.blur();
+    await user.click(screen.getByText("EUR"));
+    expect(input).toHaveFocus();
+    input.blur();
+    await user.click(screen.getByText("/ month"));
+    expect(input).toHaveFocus();
+  });
+
+  it("does not focus a disabled input when its box is pressed", async () => {
+    const user = userEvent.setup();
+    render(<TextField label="Locked" disabled />);
+    await user.click(screen.getByLabelText("Locked").closest(".sds-field__control") as HTMLElement);
+    expect(screen.getByLabelText("Locked")).not.toHaveFocus();
+  });
+
   it("renders prefix and suffix", () => {
     render(<TextField label="Amount" prefix="EUR" suffix="/ month" />);
     expect(screen.getByText("EUR")).toBeInTheDocument();
