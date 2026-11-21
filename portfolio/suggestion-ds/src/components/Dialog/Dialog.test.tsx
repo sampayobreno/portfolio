@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createRef, useState } from "react";
 import type { ReactNode } from "react";
@@ -187,6 +187,54 @@ describe("Dialog", () => {
     await userEvent.click(opener());
     await userEvent.keyboard("{Escape}");
     expect(screen.getByRole("button", { name: "Somewhere else" })).toHaveFocus();
+  });
+
+  describe("focus return fallbacks", () => {
+    function Unmounting() {
+      const [open, setOpen] = useState(false);
+      const [showOpener, setShowOpener] = useState(true);
+      return (
+        <>
+          <section data-testid="area">
+            {showOpener ? (
+              <button type="button" onClick={() => setOpen(true)}>
+                Open dialog
+              </button>
+            ) : null}
+          </section>
+          <Dialog open={open} onClose={() => setOpen(false)} title="Remove?">
+            <Button variant="secondary" onClick={() => setShowOpener(false)}>
+              Remove opener
+            </Button>
+          </Dialog>
+        </>
+      );
+    }
+
+    it("when the opener unmounts while open, focus goes to its nearest connected ancestor", async () => {
+      render(<Unmounting />);
+      await userEvent.click(opener());
+      await userEvent.click(screen.getByRole("button", { name: "Remove opener" }));
+      expect(screen.queryByRole("button", { name: "Open dialog", hidden: true })).toBeNull();
+      await userEvent.keyboard("{Escape}");
+      const area = screen.getByTestId("area");
+      expect(area).toHaveFocus();
+      // The temporary tabindex does not stay in the tab order.
+      area.blur();
+      expect(area).not.toHaveAttribute("tabindex");
+    });
+
+    it("returns focus to the opener even when the browser did not focus it on click (Safari)", async () => {
+      render(<Harness />);
+      const button = opener();
+      // pointerdown + click without any focus change, as Safari and Firefox on macOS do for buttons.
+      fireEvent.pointerDown(button);
+      fireEvent.click(button);
+      expect(screen.getByRole("dialog")).toBeInTheDocument();
+      expect(document.activeElement).not.toBe(button);
+      await userEvent.keyboard("{Escape}");
+      expect(button).toHaveFocus();
+    });
   });
 
   describe("destructive", () => {

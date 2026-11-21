@@ -23,7 +23,11 @@ export interface DialogProps {
    * otherwise focus starts on the first tabbable element (the close button comes last in the tab order).
    */
   children: ReactNode;
-  /** Where focus goes on close. Defaults to the element that was focused when the dialog opened. */
+  /**
+   * Where focus goes on close. Defaults to the element that was focused when the dialog opened (or, where
+   * the browser does not focus buttons on click, the last control pressed). If that element is gone, focus
+   * goes to its nearest ancestor that is still in the page. Pass this when the opener may be replaced.
+   */
   returnFocusTo?: RefObject<HTMLElement | null> | HTMLElement | null;
   /** Accessible name of the close button. Default "Close". */
   closeLabel?: string;
@@ -49,6 +53,23 @@ function tabbables(root: HTMLElement): HTMLElement[] {
   );
 }
 
+const HOST_ATTRIBUTE = "data-sds-live-region";
+
+function isBodyLike(element: Element | null): boolean {
+  return !element || element === document.body || element === document.documentElement;
+}
+
+/** Focuses a container that is not natively focusable, then removes the temporary tabindex on blur. */
+function focusContainer(element: HTMLElement) {
+  if (element.tabIndex >= 0) {
+    element.focus();
+    return;
+  }
+  element.setAttribute("tabindex", "-1");
+  element.addEventListener("blur", () => element.removeAttribute("tabindex"), { once: true });
+  element.focus();
+}
+
 function resolveTarget(value: DialogProps["returnFocusTo"]): HTMLElement | null {
   if (!value) return null;
   return "current" in value ? value.current : value;
@@ -64,6 +85,19 @@ export function Dialog({ open, onClose, title, destructive = false, children, re
   const scrimRef = useRef<HTMLDivElement | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
 
+  // Safari and Firefox on macOS do not focus a button when it is clicked, so `activeElement` is <body> at
+  // open time. While closed, remember the last control pressed so focus still has somewhere to return.
+  const lastPressed = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    if (open) return;
+    const remember = (event: Event) => {
+      const target = event.target instanceof Element ? event.target.closest<HTMLElement>(TABBABLE) : null;
+      if (target) lastPressed.current = target;
+    };
+    document.addEventListener("pointerdown", remember, true);
+    return () => document.removeEventListener("pointerdown", remember, true);
+  }, [open]);
+
   // Latest props for the listeners below, so the effect only re-runs when `open` flips.
   const live = useRef({ onClose, returnFocusTo, destructive });
   live.current = { onClose, returnFocusTo, destructive };
@@ -73,9 +107,17 @@ export function Dialog({ open, onClose, title, destructive = false, children, re
     const scrim = scrimRef.current;
     if (!open || !panel || !scrim) return;
 
-    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const active = document.activeElement;
+    const pressed = lastPressed.current?.isConnected ? lastPressed.current : null;
+    const opener = active instanceof HTMLElement && !isBodyLike(active) ? active : pressed;
+    // Where focus can go if the opener is unmounted while the dialog is open.
+    const ancestors: HTMLElement[] = [];
+    for (let node = opener?.parentElement ?? null; node && !isBodyLike(node); node = node.parentElement) ancestors.push(node);
 
-    const inerted = [...document.body.children].filter((node) => node !== scrim && !node.hasAttribute("inert"));
+    // The toast region is exempt, so a toast raised from the dialog is still announced and clickable.
+    const inerted = [...document.body.children].filter(
+      (node) => node !== scrim && !node.hasAttribute("inert") && !node.hasAttribute(HOST_ATTRIBUTE),
+    );
     inerted.forEach((node) => node.setAttribute("inert", ""));
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -113,7 +155,10 @@ export function Dialog({ open, onClose, title, destructive = false, children, re
     };
 
     const onFocusIn = (event: FocusEvent) => {
-      if (event.target instanceof Node && !panel.contains(event.target)) (tabbables(panel)[0] ?? panel).focus();
+      const target = event.target;
+      if (!(target instanceof Node) || panel.contains(target)) return;
+      if (target instanceof Element && target.closest(`[${HOST_ATTRIBUTE}]`)) return;
+      (tabbables(panel)[0] ?? panel).focus();
     };
 
     document.addEventListener("keydown", onKeyDown);
@@ -124,8 +169,13 @@ export function Dialog({ open, onClose, title, destructive = false, children, re
       document.removeEventListener("focusin", onFocusIn);
       inerted.forEach((node) => node.removeAttribute("inert"));
       document.body.style.overflow = previousOverflow;
-      const target = resolveTarget(live.current.returnFocusTo) ?? opener;
-      if (target?.isConnected) target.focus();
+      const target = [resolveTarget(live.current.returnFocusTo), opener].find((element) => element?.isConnected);
+      if (target) {
+        target.focus();
+        return;
+      }
+      const container = ancestors.find((node) => node.isConnected);
+      if (container) focusContainer(container);
     };
   }, [open]);
 

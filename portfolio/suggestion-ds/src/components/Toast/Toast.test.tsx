@@ -1,8 +1,10 @@
 import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useState } from "react";
 import { axe } from "vitest-axe";
 
 import { readCss, reducedMotionBlocks, reducedMotionDisables, withoutReducedMotion } from "../../../tests/css";
+import { Dialog } from "../Dialog/Dialog";
 import { ToastProvider, useToast } from "./Toast";
 import type { ToastOptions } from "./Toast";
 
@@ -23,7 +25,8 @@ function setup(options: ToastOptions, providerProps: Partial<Parameters<typeof T
   );
 }
 
-const liveRegion = (container: HTMLElement) => container.querySelector<HTMLElement>('[aria-live="polite"]')!;
+// The region is portalled to <body>, so it is looked up on the document, not in the render container.
+const liveRegion = () => document.querySelector<HTMLElement>('[aria-live="polite"]')!;
 
 describe("Toast", () => {
   afterEach(() => {
@@ -31,20 +34,20 @@ describe("Toast", () => {
   });
 
   it("renders an empty aria-live=polite region before any toast so announcements are picked up", () => {
-    const { container } = setup({ tone: "success", message: "Saved" });
-    const region = liveRegion(container);
+    setup({ tone: "success", message: "Saved" });
+    const region = liveRegion();
     expect(region).toBeInTheDocument();
     expect(region).toBeEmptyDOMElement();
   });
 
   it("puts the message inside the aria-live region when shown", async () => {
-    const { container } = setup({ tone: "success", message: "Match approved" });
+    setup({ tone: "success", message: "Match approved" });
     await userEvent.click(screen.getByRole("button", { name: "Show toast" }));
-    expect(within(liveRegion(container)).getByText("Match approved")).toBeInTheDocument();
+    expect(within(liveRegion()).getByText("Match approved")).toBeInTheDocument();
   });
 
   it("has no axe violations for every tone, with and without undo", async () => {
-    const { container } = render(
+    const { baseElement } = render(
       <ToastProvider>
         <Trigger options={{ tone: "info", message: "Info toast" }} label="info" />
         <Trigger options={{ tone: "success", message: "Success toast", undo: () => {} }} label="success" />
@@ -53,7 +56,7 @@ describe("Toast", () => {
     );
     for (const name of ["info", "success", "error"]) await userEvent.click(screen.getByRole("button", { name }));
     expect(screen.getByText("Error toast")).toBeInTheDocument();
-    expect(await axe(container)).toHaveNoViolations();
+    expect(await axe(baseElement)).toHaveNoViolations();
   });
 
   it("shows the tone with an icon, not colour alone", async () => {
@@ -189,6 +192,171 @@ describe("Toast", () => {
     setup({ tone: "info", message: "Compact" }, { density: "compact" });
     await userEvent.click(screen.getByRole("button", { name: "Show toast" }));
     expect(screen.getByText("Compact").closest(".sds-toast")).toHaveAttribute("data-density", "compact");
+  });
+
+  describe("default duration", () => {
+    it("a toast with undo outlives the short default and stays until 20 seconds", () => {
+      vi.useFakeTimers();
+      setup({ tone: "success", message: "Match approved", undo: () => {} });
+      act(() => screen.getByRole("button", { name: "Show toast" }).click());
+      act(() => {
+        vi.advanceTimersByTime(8_000);
+      });
+      expect(screen.getByText("Match approved")).toBeInTheDocument();
+      act(() => {
+        vi.advanceTimersByTime(11_999);
+      });
+      expect(screen.getByText("Match approved")).toBeInTheDocument();
+      act(() => {
+        vi.advanceTimersByTime(1);
+      });
+      expect(screen.queryByText("Match approved")).toBeNull();
+    });
+
+    it("a toast without an action keeps the short 8 second default", () => {
+      vi.useFakeTimers();
+      setup({ tone: "info", message: "Synced" });
+      act(() => screen.getByRole("button", { name: "Show toast" }).click());
+      act(() => {
+        vi.advanceTimersByTime(8_000);
+      });
+      expect(screen.queryByText("Synced")).toBeNull();
+    });
+
+    it("an explicit duration wins over the undo default", () => {
+      vi.useFakeTimers();
+      setup({ tone: "success", message: "Quick", undo: () => {}, duration: 2_000 });
+      act(() => screen.getByRole("button", { name: "Show toast" }).click());
+      act(() => {
+        vi.advanceTimersByTime(2_000);
+      });
+      expect(screen.queryByText("Quick")).toBeNull();
+    });
+  });
+
+  describe("focus after Undo or Dismiss", () => {
+    it("returns focus to where it was before entering the toast after Undo", async () => {
+      const undo = vi.fn();
+      setup({ tone: "success", message: "Match approved", undo });
+      const trigger = screen.getByRole("button", { name: "Show toast" });
+      await userEvent.click(trigger);
+      await userEvent.tab();
+      expect(screen.getByRole("button", { name: "Undo" })).toHaveFocus();
+      await userEvent.keyboard("{Enter}");
+      expect(undo).toHaveBeenCalledTimes(1);
+      expect(screen.queryByText("Match approved")).toBeNull();
+      expect(trigger).toHaveFocus();
+    });
+
+    it("returns focus after Dismiss", async () => {
+      setup({ tone: "info", message: "Synced" });
+      const trigger = screen.getByRole("button", { name: "Show toast" });
+      await userEvent.click(trigger);
+      await userEvent.tab();
+      expect(screen.getByRole("button", { name: "Dismiss" })).toHaveFocus();
+      await userEvent.keyboard("{Enter}");
+      expect(screen.queryByText("Synced")).toBeNull();
+      expect(trigger).toHaveFocus();
+    });
+
+    it("falls back to what had focus when the toast was raised if the previous element is gone", async () => {
+      function Page() {
+        const [showOther, setShowOther] = useState(true);
+        const toast = useToast();
+        return (
+          <>
+            <button type="button" onClick={() => toast.show({ tone: "info", message: "Synced", undo: () => setShowOther(false) })}>
+              Raise
+            </button>
+            {showOther ? <button type="button">Other</button> : null}
+          </>
+        );
+      }
+      render(
+        <ToastProvider>
+          <Page />
+        </ToastProvider>,
+      );
+      const raise = screen.getByRole("button", { name: "Raise" });
+      await userEvent.click(raise);
+      screen.getByRole("button", { name: "Other" }).focus();
+      await userEvent.tab();
+      expect(screen.getByRole("button", { name: "Undo" })).toHaveFocus();
+      await userEvent.keyboard("{Enter}");
+      expect(screen.queryByRole("button", { name: "Other" })).toBeNull();
+      expect(raise).toHaveFocus();
+    });
+
+    it("does not move focus when the toast closes while focus is elsewhere", async () => {
+      vi.useFakeTimers({ shouldAdvanceTime: true });
+      setup({ tone: "info", message: "Synced" });
+      await act(async () => screen.getByRole("button", { name: "Show toast" }).click());
+      const trigger = screen.getByRole("button", { name: "Show toast" });
+      trigger.focus();
+      act(() => {
+        vi.advanceTimersByTime(8_000);
+      });
+      expect(screen.queryByText("Synced")).toBeNull();
+      expect(trigger).toHaveFocus();
+    });
+  });
+
+  describe("with a Dialog", () => {
+    function Flow() {
+      const toast = useToast();
+      const [open, setOpen] = useState(false);
+      return (
+        <>
+          <button type="button" onClick={() => setOpen(true)}>
+            Open
+          </button>
+          <Dialog open={open} onClose={() => setOpen(false)} title="Discard?">
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                toast.show({ tone: "success", message: "Match discarded", undo: () => {} });
+              }}
+            >
+              Discard
+            </button>
+            <button type="button" onClick={() => toast.show({ tone: "info", message: "Raised while open" })}>
+              Raise now
+            </button>
+          </Dialog>
+        </>
+      );
+    }
+    const renderFlow = () =>
+      render(
+        <ToastProvider>
+          <Flow />
+        </ToastProvider>,
+      );
+
+    it("a toast raised in the same commit as the dialog closing is announced, not inert", async () => {
+      renderFlow();
+      await userEvent.click(screen.getByRole("button", { name: "Open" }));
+      await userEvent.click(screen.getByRole("button", { name: "Discard" }));
+      const region = liveRegion();
+      expect(within(region).getByText("Match discarded")).toBeInTheDocument();
+      expect(region.closest("[inert]")).toBeNull();
+      expect(screen.getByRole("button", { name: "Open" }).closest("[inert]")).toBeNull();
+    });
+
+    it("keeps the toast region active while the dialog is open, and the toast stays clickable", async () => {
+      renderFlow();
+      await userEvent.click(screen.getByRole("button", { name: "Open" }));
+      await userEvent.click(screen.getByRole("button", { name: "Raise now" }));
+      const region = liveRegion();
+      expect(region.closest("[inert]")).toBeNull();
+      expect(within(region).getByText("Raised while open")).toBeInTheDocument();
+      // The page behind stays inert.
+      expect(screen.getByRole("button", { name: "Open", hidden: true }).closest("[inert]")).not.toBeNull();
+      // Focusing the toast is not undone by the dialog's focus trap.
+      within(region).getByRole("button", { name: "Dismiss" }).focus();
+      expect(within(region).getByRole("button", { name: "Dismiss" })).toHaveFocus();
+    });
   });
 
   describe("prefers-reduced-motion", () => {
