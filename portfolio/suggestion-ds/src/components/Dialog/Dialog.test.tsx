@@ -1,0 +1,241 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { createRef, useState } from "react";
+import type { ReactNode } from "react";
+import { axe } from "vitest-axe";
+
+import { readCss, reducedMotionDisables, reducedMotionBlocks, withoutReducedMotion } from "../../../tests/css";
+import { Button } from "../Button/Button";
+import { TextField } from "../TextField/TextField";
+import { Dialog } from "./Dialog";
+
+function Harness({
+  destructive,
+  returnFocusTo,
+  children,
+  onClose,
+  initiallyOpen = false,
+}: {
+  destructive?: boolean;
+  returnFocusTo?: React.RefObject<HTMLElement | null>;
+  children?: ReactNode;
+  onClose?: () => void;
+  initiallyOpen?: boolean;
+}) {
+  const [open, setOpen] = useState(initiallyOpen);
+  return (
+    <>
+      <button type="button" onClick={() => setOpen(true)}>
+        Open dialog
+      </button>
+      <button type="button">Other control</button>
+      <Dialog
+        open={open}
+        onClose={() => {
+          onClose?.();
+          setOpen(false);
+        }}
+        title="Discard this match?"
+        destructive={destructive}
+        returnFocusTo={returnFocusTo}
+      >
+        {children ?? (
+          <>
+            <TextField label="Reason" />
+            <Button variant="secondary" onClick={() => setOpen(false)}>
+              Cancel
+            </Button>
+            <Button variant="primary">Confirm</Button>
+          </>
+        )}
+      </Dialog>
+    </>
+  );
+}
+
+const opener = () => screen.getByRole("button", { name: "Open dialog" });
+
+describe("Dialog", () => {
+  it("renders nothing while closed", () => {
+    render(<Harness />);
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("is a modal dialog named by its title", async () => {
+    render(<Harness />);
+    await userEvent.click(opener());
+    const dialog = screen.getByRole("dialog", { name: "Discard this match?" });
+    expect(dialog).toHaveAttribute("aria-modal", "true");
+  });
+
+  it("has no axe violations open and destructive", async () => {
+    const { baseElement, rerender } = render(<Harness initiallyOpen />);
+    expect(await axe(baseElement)).toHaveNoViolations();
+    rerender(<Harness initiallyOpen destructive />);
+    expect(await axe(baseElement)).toHaveNoViolations();
+  });
+
+  it("Escape calls onClose", async () => {
+    const onClose = vi.fn();
+    render(<Harness onClose={onClose} />);
+    await userEvent.click(opener());
+    await userEvent.keyboard("{Escape}");
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("the close button calls onClose and has an accessible name", async () => {
+    const onClose = vi.fn();
+    render(<Harness onClose={onClose} />);
+    await userEvent.click(opener());
+    await userEvent.click(screen.getByRole("button", { name: "Close" }));
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("moves initial focus inside the dialog, to the first control", async () => {
+    render(<Harness />);
+    await userEvent.click(opener());
+    expect(screen.getByRole("textbox", { name: "Reason" })).toHaveFocus();
+  });
+
+  it("keeps focus inside when the close button is the only tabbable element", async () => {
+    render(<Harness>Plain text</Harness>);
+    await userEvent.click(opener());
+    // The close button is the only tabbable element, so focus lands there, still inside the dialog.
+    expect(screen.getByRole("dialog")).toContainElement(document.activeElement as HTMLElement);
+  });
+
+  it("honours data-autofocus for the initial focus", async () => {
+    render(
+      <Harness>
+        <TextField label="Reason" />
+        <Button variant="secondary" data-autofocus="">
+          Cancel
+        </Button>
+      </Harness>,
+    );
+    await userEvent.click(opener());
+    expect(screen.getByRole("button", { name: "Cancel" })).toHaveFocus();
+  });
+
+  it("Tab cycles forward and wraps inside the dialog", async () => {
+    render(<Harness />);
+    await userEvent.click(opener());
+    const dialog = screen.getByRole("dialog");
+    const order = [
+      screen.getByRole("textbox", { name: "Reason" }),
+      screen.getByRole("button", { name: "Cancel" }),
+      screen.getByRole("button", { name: "Confirm" }),
+      screen.getByRole("button", { name: "Close" }),
+    ];
+    expect(order[0]).toHaveFocus();
+    for (const next of [...order.slice(1), order[0]!]) {
+      await userEvent.tab();
+      expect(next).toHaveFocus();
+      expect(dialog).toContainElement(document.activeElement as HTMLElement);
+    }
+  });
+
+  it("Shift+Tab cycles backward and wraps inside the dialog", async () => {
+    render(<Harness />);
+    await userEvent.click(opener());
+    await userEvent.tab({ shift: true });
+    expect(screen.getByRole("button", { name: "Close" })).toHaveFocus();
+    await userEvent.tab({ shift: true });
+    expect(screen.getByRole("button", { name: "Confirm" })).toHaveFocus();
+  });
+
+  it("pulls focus back when it escapes the dialog", async () => {
+    render(<Harness />);
+    await userEvent.click(opener());
+    screen.getByRole("button", { name: "Other control" }).focus();
+    expect(screen.getByRole("dialog")).toContainElement(document.activeElement as HTMLElement);
+  });
+
+  it("makes the rest of the page inert while open and restores it after", async () => {
+    const { container } = render(<Harness />);
+    await userEvent.click(opener());
+    expect(container).toHaveAttribute("inert");
+    await userEvent.keyboard("{Escape}");
+    expect(container).not.toHaveAttribute("inert");
+  });
+
+  it("returns focus to the element that opened it", async () => {
+    render(<Harness />);
+    await userEvent.click(opener());
+    await userEvent.keyboard("{Escape}");
+    expect(opener()).toHaveFocus();
+  });
+
+  it("returns focus to the opener after closing with a button inside", async () => {
+    render(<Harness />);
+    await userEvent.click(opener());
+    await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(opener()).toHaveFocus();
+  });
+
+  it("returns focus to returnFocusTo when given", async () => {
+    const ref = createRef<HTMLElement>();
+    render(
+      <>
+        <button ref={ref as React.RefObject<HTMLButtonElement>} type="button">
+          Somewhere else
+        </button>
+        <Harness returnFocusTo={ref} />
+      </>,
+    );
+    await userEvent.click(opener());
+    await userEvent.keyboard("{Escape}");
+    expect(screen.getByRole("button", { name: "Somewhere else" })).toHaveFocus();
+  });
+
+  describe("destructive", () => {
+    it("is an alertdialog with a danger icon next to the title", async () => {
+      const { baseElement } = render(<Harness destructive />);
+      await userEvent.click(opener());
+      const dialog = screen.getByRole("alertdialog", { name: "Discard this match?" });
+      expect(dialog).toHaveAttribute("aria-modal", "true");
+      expect(dialog).toHaveAttribute("data-destructive");
+      expect(baseElement.querySelector(".sds-dialog__title .sds-status-icon")).toHaveAttribute("aria-hidden", "true");
+    });
+
+    it("does not start focus on the danger action", async () => {
+      render(
+        <Harness destructive>
+          <Button variant="danger">Discard match</Button>
+          <Button variant="secondary">Keep match</Button>
+        </Harness>,
+      );
+      await userEvent.click(opener());
+      expect(screen.getByRole("button", { name: "Keep match" })).toHaveFocus();
+    });
+
+    it("still closes on Escape and returns focus", async () => {
+      render(<Harness destructive />);
+      await userEvent.click(opener());
+      await userEvent.keyboard("{Escape}");
+      expect(screen.queryByRole("alertdialog")).toBeNull();
+      expect(opener()).toHaveFocus();
+    });
+  });
+
+  it("applies density to the dialog", async () => {
+    render(
+      <Dialog open onClose={() => {}} title="Compact" density="compact">
+        Body
+      </Dialog>,
+    );
+    expect(screen.getByRole("dialog").closest("[data-density]")).toHaveAttribute("data-density", "compact");
+  });
+
+  describe("prefers-reduced-motion", () => {
+    const css = readCss(__dirname, "Dialog.css");
+
+    it("removes the entrance animation", () => {
+      expect(reducedMotionBlocks(css).length).toBeGreaterThan(0);
+      expect(withoutReducedMotion(css)).toMatch(/animation\s*:/);
+      expect(reducedMotionDisables(css, ".sds-dialog", "animation")).toBe(true);
+      expect(reducedMotionDisables(css, ".sds-dialog-scrim", "animation")).toBe(true);
+    });
+  });
+});

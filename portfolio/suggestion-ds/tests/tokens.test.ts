@@ -214,7 +214,11 @@ const pairs: Pair[] = [
     { fg: `status.${status}`, bg: "surface.base", min: TEXT },
     { fg: `status.${status}`, bg: "surface.raised", min: TEXT },
     { fg: `status.${status}`, bg: `status.${status}-subtle`, min: TEXT },
+    // InlineAlert body text sits on the tone's subtle surface.
+    { fg: "text.primary", bg: `status.${status}-subtle`, min: TEXT },
   ]),
+  // DataTable selected rows.
+  { fg: "text.primary", bg: "accent-subtle", min: TEXT },
 ];
 
 describe("contrast ratios", () => {

@@ -1,0 +1,186 @@
+/* Semantic tokens only. Row and control heights come from the density tokens. */
+.sds-table {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-md);
+  line-height: var(--font-line-height-md);
+}
+
+.sds-table__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--density-gap);
+  min-block-size: var(--density-control-height);
+}
+
+.sds-table__count {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-line-height-sm);
+}
+
+.sds-table__batch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Wide tables scroll inside their own region, which is focusable so the keyboard can reach it. */
+.sds-table__scroll {
+  overflow-x: auto;
+  border: var(--border-width-thin) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+}
+
+.sds-table__scroll:focus-visible {
+  outline: var(--border-width-medium) solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.sds-table__table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.sds-table__caption {
+  padding: var(--density-padding-block) var(--density-padding-inline);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+  text-align: start;
+}
+
+.sds-table th,
+.sds-table td {
+  box-sizing: border-box;
+  padding: var(--density-padding-block) var(--density-padding-inline);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.sds-table [data-align="end"] {
+  text-align: end;
+}
+
+.sds-table thead th {
+  background: var(--color-surface-sunken);
+  border-block-end: var(--border-width-thin) solid var(--color-border-default);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-line-height-sm);
+  white-space: nowrap;
+}
+
+.sds-table tbody tr {
+  block-size: var(--density-row-height);
+  border-block-end: var(--border-width-thin) solid var(--color-border-subtle);
+}
+.sds-table tbody tr:last-child {
+  border-block-end: 0;
+}
+
+.sds-table__row:hover {
+  background: var(--color-surface-sunken);
+}
+
+/* Selected rows are tinted and carry a leading bar, on top of the checked checkbox. */
+.sds-table__row[data-selected] {
+  background: var(--color-accent-subtle);
+  box-shadow: inset var(--border-width-thick) 0 0 var(--color-accent);
+}
+
+.sds-table__detail {
+  background: var(--color-surface-sunken);
+}
+.sds-table__detail td {
+  padding-block: var(--space-3);
+}
+
+.sds-table__empty:hover {
+  background: transparent;
+}
+
+/* Checkbox, expand toggle: narrow columns that hold one control. */
+.sds-table__utility {
+  inline-size: 1%;
+  white-space: nowrap;
+}
+
+.sds-table__checkbox .sds-choice__row {
+  gap: 0;
+}
+
+/* Sort button: a real button that fills the header cell's text area. */
+.sds-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  box-sizing: border-box;
+  min-block-size: var(--density-control-height);
+  margin-inline: calc(var(--space-2) * -1);
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sds-table__sort:hover {
+  background: var(--color-surface-base);
+  color: var(--color-text-primary);
+}
+
+.sds-table__sort:focus-visible {
+  outline: var(--border-width-medium) solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.sds-table__sort[data-sorted] {
+  color: var(--color-text-primary);
+}
+
+.sds-table__sort-icon {
+  flex: none;
+}
+
+/* Loading skeleton: a pulsing bar, with the busy state also announced as text. */
+.sds-table__skeleton {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: var(--space-6);
+  block-size: 1em;
+  border-radius: var(--radius-sm);
+  background: var(--color-border-subtle);
+  animation: sds-table-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes sds-table-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sds-table__skeleton {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .sds-table__scroll {
+    border-color: CanvasText;
+  }
+  .sds-table__row[data-selected] {
+    outline: var(--border-width-medium) solid Highlight;
+    outline-offset: -2px;
+  }
+}

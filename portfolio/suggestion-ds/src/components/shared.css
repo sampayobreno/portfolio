@@ -6,6 +6,45 @@
  * Do not restate that number in component CSS; tests/tokens.test.ts enforces it.
  */
 
+/* Text that is read by screen readers only (labels for icon-only or label-less controls). */
+.sds-visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Status tone: components set data-tone and read --sds-tone / --sds-tone-subtle. */
+.sds-tone {
+  --sds-tone: var(--color-text-secondary);
+  --sds-tone-subtle: var(--color-surface-sunken);
+}
+.sds-tone[data-tone="info"] {
+  --sds-tone: var(--color-status-info);
+  --sds-tone-subtle: var(--color-status-info-subtle);
+}
+.sds-tone[data-tone="warning"] {
+  --sds-tone: var(--color-status-warning);
+  --sds-tone-subtle: var(--color-status-warning-subtle);
+}
+.sds-tone[data-tone="danger"] {
+  --sds-tone: var(--color-status-danger);
+  --sds-tone-subtle: var(--color-status-danger-subtle);
+}
+.sds-tone[data-tone="success"] {
+  --sds-tone: var(--color-status-success);
+  --sds-tone-subtle: var(--color-status-success-subtle);
+}
+
+.sds-status-icon {
+  flex: none;
+}
+
 .sds-field {
   display: flex;
   flex-direction: column;

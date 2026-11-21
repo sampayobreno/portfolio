@@ -1,0 +1,24 @@
+/* Semantic tokens only. Tone variables come from shared.css (.sds-tone). */
+.sds-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  box-sizing: border-box;
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-width-thin) solid var(--sds-tone);
+  border-radius: var(--radius-full);
+  background: var(--sds-tone-subtle);
+  color: var(--sds-tone);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-line-height-sm);
+  white-space: nowrap;
+}
+
+@media (forced-colors: active) {
+  .sds-badge {
+    border-color: CanvasText;
+    color: CanvasText;
+  }
+}
