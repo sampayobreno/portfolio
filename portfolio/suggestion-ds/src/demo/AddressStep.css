@@ -81,6 +81,15 @@
   }
 }
 
+/*
+ * The suggestion slot. Its height depends on the state (loading, a few evidence rows, a quiet line),
+ * so it reserves room for the loading state; the fields below then do not jump while the person types.
+ */
+.demo-address__slot {
+  min-block-size: calc(var(--space-8) * 2);
+  min-inline-size: 0;
+}
+
 /* The part of the suggested address that changes: underlined, and named for screen readers. */
 .demo-address__changed {
   font-weight: var(--font-weight-semibold);

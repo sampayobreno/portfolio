@@ -168,7 +168,8 @@ export const Rules: Story = {
 
 const HOST_CONTRACT: Array<[string, string]> = [
   ["Pass the live field value as `original`", "Give useSuggestion the value the person sees and edits, not a value captured once."],
-  ["Render `s.value`", "Show the hook's value in the field. Accept snapshots what was on screen; undo restores that snapshot even if you wrote the accepted value back into `original`. `undo()` also returns it."],
+  ["Render `s.value`, or your own state when it provably equals it", "Show the hook's value in the field. Accept snapshots what was on screen; undo restores that snapshot even if you wrote the accepted value back into `original`. `undo()` also returns it. A controlled host may render its own state instead, if accept and undo write back into it in the same handler, so it equals `s.value` between renders."],
+  ["Settle an acceptance by remounting", "While `accepted`, `s.value` is frozen and `retry` is ignored. If the person types over an accepted value, render your own state and remount the Suggestion (and its hook) with a new `key`: Undo goes away, their text stays, and a fresh lookup runs."],
   ["The hook fetches on mount only", "When the inputs change (the person edits the field), call `retry`. It is ignored while `accepted`, so an applied value is never dropped silently."],
   ["Keep `original` stable for object values", "The hook compares `original` with Object.is. For an object T pass state or a memoised object, never a fresh literal on every render, or the post-undo snapshot cannot hold until you write it back."],
   ["Edit bypasses the low-confidence confirmation", "By design: Edit opens the host's editor with the suggested value, and the person checks it by editing it. Nothing is applied until they save."],

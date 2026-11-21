@@ -1,8 +1,8 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { axe } from "vitest-axe";
 
-import { readCss, reducedMotionBlocks } from "../../tests/css";
+import { containerQueryProblems, readCss, reducedMotionBlocks } from "../../tests/css";
 import { AddressStep } from "./AddressStep";
 import { suggestAddress } from "./addressLookup";
 import type { Address } from "./compareAddress";
@@ -15,10 +15,18 @@ const malaga: Address = { street: "Calle Larios 5", postcode: "29005", city: "Ma
 const coruna: Address = { street: "Rúa Real 20", postcode: "15003", city: "A Coruna", country: "ES" };
 const clear: Address = { street: "Rue François 8", postcode: "25000", city: "Besançon", country: "FR" };
 
+/** The lookup is finished when a Suggestion is on screen and not loading. While the person is mid-edit there is none. */
+const settle = () =>
+  waitFor(() => {
+    expect(document.querySelector(".sds-suggestion")).not.toBeNull();
+    expect(document.querySelector('.sds-suggestion[aria-busy="true"]')).toBeNull();
+  });
+
+/** Real timers, no debounce: the edit-then-lookup behaviour without waiting. The debounce has its own fake-timer tests. */
 async function setup(initial: Address = valencia, simulate: SimulationOptions = FAST) {
   const user = userEvent.setup();
-  const utils = render(<AddressStep initial={initial} simulate={simulate} />);
-  await waitFor(() => expect(document.querySelector('.sds-suggestion[aria-busy="true"]')).toBeNull());
+  const utils = render(<AddressStep initial={initial} simulate={simulate} debounceMs={0} />);
+  await settle();
   return { user, ...utils };
 }
 
@@ -26,7 +34,6 @@ const suggestion = () => screen.getByRole("group", { name: "Automatic suggestion
 const field = (name: string) => screen.getByRole("textbox", { name }) as HTMLInputElement;
 const useSuggestion = () => within(suggestion()).getByRole("button", { name: "Use suggestion" });
 const keepMine = () => within(suggestion()).getByRole("button", { name: "Keep mine" });
-const settle = () => waitFor(() => expect(document.querySelector('.sds-suggestion[aria-busy="true"]')).toBeNull());
 
 describe("suggestAddress (simulated lookup)", () => {
   it("corrects a postcode that does not belong to the city, and says which fields differ", () => {
@@ -122,6 +129,15 @@ describe("AddressStep M2: a suggestion is available", () => {
     expect(within(suggestion()).getByRole("status")).toHaveTextContent("Suggestion dismissed.");
   });
 
+  it("sits after every field its evidence covers, country included", async () => {
+    await setup();
+    const country = screen.getByRole("combobox", { name: "Country" });
+    expect(country.compareDocumentPosition(suggestion()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    for (const name of ["Street", "Postcode", "City"]) {
+      expect(field(name).compareDocumentPosition(suggestion()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    }
+  });
+
   it("has one live region and no edit action (the fields are right there)", async () => {
     const { container } = await setup();
     expect(container.querySelectorAll(".sds-suggestion")).toHaveLength(1);
@@ -161,17 +177,6 @@ describe("AddressStep M2: editing after a suggestion exists", () => {
     expect(screen.queryByRole("button", { name: "Use suggestion" })).toBeNull();
   });
 
-  it("while the new lookup is pending there is no candidate to apply, only the loading state", async () => {
-    const { user } = await setup(valencia, { latencyMs: 150 });
-    await screen.findByRole("button", { name: "Use suggestion" });
-    await user.type(field("Postcode"), "0");
-    expect(document.querySelector('.sds-suggestion[data-state="loading"]')).not.toBeNull();
-    expect(screen.queryByRole("button", { name: "Use suggestion" })).toBeNull();
-    expect(field("Postcode").value).toBe("460050");
-    await settle();
-    expect(field("Postcode").value).toBe("460050");
-  });
-
   it("looks again with the new text: typing the right postcode yourself ends the suggestion", async () => {
     const { user } = await setup();
     const postcode = field("Postcode");
@@ -180,14 +185,6 @@ describe("AddressStep M2: editing after a suggestion exists", () => {
     await settle();
     expect(postcode.value).toBe("46004");
     expect(screen.getByText("No suggestion for this entry.")).toBeInTheDocument();
-  });
-
-  it("shows loading while it looks again, then the new result", async () => {
-    const { user } = await setup(valencia, { latencyMs: 20 });
-    await screen.findByRole("button", { name: "Use suggestion" });
-    await user.type(field("Street"), "x");
-    expect(document.querySelector('.sds-suggestion[data-state="loading"]')).not.toBeNull();
-    await settle();
   });
 
   it("a suggestion that was dismissed comes back as a new lookup when the text changes", async () => {
@@ -211,16 +208,91 @@ describe("AddressStep M2: editing after a suggestion exists", () => {
     expect(field("Postcode").value).toBe("46004");
     expect(screen.getByText("No suggestion for this entry.")).toBeInTheDocument();
   });
+});
 
-  it("the old accepted value does not come back after undo and retyping it", async () => {
-    const { user } = await setup();
-    await user.click(useSuggestion());
-    await user.click(within(suggestion()).getByRole("button", { name: "Undo" }));
+describe("AddressStep M2: the lookup is debounced while the person types (fake timers)", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    delete (globalThis as { jest?: unknown }).jest;
+  });
+
+  /**
+   * Fake timers: no waitFor/findBy (they would wait on the faked clock), only act + explicit time.
+   * Testing Library only drains its async wrapper on fake timers when it sees a `jest` global, so a
+   * minimal one is provided (vitest has none), or user-event would wait on the faked clock forever.
+   */
+  async function setupFake() {
+    vi.useFakeTimers();
+    (globalThis as { jest?: unknown }).jest = { advanceTimersByTime: (ms: number) => vi.advanceTimersByTime(ms) };
+    const user = userEvent.setup({ advanceTimers: (ms) => vi.advanceTimersByTime(ms) });
+    render(<AddressStep initial={valencia} simulate={{ latencyMs: 100 }} />);
+    const advance = (ms: number) => act(async () => void (await vi.advanceTimersByTimeAsync(ms)));
+    await advance(100);
+    expect(screen.getByRole("button", { name: "Use suggestion" })).toBeInTheDocument();
+    return { user, advance };
+  }
+
+  it("hides the stale candidate on the first keystroke and says nothing per keystroke", async () => {
+    const { user, advance } = await setupFake();
+    const postcode = field("Postcode");
+    const looking = () => screen.queryByText("Looking for a suggestion…");
+
+    await user.clear(postcode);
+    // Gone at once, so it cannot be applied; no Suggestion (and so no live region) while editing.
+    expect(screen.queryByRole("button", { name: "Use suggestion" })).toBeNull();
+    for (const key of "4600") {
+      await user.type(postcode, key);
+      expect(looking()).toBeNull();
+      expect(document.querySelector(".sds-suggestion")).toBeNull();
+    }
+    expect(postcode.value).toBe("4600");
+
+    await advance(299);
+    expect(looking()).toBeNull();
+    await advance(1);
+    // One lookup after the quiet time: the loading state appears once, then the result.
+    expect(looking()).not.toBeNull();
+    await advance(100);
+    expect(looking()).toBeNull();
+    expect(screen.getByText("No suggestion for this entry.")).toBeInTheDocument();
+  });
+
+  it("every keystroke restarts the quiet time", async () => {
+    const { user, advance } = await setupFake();
     const postcode = field("Postcode");
     await user.clear(postcode);
-    await user.type(postcode, "46004");
-    await settle();
-    expect(postcode.value).toBe("46004");
+    await advance(200);
+    await user.type(postcode, "4");
+    await advance(200);
+    await user.type(postcode, "6");
+    await advance(299);
+    expect(screen.queryByText("Looking for a suggestion…")).toBeNull();
+    await advance(1);
+    expect(screen.queryByText("Looking for a suggestion…")).not.toBeNull();
+  });
+
+  it("the old candidate never comes back: after the quiet time the result is for the new text", async () => {
+    const { user, advance } = await setupFake();
+    await user.type(field("Postcode"), "1");
+    await advance(300);
+    await advance(100);
+    expect(screen.queryByRole("button", { name: "Use suggestion" })).toBeNull();
+    expect(screen.getByText("No suggestion for this entry.")).toBeInTheDocument();
+  });
+
+  it("typing over an accepted value hides Undo at once and settles after the quiet time, keeping the typing", async () => {
+    const { user, advance } = await setupFake();
+    await user.click(screen.getByRole("button", { name: "Use suggestion" }));
+    expect(screen.getByRole("button", { name: "Undo" })).toBeInTheDocument();
+    await user.type(field("Street"), "B");
+    expect(screen.queryByRole("button", { name: "Undo" })).toBeNull();
+    expect(field("Street").value).toBe("Carrer de Colón 12B");
+    await advance(300);
+    await advance(100);
+    expect(screen.queryByRole("button", { name: "Undo" })).toBeNull();
+    expect(field("Street").value).toBe("Carrer de Colón 12B");
+    expect(field("Postcode").value).toBe("46004");
+    expect(field("Street")).toHaveFocus();
   });
 });
 
@@ -305,6 +377,19 @@ describe("AddressStep M2: styles", () => {
   it("is mobile-first: stacked by default, two columns only when the container is wide enough", () => {
     expect(css).toMatch(/@container[^{]*min-width/);
     expect(css).not.toMatch(/@media\s*\(max-width/);
+  });
+
+  it("every @container rule styles a descendant of a container, in the rendered DOM", async () => {
+    await setup();
+    expect(containerQueryProblems(css, document.body)).toEqual([]);
+  });
+
+  it("reserves a minimum height for the suggestion slot, and the slot wraps the Suggestion in every state", async () => {
+    expect(css).toMatch(/\.demo-address__slot\s*\{[^}]*min-block-size:/);
+    await setup();
+    expect(suggestion().closest(".demo-address__slot")).not.toBeNull();
+    await userEvent.click(keepMine());
+    expect(document.querySelector(".demo-address__slot .sds-suggestion")).not.toBeNull();
   });
 
   it("lets long values wrap and grid children shrink, so 390px never scrolls sideways", () => {

@@ -81,8 +81,7 @@ function InvoiceDetail({ invoice, simulation }: { invoice: Invoice; simulation: 
 
   const matched = s.value;
   const open = s.state === "suggested" || s.state === "lowConfidence";
-  const loading = s.state === "loading";
-  // A match made while no suggestion is on screen. A match through the suggestion is undone in place.
+  // A match the person made themselves. A match through the suggestion is undone in place.
   const manualMatch = matched !== null && s.state !== "accepted";
   const orders = useMemo(() => candidateOrders(invoice), [invoice]);
 
@@ -122,7 +121,9 @@ function InvoiceDetail({ invoice, simulation }: { invoice: Invoice; simulation: 
 
   const matchSelected = () => {
     if (picked === null) return;
-    if (open) matchViaSuggestion(picked);
+    // Only a pick that started from the suggestion's Edit is an edited acceptance. A pick the person
+    // made on their own is a manual override: it is not recorded or announced as "Suggestion applied".
+    if (open && editing) matchViaSuggestion(picked);
     else matchManually(picked);
   };
 
@@ -164,7 +165,7 @@ function InvoiceDetail({ invoice, simulation }: { invoice: Invoice; simulation: 
           name={`${id}-po`}
           value={order.id}
           checked={picked === order.id}
-          disabled={matched !== null || loading}
+          disabled={matched !== null}
           onChange={() => setPicked(order.id)}
           label={<span className="sds-visually-hidden">{copy.table.pick(order.id)}</span>}
           density="compact"
@@ -205,6 +206,8 @@ function InvoiceDetail({ invoice, simulation }: { invoice: Invoice; simulation: 
 
   return (
     <section className="demo-invoice" data-density="compact" aria-labelledby={`${id}-title`}>
+      {/* The section is the query container; the grid is its child, so the @container rules can style it. */}
+      <div className="demo-invoice__layout">
       <header className="demo-invoice__header">
         <div className="demo-invoice__heading">
           <h2 id={`${id}-title`} className="demo-invoice__title">
@@ -289,7 +292,7 @@ function InvoiceDetail({ invoice, simulation }: { invoice: Invoice; simulation: 
                   {copy.actions.removeMatch}
                 </Button>
               ) : null}
-              <Button variant="primary" density="compact" onClick={matchSelected} disabled={picked === null || matched !== null || loading}>
+              <Button variant="primary" density="compact" onClick={matchSelected} disabled={picked === null || matched !== null}>
                 {copy.actions.matchSelected}
               </Button>
             </div>
@@ -298,6 +301,11 @@ function InvoiceDetail({ invoice, simulation }: { invoice: Invoice; simulation: 
       </div>
 
       <aside className="demo-invoice__aside" aria-label={copy.suggestionHeading} ref={suggestionRef}>
+        {manualMatch ? (
+          // The suggestion is advisory: once the person matched by hand, a candidate (even one that
+          // arrives late) is not shown and can never be applied over their match.
+          <p className="demo-invoice__reason">{copy.manualMatchNote}</p>
+        ) : (
         <Suggestion<string | null>
           variant="card"
           density="compact"
@@ -313,11 +321,13 @@ function InvoiceDetail({ invoice, simulation }: { invoice: Invoice; simulation: 
             undoSuggestionMatch();
             dismissToast();
           }}
-          onRetry={manualMatch ? undefined : s.retry}
+          onRetry={s.retry}
         />
-        {s.state === "none" ? <p className="demo-invoice__reason">{noSuggestionText}</p> : null}
+        )}
+        {s.state === "none" && !manualMatch ? <p className="demo-invoice__reason">{noSuggestionText}</p> : null}
         <p className="demo-invoice__simulation">{copy.simulationNote}</p>
       </aside>
+      </div>
 
       <Dialog open={confirmOpen} onClose={() => setConfirmOpen(false)} title={copy.discard.title} destructive density="compact" returnFocusTo={returnFocusTo}>
         <p className="demo-dialog__text">{copy.discard.body}</p>

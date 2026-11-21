@@ -2,7 +2,7 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { axe } from "vitest-axe";
 
-import { readCss, reducedMotionBlocks } from "../../tests/css";
+import { containerQueryProblems, readCss, reducedMotionBlocks } from "../../tests/css";
 import { InvoiceMatch } from "./InvoiceMatch";
 import { invoiceMatchCopy } from "./invoiceCopy";
 import { findInvoice, policy, suggestPurchaseOrder } from "./invoiceMatching";
@@ -209,6 +209,41 @@ describe("InvoiceMatch D4: a suggestion is available", () => {
   });
 });
 
+describe("InvoiceMatch D4: a manual pick is not an accepted suggestion", () => {
+  it("picking another PO yourself while a candidate is open is a manual override, never 'Suggestion applied'", async () => {
+    const { user } = await setup();
+    await user.click(screen.getByRole("radio", { name: "Select PO-4459" }));
+    await user.click(screen.getByRole("button", { name: "Match selected PO" }));
+    expect(screen.getByText("Matched to PO-4459")).toBeInTheDocument();
+    expect(screen.queryByText("Suggestion applied.")).toBeNull();
+    expect(screen.queryByRole("group", { name: "Automatic suggestion" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Remove match" })).toBeInTheDocument();
+    expect(within(toastRegion()).getByText("Invoice INV-2026-0412 matched to PO-4459.")).toBeInTheDocument();
+    // Undoing the override puts things back as they were: unmatched, candidate open again.
+    await user.click(within(toastRegion()).getByRole("button", { name: "Undo" }));
+    expect(screen.getByText("Unmatched")).toBeInTheDocument();
+    expect(within(suggestion()).getByRole("button", { name: "Accept" })).toBeInTheDocument();
+  });
+
+  it("only Edit turns a pick into an edited acceptance (kept path)", async () => {
+    const { user } = await setup();
+    await user.click(within(suggestion()).getByRole("button", { name: "Edit" }));
+    await user.click(screen.getByRole("button", { name: "Match selected PO" }));
+    expect(within(suggestion()).getByRole("status")).toHaveTextContent("Suggestion applied.");
+  });
+
+  it("a value that was accepted and undone can be matched by hand later (the stale snapshot does not win)", async () => {
+    const { user } = await setup();
+    await user.click(within(suggestion()).getByRole("button", { name: "Accept" }));
+    await user.click(within(suggestion()).getByRole("button", { name: "Undo" }));
+    expect(screen.getByText("Unmatched")).toBeInTheDocument();
+    await user.click(screen.getByRole("radio", { name: "Select PO-4471" }));
+    await user.click(screen.getByRole("button", { name: "Match selected PO" }));
+    // Without dropping the post-undo snapshot, the header would still say "Unmatched" here.
+    expect(screen.getByText("Matched to PO-4471")).toBeInTheDocument();
+  });
+});
+
 describe("InvoiceMatch D4: no suggestion is a normal state", () => {
   it("amount above the limit: says so quietly (no alert, no actions) and the person picks from the table", async () => {
     const { user } = await setup("inv-0431");
@@ -290,11 +325,31 @@ describe("InvoiceMatch D4: no suggestion is a normal state", () => {
     expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
   });
 
-  it("shows a loading state first and blocks manual matching until the lookup settles", async () => {
-    await setup("inv-0412", { latencyMs: 30 }, "suggestion");
+  it("shows a loading state first, and manual matching is available while it loads", async () => {
+    await setup("inv-0412", { latencyMs: 40 }, "suggestion");
     expect(document.querySelector('.sds-suggestion[data-state="loading"]')).not.toBeNull();
-    expect(screen.getByRole("button", { name: "Match selected PO" })).toBeDisabled();
+    expect(screen.getByRole("radio", { name: "Select PO-4459" })).not.toBeDisabled();
     await screen.findByRole("button", { name: "Accept" });
+  });
+
+  it("a manual match during loading stands: the late candidate is not shown, not applied, and no prompt opens", async () => {
+    const { user } = await setup("inv-0412", { latencyMs: 80 }, "suggestion");
+    expect(document.querySelector('.sds-suggestion[data-state="loading"]')).not.toBeNull();
+    await user.click(screen.getByRole("radio", { name: "Select PO-4459" }));
+    await user.click(screen.getByRole("button", { name: "Match selected PO" }));
+    expect(screen.getByText("Matched to PO-4459")).toBeInTheDocument();
+    // The lookup finishes after the person already matched by hand.
+    await sleep(200);
+    expect(screen.getByText("Matched to PO-4459")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Accept" })).toBeNull();
+    expect(screen.queryByRole("group", { name: "Automatic suggestion" })).toBeNull();
+    expect(screen.queryByText("Suggestion applied.")).toBeNull();
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+    expect(screen.getByText(/Matched by hand/)).toBeInTheDocument();
+    // Removing the manual match brings the candidate back, still unapplied.
+    await user.click(screen.getByRole("button", { name: "Remove match" }));
+    expect(screen.getByText("Unmatched")).toBeInTheDocument();
+    expect(within(suggestion()).getByRole("button", { name: "Accept" })).toBeInTheDocument();
   });
 
   it("says when the invoice does not exist", async () => {
@@ -343,8 +398,13 @@ describe("InvoiceMatch D4: accessibility", () => {
 describe("InvoiceMatch D4: styles", () => {
   const css = readCss(__dirname, "InvoiceMatch.css");
 
-  it("lays out for 1440 down to 1024 from the container, with min-width: 0 so the table scrolls inside itself", () => {
-    expect(css).toMatch(/@container[^{]*min-width/);
+  it("every @container rule styles a descendant of a container, in the rendered DOM (a container cannot restyle itself)", async () => {
+    await setup();
+    expect(containerQueryProblems(css, document.body)).toEqual([]);
+    expect(css).toMatch(/@container[^{]*min-width:\s*60rem/);
+  });
+
+  it("lets grid children shrink so the candidate table scrolls inside its own region", () => {
     expect(css).toMatch(/min-inline-size:\s*0/);
   });
 

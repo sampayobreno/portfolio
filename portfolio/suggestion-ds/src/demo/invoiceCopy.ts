@@ -52,6 +52,7 @@ export const invoiceMatchCopy = {
     daysFromDeliveryToInvoice: "Days from delivery to invoice",
     none: "None",
   },
+  manualMatchNote: "Matched by hand. Any automatic suggestion stays hidden while this match stands.",
   toastMatched: (number: string, poId: string) => `Invoice ${number} matched to ${poId}.`,
   suggestionHeading: "Purchase order match",
   noSuggestion: {

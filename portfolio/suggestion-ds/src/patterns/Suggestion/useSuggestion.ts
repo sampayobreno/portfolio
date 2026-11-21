@@ -41,7 +41,12 @@ const isOpen = (state: SuggestionState) => state === "suggested" || state === "l
 
 /**
  * State for one Suggestion. Host contract:
- * - Pass the live field value as `original`, and render `value` (not `original`) in the field.
+ * - Pass the live field value as `original`, and render `value` (not `original`) in the field. A
+ *   controlled host may render its own state instead, but only when it provably equals `value`
+ *   between renders: `accept` and `undo` must write back into that state in the same handler.
+ *   `value` is frozen to the accepted value while `accepted`, and the only way out of `accepted`
+ *   is `undo`, so a host that lets the person type over an accepted value renders its own state
+ *   and settles the acceptance by remounting the Suggestion (and this hook) with a new `key`.
  * - The fetcher runs on mount only. When its inputs change (the person edits the field), call
  *   `retry`; it is ignored while `accepted`, so the person must undo or keep the applied value.
  * - `undo` returns the restored snapshot so a controlled host can write it back immediately.

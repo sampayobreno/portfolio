@@ -2,14 +2,13 @@
  * Screen D4 (InvoiceMatch). Semantic tokens only; control sizes come from the density tokens.
  *
  * Layout: designed for 1440 and still good at 1024. It reads the width of its own box (container
- * query), not the viewport: one column by default, and two (record + suggestion) from 60rem.
+ * query), not the viewport. A container query can only restyle the container's DESCENDANTS, so
+ * `.demo-invoice` is only the container and `.demo-invoice__layout` inside it is the grid that the
+ * rules restyle: one column by default, and two (record + suggestion) from 60rem.
  * `min-inline-size: 0` on every grid child lets the candidate table scroll inside its own region
  * instead of stretching the page.
  */
 .demo-invoice {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-5);
   box-sizing: border-box;
   max-inline-size: 90rem;
   min-inline-size: 0;
@@ -22,7 +21,14 @@
   line-height: var(--font-line-height-md);
 }
 
-.demo-invoice > * {
+.demo-invoice__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  min-inline-size: 0;
+}
+
+.demo-invoice__layout > * {
   min-inline-size: 0;
 }
 
@@ -169,7 +175,7 @@
 
 /* The Suggestion is not the page: it sits beside the record, and stays in view while the table scrolls. */
 @container (min-width: 60rem) {
-  .demo-invoice {
+  .demo-invoice__layout {
     grid-template-columns: minmax(0, 1fr) minmax(18rem, 22rem);
     column-gap: var(--space-6);
     align-items: start;
