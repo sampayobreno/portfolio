@@ -1,54 +1,63 @@
 .header { position: fixed; z-index: 100; top: 32px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 24px); }
-/* Liquid Glass dock (Apple WWDC25 reference): translucent tint, blurred + saturated backdrop,
-   specular rim and a pointer-following highlight; Chromium adds edge refraction via LiquidGlass. */
+/* The center lends contrast to the labels while the outer band exposes the refracted backdrop. */
 .dock {
-  --glass-tint: rgb(248 247 243 / 0.34);
-  --glass-rim: rgb(255 255 255 / 0.85);
-  --glass-rim-soft: rgb(255 255 255 / 0.12);
-  --glass-sheen: rgb(255 255 255 / 0.45);
-  --glass-active: rgb(255 255 255 / 0.55);
-  --glass-shadow: 0 10px 34px -8px rgb(27 26 23 / 0.22), 0 2px 6px rgb(27 26 23 / 0.08);
-  --glass-backdrop: blur(10px) saturate(1.9) brightness(1.06);
+  --glass-center: color-mix(in srgb, var(--c-paper) 62%, transparent);
+  --glass-edge: color-mix(in srgb, var(--c-paper) 24%, transparent);
+  --glass-rim: rgb(255 255 255 / 0.92);
+  --glass-rim-soft: rgb(255 255 255 / 0.34);
+  --glass-sheen: rgb(255 255 255 / 0.20);
+  --glass-active: color-mix(in srgb, var(--c-ink) 7%, transparent);
+  --glass-shadow: 0 10px 26px -13px rgb(27 26 23 / 0.34);
+  --glass-backdrop: blur(7px);
+  --glass-lens: blur(4px);
+  --dock-radius: 32px;
+  --dock-item-radius: calc(var(--dock-radius) - var(--radius-inset));
   position: relative; isolation: isolate; display: flex; align-items: center; gap: 4px; padding: var(--radius-inset);
-  border: 0; border-radius: var(--radius-lg);
-  background: var(--glass-tint);
-  -webkit-backdrop-filter: var(--glass-backdrop); backdrop-filter: var(--glass-backdrop);
-  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-rim), inset 0 -1px 0 var(--glass-rim-soft);
+  border: 0; border-radius: var(--dock-radius);
+  background: var(--c-paper);
+  box-shadow: var(--glass-shadow), inset 0 -1px 0 rgb(0 0 0 / 0.14);
   color: var(--c-ink);
 }
-.dock[data-refract] { backdrop-filter: url(#dock-glass) var(--glass-backdrop); }
+:root[data-theme="dark"] .dock {
+  --glass-center: color-mix(in srgb, var(--c-paper) 70%, transparent);
+  --glass-edge: color-mix(in srgb, var(--c-paper) 38%, transparent);
+  --glass-rim: rgb(255 255 255 / 0.42);
+  --glass-rim-soft: rgb(255 255 255 / 0.10);
+  --glass-sheen: rgb(255 255 255 / 0.07);
+  --glass-shadow: 0 10px 26px -13px rgb(0 0 0 / 0.60);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .dock {
+    background: linear-gradient(180deg, var(--glass-edge), var(--glass-center) 22% 80%, var(--glass-edge));
+    -webkit-backdrop-filter: var(--glass-backdrop);
+    backdrop-filter: var(--glass-backdrop);
+  }
+}
+@media (width > 640px) and (prefers-reduced-transparency: no-preference) {
+  .dock[data-refract] { backdrop-filter: url(#dock-glass) var(--glass-lens); }
+}
 .dock::before, .dock::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1; }
 /* Specular rim: light catches the top-left and bottom-right edges. */
 .dock::before {
   padding: 1px;
-  background: linear-gradient(135deg, var(--glass-rim) 0%, var(--glass-rim-soft) 32%, transparent 50%, var(--glass-rim-soft) 70%, var(--glass-rim) 100%);
+  background: linear-gradient(155deg, var(--glass-rim), var(--glass-rim-soft) 36%, transparent 52%, var(--glass-rim-soft) 70%, var(--glass-rim) 100%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
-/* Sheen: soft top light plus a highlight that follows the pointer. */
+/* Keep the directional sheen close to the rim so the center shows the backdrop. */
 .dock::after {
   background:
-    radial-gradient(160px circle at var(--mx, 30%) var(--my, -40%), var(--glass-sheen), transparent 70%),
-    linear-gradient(180deg, rgb(255 255 255 / 0.18), transparent 55%);
-  opacity: .9; transition: opacity var(--dur-slow) var(--ease-out);
+    radial-gradient(130px 28px at var(--mx, 24%) 2px, var(--glass-sheen), transparent),
+    linear-gradient(180deg, rgb(255 255 255 / 0.09), transparent 26%, transparent 82%, rgb(255 255 255 / 0.07));
 }
-:root[data-theme="dark"] .dock {
-  --glass-tint: rgb(21 21 19 / 0.38);
-  --glass-rim: rgb(255 255 255 / 0.32);
-  --glass-rim-soft: rgb(255 255 255 / 0.05);
-  --glass-sheen: rgb(255 255 255 / 0.12);
-  --glass-active: rgb(255 255 255 / 0.12);
-  --glass-shadow: 0 12px 36px -8px rgb(0 0 0 / 0.55), 0 2px 6px rgb(0 0 0 / 0.3);
-  --glass-backdrop: blur(10px) saturate(1.6) brightness(0.9);
-}
-@media (prefers-reduced-transparency: reduce) { .dock, :root[data-theme="dark"] .dock { --glass-tint: var(--c-paper); backdrop-filter: none; } }
-.item { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 16px; border: 0; border-radius: var(--radius-inner); background: transparent; color: inherit; font: 500 .9375rem/1 var(--font-sans), sans-serif; letter-spacing: -.005em; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
-.item[aria-current] { background: var(--glass-active); box-shadow: inset 0 1px 0 var(--glass-rim), 0 1px 3px rgb(0 0 0 / 0.06); }
+.item { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 16px; border: 0; border-radius: var(--dock-item-radius); background: transparent; color: inherit; font: 500 .9375rem/1 var(--font-sans), sans-serif; letter-spacing: -.005em; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+.item[aria-current] { background: var(--glass-active); box-shadow: inset 0 1px 0 var(--glass-rim-soft), 0 1px 3px rgb(0 0 0 / 0.07); }
 .item:hover, .moreTrigger:hover { background: color-mix(in srgb, var(--glass-active) 70%, transparent); }
 .item:active { transform: scale(.97); }
-.item:focus-visible, .moreTrigger:focus-visible, .panel a:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
-.more { position: relative; margin-left: 4px; padding-left: 4px; border-left: 1px solid color-mix(in srgb, var(--c-ink) 12%, transparent); }
-.moreTrigger { display: flex; align-items: center; justify-content: center; min-width: 56px; min-height: 50px; padding: 0 16px; border-radius: var(--radius-inner); font-size: .9375rem; font-weight: 500; cursor: pointer; list-style: none; }
+.item:focus-visible, .moreTrigger:focus-visible { outline: 2px solid var(--c-focus); outline-offset: -2px; }
+.panel a:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+.more { position: relative; margin-left: 4px; padding-left: 4px; border-left: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
+.moreTrigger { display: flex; align-items: center; justify-content: center; min-width: 56px; min-height: 50px; padding: 0 16px; border-radius: var(--dock-item-radius); font-size: .9375rem; font-weight: 500; cursor: pointer; list-style: none; }
 .moreTrigger::-webkit-details-marker { display: none; }
 .panel { position: absolute; right: 0; top: calc(100% + 12px); width: 240px; padding: 12px; border: 1px solid color-mix(in srgb, var(--c-ink) 10%, transparent); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--c-paper) 82%, transparent); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6); color: var(--c-ink); box-shadow: var(--shadow-2), inset 0 1px 0 var(--glass-rim); }
 .panelLinks { display: grid; gap: 3px; padding-bottom: 10px; border-bottom: 1px solid var(--c-rule); }
@@ -57,7 +66,7 @@
 .preferences { display: flex; align-items: center; justify-content: space-between; padding-top: 8px; }
 @media (max-width: 640px) {
   .header { top: auto; bottom: max(12px, env(safe-area-inset-bottom)); width: calc(100vw - 20px); }
-  .dock { justify-content: space-between; border-radius: var(--radius); padding: 5px; gap: 0; }
+  .dock { --dock-radius: 21px; --dock-item-radius: 16px; justify-content: space-between; padding: 5px; gap: 0; }
   .item { flex: 1 1 0; min-width: 0; min-height: 52px; flex-direction: column; gap: 4px; padding: 3px 2px; font-size: var(--fs-label); }
   .item svg { flex: 0 0 auto; }
   .more { flex: 0 0 auto; padding-left: 3px; }
@@ -67,3 +76,12 @@
   .panel :global(details) > fieldset { top: auto; bottom: calc(100% + 8px); }
 }
 @media (prefers-reduced-motion: reduce) { .item { transition: none; } .item:active { transform: none; } }
+@media (prefers-reduced-transparency: reduce) {
+  .dock {
+    --glass-active: var(--c-hover);
+    --glass-backdrop: none;
+    background: var(--c-paper);
+  }
+  .dock::after { display: none; }
+  .panel { background: var(--c-paper); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}

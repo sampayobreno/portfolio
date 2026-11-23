@@ -2,14 +2,9 @@
 
 import { useEffect, useState } from "react";
 
-/*
- * Liquid Glass refraction (Apple WWDC25 reference) for one floating surface.
- * Builds a displacement map for the element's exact size: the flat interior stays neutral and only
- * the rounded bezel bends what is behind it, like a lens edge. SVG filters inside backdrop-filter
- * only render in Chromium, so other browsers keep the CSS glass (blur, tint, specular rim).
- */
-const BEZEL = 14;
-const SCALE = 34;
+// The rounded rim bends the live backdrop in Chromium.
+const BEZEL = 18;
+const SCALE = 60;
 
 function sdfRoundRect(x, y, w, h, r) {
   const qx = Math.abs(x - w / 2) - (w / 2 - r);
@@ -22,17 +17,21 @@ function buildMap(w, h, r) {
   canvas.width = w;
   canvas.height = h;
   const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
   const image = ctx.createImageData(w, h);
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
-      const depth = -sdfRoundRect(x + 0.5, y + 0.5, w, h, r);
+      const pixelX = x + 0.5;
+      const pixelY = y + 0.5;
+      const depth = -sdfRoundRect(pixelX, pixelY, w, h, r);
       let dx = 0;
       let dy = 0;
       if (depth >= 0 && depth < BEZEL) {
-        const nx = sdfRoundRect(x + 1.5, y + 0.5, w, h, r) - sdfRoundRect(x - 0.5, y + 0.5, w, h, r);
-        const ny = sdfRoundRect(x + 0.5, y + 1.5, w, h, r) - sdfRoundRect(x + 0.5, y - 0.5, w, h, r);
+        const nx = sdfRoundRect(pixelX + 1, pixelY, w, h, r) - sdfRoundRect(pixelX - 1, pixelY, w, h, r);
+        const ny = sdfRoundRect(pixelX, pixelY + 1, w, h, r) - sdfRoundRect(pixelX, pixelY - 1, w, h, r);
         const length = Math.hypot(nx, ny) || 1;
-        // Convex bezel: strongest bend at the rim, easing to zero where the surface flattens.
+        // The center stays clear as the rim pulls the nearby backdrop inward.
         const strength = (1 - depth / BEZEL) ** 2;
         dx = (-nx / length) * strength;
         dy = (-ny / length) * strength;
@@ -45,7 +44,7 @@ function buildMap(w, h, r) {
     }
   }
   ctx.putImageData(image, 0, 0);
-  return canvas.toDataURL();
+  return { href: canvas.toDataURL(), w, h };
 }
 
 export function useLiquidGlass(ref, id) {
@@ -56,27 +55,32 @@ export function useLiquidGlass(ref, id) {
     if (!el) return undefined;
     const brands = navigator.userAgentData?.brands || [];
     const chromium = brands.some(({ brand }) => /Chromium|Google Chrome|Microsoft Edge/.test(brand));
-    if (!chromium || window.matchMedia("(prefers-reduced-transparency: reduce)").matches) return undefined;
+    if (!chromium) return undefined;
 
+    const canRefract = window.matchMedia("(width > 640px) and (prefers-reduced-transparency: no-preference)");
     let frame;
     const update = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
+        if (!canRefract.matches) {
+          setMap(null);
+          return;
+        }
         const { width, height } = el.getBoundingClientRect();
         const w = Math.round(width);
         const h = Math.round(height);
         if (!w || !h) return;
         const radius = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, h / 2);
-        setMap({ href: buildMap(w, h, radius), w, h });
-        el.dataset.refract = "true";
+        setMap(buildMap(w, h, radius));
       });
     };
     const observer = new ResizeObserver(update);
     observer.observe(el);
+    canRefract.addEventListener("change", update);
     return () => {
       observer.disconnect();
+      canRefract.removeEventListener("change", update);
       cancelAnimationFrame(frame);
-      delete el.dataset.refract;
     };
   }, [ref, id]);
 

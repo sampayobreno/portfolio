@@ -26,14 +26,13 @@ export function Header() {
   const onPointerMove = (event) => {
     const box = event.currentTarget.getBoundingClientRect();
     event.currentTarget.style.setProperty("--mx", `${event.clientX - box.left}px`);
-    event.currentTarget.style.setProperty("--my", `${event.clientY - box.top}px`);
   };
   const current = (item) => item.id !== "contact" && (pathname === item.href || pathname.startsWith(`${item.href}/`)) ? "page" : undefined;
 
   return (
     <header className={styles.header}>
       {glassFilter}
-      <nav ref={dock} className={styles.dock} aria-label={t.a11y.primaryNavigation} onPointerMove={onPointerMove}>
+      <nav ref={dock} className={styles.dock} aria-label={t.a11y.primaryNavigation} data-refract={glassFilter ? true : undefined} onPointerMove={onPointerMove}>
         <Link href={home} className={styles.item} aria-label={fr ? "Accueil" : "Home"} aria-current={pathname === home ? "page" : undefined}>
           <Icon name="frame" size={20} /><span>{fr ? "Accueil" : "Home"}</span>
         </Link>
