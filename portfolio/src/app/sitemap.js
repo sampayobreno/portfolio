@@ -5,6 +5,7 @@ export default function sitemap() {
     { en: "/", fr: "/fr", priority: 1 },
     { en: "/work", fr: "/fr/work", priority: 0.9 },
     { en: "/about", fr: "/fr/about", priority: 0.8 },
+    { en: "/work/pms-check-in", fr: "/fr/work/pms-check-in", priority: 0.7 },
   ];
 
   return hubs.flatMap(({ en, fr, priority }) => {

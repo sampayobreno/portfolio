@@ -9,8 +9,8 @@ const covers = {
     src: "/images/work/pms-check-in/02-arrivals-desk.png",
     credit: "Figma · Live Arrivals Desk",
     editorial: true,
-    width: 1440,
-    height: 900,
+    width: 2880,
+    height: 1800,
   },
 };
 

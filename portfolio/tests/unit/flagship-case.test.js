@@ -2,14 +2,14 @@ import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { CASE_SECTIONS, getExampleProject, getExampleProjects } from "@/lib/exampleProjects";
-import { FIGMA_FRAMES, FIGMA_SYSTEM_URL } from "@/lib/site";
+import { FIGMA_FRAMES, FIGMA_SYSTEM_URL, PMS_DEMO_PATH } from "@/lib/site";
 
 const screens = [
-  ["01-before-after.png", 1440, 900],
-  ["02-arrivals-desk.png", 1440, 900],
-  ["03-collision-recovery.png", 1440, 900],
-  ["04-command-palette.png", 1440, 900],
-  ["05-design-system.png", 1440, 1040],
+  ["01-before-after.png", 2880, 1800],
+  ["02-arrivals-desk.png", 2880, 1800],
+  ["03-collision-recovery.png", 2880, 1800],
+  ["04-command-palette.png", 2880, 1800],
+  ["05-design-system.png", 2880, 2080],
 ];
 
 function pngSize(path) {
@@ -44,17 +44,20 @@ describe("Figma-driven PMS flagship case", () => {
   it("links the live Figma file and the five case frames", () => {
     expect(FIGMA_SYSTEM_URL).toBe("https://www.figma.com/design/QJAkEvSXxVvoU9nuLs2tfr");
     expect(FIGMA_FRAMES).toEqual({
-      audit: `${FIGMA_SYSTEM_URL}?node-id=1-2`,
-      desk: `${FIGMA_SYSTEM_URL}?node-id=2-2`,
-      collision: `${FIGMA_SYSTEM_URL}?node-id=3-2`,
-      keyboard: `${FIGMA_SYSTEM_URL}?node-id=4-2`,
-      system: `${FIGMA_SYSTEM_URL}?node-id=5-2`,
+      audit: `${FIGMA_SYSTEM_URL}?node-id=7-2`,
+      desk: `${FIGMA_SYSTEM_URL}?node-id=8-2`,
+      collision: `${FIGMA_SYSTEM_URL}?node-id=9-2`,
+      keyboard: `${FIGMA_SYSTEM_URL}?node-id=10-2`,
+      system: `${FIGMA_SYSTEM_URL}?node-id=11-2`,
     });
+    expect(PMS_DEMO_PATH).toBe("/demos/pms-check-in");
   });
 
   it("renders the case from Figma screens rather than code mockup widgets", () => {
     const source = readFileSync(resolve(process.cwd(), "src/components/site/FlagshipCase.jsx"), "utf8");
     expect(source).toContain("Inspect in Figma");
+    expect(source).toContain("Live Prototype");
+    expect(source).toContain("PMS_DEMO_PATH");
     expect(source).toContain("/images/work/pms-check-in/01-before-after.png");
     expect(source).toContain("/images/work/pms-check-in/05-design-system.png");
     expect(source).toContain("figmaHref: FIGMA_FRAMES.audit");

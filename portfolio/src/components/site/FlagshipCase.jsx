@@ -6,14 +6,14 @@ import { CaseGuide } from "./CaseGuide";
 import { FigmaFrame } from "./FigmaFrame";
 import { Words } from "./Words";
 import { CASE_SECTIONS } from "@/lib/exampleProjects";
-import { FIGMA_FRAMES, FIGMA_SYSTEM_URL } from "@/lib/site";
+import { FIGMA_FRAMES, PMS_DEMO_PATH } from "@/lib/site";
 
 const SCREENS = {
-  audit: { src: "/images/work/pms-check-in/01-before-after.png", width: 1440, height: 900, figmaHref: FIGMA_FRAMES.audit },
-  desk: { src: "/images/work/pms-check-in/02-arrivals-desk.png", width: 1440, height: 900, figmaHref: FIGMA_FRAMES.desk },
-  collision: { src: "/images/work/pms-check-in/03-collision-recovery.png", width: 1440, height: 900, figmaHref: FIGMA_FRAMES.collision },
-  keyboard: { src: "/images/work/pms-check-in/04-command-palette.png", width: 1440, height: 900, figmaHref: FIGMA_FRAMES.keyboard },
-  system: { src: "/images/work/pms-check-in/05-design-system.png", width: 1440, height: 1040, figmaHref: FIGMA_FRAMES.system },
+  audit: { src: "/images/work/pms-check-in/01-before-after.png", width: 2880, height: 1800, figmaHref: FIGMA_FRAMES.audit },
+  desk: { src: "/images/work/pms-check-in/02-arrivals-desk.png", width: 2880, height: 1800, figmaHref: FIGMA_FRAMES.desk },
+  collision: { src: "/images/work/pms-check-in/03-collision-recovery.png", width: 2880, height: 1800, figmaHref: FIGMA_FRAMES.collision },
+  keyboard: { src: "/images/work/pms-check-in/04-command-palette.png", width: 2880, height: 1800, figmaHref: FIGMA_FRAMES.keyboard },
+  system: { src: "/images/work/pms-check-in/05-design-system.png", width: 2880, height: 2080, figmaHref: FIGMA_FRAMES.system },
 };
 
 export function FlagshipCase({ project, lang = "en" }) {
@@ -39,7 +39,8 @@ export function FlagshipCase({ project, lang = "en" }) {
               {project.snapshot.map(([term, value]) => <div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}
             </dl>
             <div className={styles.ctas}>
-              <a className={styles.primaryCta} href={FIGMA_SYSTEM_URL} target="_blank" rel="noopener noreferrer">{fr ? "Inspecter dans Figma" : "Inspect in Figma"} ↗</a>
+              <Link className={styles.primaryCta} href={PMS_DEMO_PATH}>{fr ? "Prototype live" : "Live Prototype"} ↗</Link>
+              <a href={FIGMA_FRAMES.desk} target="_blank" rel="noopener noreferrer">{fr ? "Inspecter dans Figma" : "Inspect in Figma"} ↗</a>
             </div>
           </div>
         </header>
@@ -127,10 +128,11 @@ export function FlagshipCase({ project, lang = "en" }) {
 
             <section id="close" className={caseStyles.section}>
               <p className={caseStyles.sectionLabel}>06 / FIGMA</p>
-              <h2 className={caseStyles.sectionTitle}>{fr ? "Inspecter le fichier source." : "Inspect the source file."}</h2>
+              <h2 className={caseStyles.sectionTitle}>{fr ? "Ouvrir le prototype et le fichier source." : "Open the prototype and the source file."}</h2>
               <p className={caseStyles.text}>{fr ? "Les chiffres opérationnels de Hotel Valencia Centro sont des données synthétiques réalistes, calées sur les contraintes d’une réception : arrivées, statuts housekeeping, collisions et SLA. Aucun employeur, client ou résultat commercial n’est inventé." : "Hotel Valencia Centro operational numbers are realistic synthetic data, modelled on front-desk constraints: arrivals, housekeeping status, collisions and SLA. No employer, client or business outcome is invented."}</p>
               <div className={styles.ctas}>
-                <a className={styles.primaryCta} href={FIGMA_SYSTEM_URL} target="_blank" rel="noopener noreferrer">{fr ? "Ouvrir le fichier Figma" : "Open the Figma file"} ↗</a>
+                <Link className={styles.primaryCta} href={PMS_DEMO_PATH}>{fr ? "Prototype live" : "Live Prototype"} ↗</Link>
+                <a href={FIGMA_FRAMES.desk} target="_blank" rel="noopener noreferrer">{fr ? "Inspecter dans Figma" : "Inspect in Figma"} ↗</a>
               </div>
             </section>
           </div>
