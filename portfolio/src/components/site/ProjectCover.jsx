@@ -54,8 +54,8 @@ function Mock({ kind }) {
 export function ProjectCover({ project, priority = false, sizes = "(max-width: 760px) 100vw, 60vw" }) {
   if (project.cover?.editorial) {
     return (
-      <div className={`${styles.cover} ${styles.editorial}`}>
-        <Image src={project.cover.src} alt="" width={1152} height={720} priority={priority} sizes={sizes} className={styles.editorialPhoto} />
+      <div className={`${styles.cover} ${styles.editorial}`} data-cover="editorial">
+        <Image src={project.cover.src} alt="" width={project.cover.width || 1440} height={project.cover.height || 900} priority={priority} sizes={sizes} className={styles.editorialPhoto} />
       </div>
     );
   }

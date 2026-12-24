@@ -498,10 +498,10 @@ const INTENTS = [
   {
     id: "work",
     keywords: ["relay", "triage", "triageai", "project", "projects", "case study", "case", "work", "portfolio", "harbor", "waypoint", "atlas", "tessera", "projeto", "projetos", "projet", "projets", "proyecto", "proyectos"],
-    en: "The flagship case is **PMS Check-in**, an independent Design Engineering study with a live interactive desk and synthetic operational data. I do not invent employers, clients or metrics.",
-    fr: "Le cas phare est **PMS Check-in**, une étude indépendante de Design Engineering avec un bureau interactif et des données opérationnelles synthétiques. Je n’invente ni employeur, ni client, ni métrique.",
-    pt: "O case principal é **PMS Check-in**, um estudo independente de Design Engineering com um desk interativo e dados operacionais sintéticos. Não invento empregadores, clientes nem métricas.",
-    es: "El caso principal es **PMS Check-in**, un estudio independiente de Design Engineering con un escritorio interactivo y datos operativos sintéticos. No invento empleadores, clientes ni métricas.",
+    en: "The flagship case is **PMS Check-in**, an independent Design Engineering study with Figma front-desk screens and synthetic operational data. I do not invent employers, clients or metrics.",
+    fr: "Le cas phare est **PMS Check-in**, une étude indépendante de Design Engineering avec des écrans Figma de réception et des données opérationnelles synthétiques. Je n’invente ni employeur, ni client, ni métrique.",
+    pt: "O case principal é **PMS Check-in**, um estudo independente de Design Engineering com telas Figma de recepção e dados operacionais sintéticos. Não invento empregadores, clientes nem métricas.",
+    es: "El caso principal es **PMS Check-in**, un estudio independiente de Design Engineering con pantallas Figma de recepción y datos operativos sintéticos. No invento empleadores, clientes ni métricas.",
     actions: {
       en: [{ label: "See the study cases", href: "/work", type: "navigate" }, { label: "Get in touch", href: "/#contact", type: "navigate" }],
       fr: [{ label: "Voir les études de cas", href: "/fr/work", type: "navigate" }, { label: "Me contacter", href: "/fr#contact", type: "navigate" }],

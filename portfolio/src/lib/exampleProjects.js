@@ -5,25 +5,30 @@
  */
 
 const covers = {
-  "pms-check-in": { src: "/images/case-3-teardown.png", credit: "Editorial cover", editorial: true },
+  "pms-check-in": {
+    src: "/images/work/pms-check-in/02-arrivals-desk.png",
+    credit: "Figma · Live Arrivals Desk",
+    editorial: true,
+    width: 1440,
+    height: 900,
+  },
 };
 
 const en = [
   {
     slug: "pms-check-in",
-    title: "PMS Check-in",
-    headline: "A single-surface desk for room assignment under peak-hour pressure.",
-    sector: "B2B Hospitality SaaS · Independent case",
+    title: "PMS Check-in & Room Assignment",
+    headline: "A single-surface front desk that keeps room readiness, collisions and human approval in one view.",
+    sector: "Hospitality PMS · Independent case",
     year: "2026",
-    role: "Product Designer & Design Engineer",
+    role: "Design Engineer",
     badge: "Flagship case",
-    mock: "booking",
-    summary: "Independent Design Engineering case study. Synthetic arrivals, rooms and payment states. The proof is the interactive desk, not a client metric.",
+    summary: "Independent Design Engineering case. Figma system and front-desk flows for Hotel Valencia Centro, built on a realistic synthetic dataset.",
     snapshot: [
-      ["Role", "Product Designer & Design Engineer"],
-      ["Scope", "Product Architecture · Interaction Systems · React"],
-      ["Domain", "B2B Hospitality SaaS"],
-      ["Data", "Synthetic operational records"],
+      ["Role", "Design Engineer"],
+      ["Domain", "Hospitality PMS"],
+      ["Deliverable", "Figma System & Front-Desk Flows"],
+      ["Data", "Realistic synthetic dataset"],
     ],
     sections: {},
   },
@@ -32,23 +37,39 @@ const en = [
 const fr = [
   {
     ...en[0],
-    headline: "Un bureau unique pour l’attribution des chambres sous pression de pointe.",
-    sector: "SaaS hôtellerie B2B · Cas indépendant",
-    role: "Designer produit & Design engineer",
+    headline: "Un bureau de réception unique qui garde la disponibilité des chambres, les collisions et l’accord humain dans une seule vue.",
+    sector: "PMS hôtellerie · Cas indépendant",
+    role: "Design Engineer",
     badge: "Cas phare",
-    summary: "Étude de cas indépendante en Design Engineering. Arrivées, chambres et paiements synthétiques. La preuve est le bureau interactif, pas une métrique client.",
+    summary: "Cas indépendant de Design Engineering. Système Figma et flux de réception pour Hotel Valencia Centro, sur un jeu de données synthétiques réaliste.",
     snapshot: [
-      ["Rôle", "Designer produit & Design engineer"],
-      ["Périmètre", "Architecture produit · Systèmes d’interaction · React"],
-      ["Domaine", "SaaS hôtellerie B2B"],
-      ["Données", "Dossiers opérationnels synthétiques"],
+      ["Rôle", "Design Engineer"],
+      ["Domaine", "PMS hôtellerie"],
+      ["Livrable", "Système Figma et flux de réception"],
+      ["Données", "Jeu synthétique réaliste"],
     ],
   },
 ];
 
 export const CASE_SECTIONS = {
-  en: [["brief", "Brief"], ["problem", "Problem"], ["prototype", "Prototype"], ["explorations", "Explorations"], ["architecture", "Architecture"], ["engineering", "Engineering"], ["retrospective", "Retrospective"]],
-  fr: [["brief", "Brief"], ["problem", "Problème"], ["prototype", "Prototype"], ["explorations", "Explorations"], ["architecture", "Architecture"], ["engineering", "Ingénierie"], ["retrospective", "Rétrospective"]],
+  en: [
+    ["brief", "Overview"],
+    ["audit", "Audit"],
+    ["desk", "Desk"],
+    ["collision", "Collision"],
+    ["keyboard", "Keyboard"],
+    ["system", "System"],
+    ["close", "Figma"],
+  ],
+  fr: [
+    ["brief", "Aperçu"],
+    ["audit", "Audit"],
+    ["desk", "Bureau"],
+    ["collision", "Collision"],
+    ["keyboard", "Clavier"],
+    ["system", "Système"],
+    ["close", "Figma"],
+  ],
 };
 
 export function getExampleProjects(lang = "en") {

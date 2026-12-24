@@ -17,7 +17,7 @@ export function WorkContent({ lang = "en" }) {
               <h1 data-reveal="words" style={{ "--d": 200 }}><Words lines={fr ? ["Le travail,", "en pratique."] : ["Selected work,", "in practice."]} /></h1>
               <p data-reveal style={{ "--d": 450 }}>{fr ? "Chaque projet suit le même fil : le problème, ce qui a été observé, les décisions et ce qui a changé." : "Each project follows the same thread: the problem, what was observed, the decisions and what changed."}</p>
             </div>
-            <div className={styles.introFoot} data-lines="x-rev" data-reveal style={{ "--ld": 500, "--d": 600 }}><span>{fr ? "1 CAS PHARE" : "1 FLAGSHIP CASE"}</span><span>{fr ? "PREUVE INTERACTIVE" : "INTERACTIVE PROOF"}</span></div>
+            <div className={styles.introFoot} data-lines="x-rev" data-reveal style={{ "--ld": 500, "--d": 600 }}><span>{fr ? "1 CAS PHARE" : "1 FLAGSHIP CASE"}</span><span>{fr ? "SYSTÈME FIGMA" : "FIGMA SYSTEM"}</span></div>
           </div>
         </header>
         <section className={styles.projects} aria-labelledby="projects-title">
