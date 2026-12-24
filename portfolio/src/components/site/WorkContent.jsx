@@ -23,7 +23,7 @@ export function WorkContent({ lang = "en" }) {
         <section className={styles.projects} aria-labelledby="projects-title">
           <div className={styles.inner}>
             <h2 id="projects-title" className={styles.srOnly}>{fr ? "Projets" : "Projects"}</h2>
-            <div className={styles.grid}>
+            <div className={projects.length === 1 ? `${styles.grid} ${styles.gridSingle}` : styles.grid}>
               {projects.map((project, i) => <ProjectCard key={project.slug} project={project} index={i} lang={lang} priority={i < 2} />)}
             </div>
             <p className={styles.note}>{fr ? "Cas indépendant de Design Engineering. Données opérationnelles synthétiques — aucun employeur, client ou métrique inventé." : "Independent Design Engineering case. Synthetic operational data — no invented employers, clients or metrics."}</p>

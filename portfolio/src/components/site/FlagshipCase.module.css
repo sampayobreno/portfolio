@@ -11,7 +11,7 @@
 .frameCaption a { color: var(--c-ink); text-decoration: none; }
 .frameCaption a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-.lightbox { position: fixed; inset: 0; z-index: 240; display: grid; place-items: center; padding: clamp(12px, 3vw, 32px); background: rgb(12 11 10 / 0.94); }
+.lightbox { position: fixed; inset: 0; z-index: 240; display: grid; place-items: center; padding: clamp(12px, 3vw, 32px); background: rgb(12 11 10 / 0.98); }
 .lightboxDialog { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: var(--space-4); width: min(1440px, 100%); max-height: 100%; overflow: auto; }
 .lightboxBar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3); color: #f6f3ee; }
 .lightboxBar p { margin: 0; font-size: var(--fs-small); }
