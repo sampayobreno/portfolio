@@ -1,11 +1,11 @@
 import { HomeContent } from "@/components/site/HomeContent";
 
 export const metadata = {
-  title: "Breno Sampaio — Product Designer for complex products",
-  description: "Product Designer turning complex workflows into accessible products, from problem framing and interaction design to systems and working prototypes.",
+  title: "Breno Sampaio — Product Designer & Design Engineer",
+  description: "Product Designer and Design Engineer in Valencia. Live operational tools, AI-ready design systems and surgical B2B SaaS teardowns.",
   alternates: {
     canonical: "/",
-    languages: { "en-CA": "/", "fr-CA": "/fr" },
+    languages: { en: "/", fr: "/fr", "x-default": "/" },
   },
 };
 

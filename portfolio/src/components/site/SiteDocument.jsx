@@ -3,6 +3,7 @@ import "../../app/globals.css";
 import "../../app/signature.css";
 import "../../app/foundation.css";
 import "../../app/motion.css";
+import "../../app/atelier.css";
 
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
@@ -19,7 +20,7 @@ import { fontVariables } from "@/lib/fonts";
 import { getPortfolioV2 } from "@/lib/portfolioV2";
 
 export function SiteDocument({ children, lang }) {
-  const htmlLang = lang === "fr" ? "fr-CA" : "en-CA";
+  const htmlLang = lang === "fr" ? "fr" : "en";
   const content = getPortfolioV2(lang);
 
   return (
@@ -39,7 +40,7 @@ export function SiteDocument({ children, lang }) {
           "@context": "https://schema.org",
           "@type": "Person",
           name: profile.name,
-          jobTitle: "Product Designer",
+          jobTitle: "Product Designer & Design Engineer",
           description: content.hero.lead,
           url: "https://brenosampaio.vercel.app",
           email: `mailto:${content.links.email}`,

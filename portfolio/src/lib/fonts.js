@@ -1,6 +1,8 @@
 import {
   Cormorant_Garamond,
   DM_Sans,
+  Geist,
+  Geist_Mono,
   Inter_Tight,
   Newsreader,
 } from "next/font/google";
@@ -24,5 +26,7 @@ export const cormorant = Cormorant_Garamond({
 // Remodel 2026 type pairing: Newsreader (display) + Inter Tight (text).
 export const newsreader = Newsreader({ subsets: ["latin"], display: "swap", variable: "--font-newsreader", axes: ["opsz"], style: ["normal", "italic"] });
 export const interTight = Inter_Tight({ subsets: ["latin"], display: "swap", variable: "--font-inter-tight" });
+export const geist = Geist({ subsets: ["latin"], display: "swap", variable: "--font-geist" });
+export const geistMono = Geist_Mono({ subsets: ["latin"], display: "swap", variable: "--font-geist-mono" });
 
-export const fontVariables = [dmSans, cormorant, newsreader, interTight].map((font) => font.variable).join(" ");
+export const fontVariables = [dmSans, cormorant, newsreader, interTight, geist, geistMono].map((font) => font.variable).join(" ");

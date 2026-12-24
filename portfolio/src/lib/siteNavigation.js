@@ -1,5 +1,5 @@
 export const GITHUB_URL = "https://github.com/sampayobreno-spec";
-export const LINKEDIN_URL = "https://www.linkedin.com/in/brenosampaio";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/brenossampaio";
 
 export function navigationFor(lang) {
   const fr = lang === "fr";

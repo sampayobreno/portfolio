@@ -1,9 +1,9 @@
 import { HomeContent } from "@/components/site/HomeContent";
 
 export const metadata = {
-  title: "Breno Sampaio — Designer produit · Produits complexes",
-  description: "Designer produit transformant des processus complexes en produits accessibles, du cadrage et du design d’interaction aux systèmes et prototypes fonctionnels.",
-  alternates: { canonical: "/fr", languages: { "en-CA": "/", "fr-CA": "/fr" } },
+  title: "Breno Sampaio — Designer produit & Design engineer",
+  description: "Designer produit et Design engineer à Valence. Outils opérationnels live, design systems prêts pour l’IA et teardowns SaaS B2B.",
+  alternates: { canonical: "/fr", languages: { en: "/", fr: "/fr", "x-default": "/" } },
 };
 
 export default function FrenchHomePage() {

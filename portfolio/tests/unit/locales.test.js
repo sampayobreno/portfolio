@@ -7,6 +7,8 @@ describe("locale routes", () => {
     ["/work", "en"],
     ["/fr", "fr"],
     ["/fr/about", "fr"],
+    ["/work/relay-ops", "en"],
+    ["/fr/work/system-to-code", "fr"],
   ])("derives %s", (path, lang) => expect(languageFromPath(path)).toBe(lang));
 
   it.each([
@@ -14,14 +16,16 @@ describe("locale routes", () => {
     ["/#contact", "fr", "/fr#contact"],
     ["/fr/about", "en", "/about"],
     ["/work", "fr", "/fr/work"],
-    ["/work/access-restored", "fr", "/work/access-restored"],
+    ["/work/relay-ops", "fr", "/fr/work/relay-ops"],
+    ["/fr/work/pms-checkin", "en", "/work/pms-checkin"],
   ])("maps %s to %s", (path, lang, expected) => {
     expect(localizedPath(path, lang)).toBe(expected);
   });
 
-  it("localizes only the non-case hubs", () => {
-    expect(isLocalizedHub("/labs")).toBe(true);
+  it("localizes hubs and case pages", () => {
+    expect(isLocalizedHub("/work")).toBe(true);
     expect(isLocalizedHub("/fr/work")).toBe(true);
-    expect(isLocalizedHub("/work/access-restored")).toBe(false);
+    expect(isLocalizedHub("/work/relay-ops")).toBe(true);
+    expect(isLocalizedHub("/labs")).toBe(false);
   });
 });

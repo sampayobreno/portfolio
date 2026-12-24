@@ -1,34 +1,39 @@
-import shell from "./EditorialShell.module.css";
-import styles from "./WorkPage.module.css";
-import { Words } from "@/components/site/Words";
-import { ProjectCard } from "@/components/site/ProjectCard";
-import { getExampleProjects } from "@/lib/exampleProjects";
+import Image from "next/image";
+import Link from "next/link";
+import { getCases } from "@/lib/cases";
 
 export function WorkContent({ lang = "en" }) {
   const fr = lang === "fr";
-  const projects = getExampleProjects(lang);
+  const prefix = fr ? "/fr" : "";
+  const cases = getCases(lang);
+
   return (
-    <article className={shell.shell}>
-      <div className={styles.page}>
-        <header className={styles.intro}>
-          <div className={styles.inner}>
-            <p className={styles.label} data-reveal style={{ "--d": 100 }}>{fr ? "PROJETS CHOISIS" : "SELECTED WORK"} · PRODUCT DESIGN</p>
-            <div className={styles.introGrid} data-lines="x" style={{ "--ld": 100 }}>
-              <h1 data-reveal="words" style={{ "--d": 200 }}><Words lines={fr ? ["Le travail,", "en pratique."] : ["Selected work,", "in practice."]} /></h1>
-              <p data-reveal style={{ "--d": 450 }}>{fr ? "Chaque projet suit le même fil : le problème, ce qui a été observé, les décisions et ce qui a changé." : "Each project follows the same thread: the problem, what was observed, the decisions and what changed."}</p>
+    <article className="atelier">
+      <header className="atelier-hero">
+        <p className="atelier-kicker">{fr ? "Cas sélectionnés" : "Selected work"}</p>
+        <h1>{fr ? "Le logiciel live est la preuve." : "The live software is the proof."}</h1>
+        <p className="atelier-lead">
+          {fr
+            ? "Trois cas honnêtes : un outil opérationnel livré, un design system Figma ↔ code, un teardown PMS avec redesign fonctionnel."
+            : "Three honest cases: a shipped operational tool, a Figma ↔ code design system, and a PMS teardown with a functional redesign."}
+        </p>
+      </header>
+      <div className="case-grid">
+        {cases.map((project, index) => (
+          <Link key={project.slug} href={`${prefix}/work/${project.slug}`} className="case-card">
+            <div className="case-card__media">
+              <Image src={project.image} alt={`${project.title} — ${project.headline}`} width={1152} height={720} priority sizes="(max-width: 960px) 100vw, 1200px" />
             </div>
-            <div className={styles.introFoot} data-lines="x-rev" data-reveal style={{ "--ld": 500, "--d": 600 }}><span>{fr ? `${projects.length} PROJETS D’EXEMPLE` : `${projects.length} EXAMPLE PROJECTS`}</span><span>{fr ? "DIRECTION DE DESIGN" : "DESIGN DIRECTION"}</span></div>
-          </div>
-        </header>
-        <section className={styles.projects} aria-labelledby="projects-title">
-          <div className={styles.inner}>
-            <h2 id="projects-title" className={styles.srOnly}>{fr ? "Projets" : "Projects"}</h2>
-            <div className={styles.grid}>
-              {projects.map((project, i) => <ProjectCard key={project.slug} project={project} index={i} lang={lang} priority={i < 2} />)}
+            <div className="case-card__meta">
+              <span className="case-card__index">{project.index}</span>
+              <div>
+                <h2>{project.title}</h2>
+                <p>{project.headline}</p>
+              </div>
+              <span className="case-card__label">{project.label}</span>
             </div>
-            <p className={styles.note}>{fr ? "Projets d’exemple pour la direction de design — produits, rôles et résultats fictifs. Photos : Unsplash." : "Example projects for design direction — fictional products, roles and outcomes. Photos: Unsplash."}</p>
-          </div>
-        </section>
+          </Link>
+        ))}
       </div>
     </article>
   );

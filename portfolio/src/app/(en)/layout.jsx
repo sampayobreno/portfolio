@@ -1,7 +1,7 @@
 import { SiteDocument } from "@/components/site/SiteDocument";
 
-const title = "Breno Sampaio — Product Designer for complex products";
-const description = "Product Designer turning complex workflows into accessible products, from problem framing and interaction design to systems and working prototypes.";
+const title = "Breno Sampaio — Product Designer & Design Engineer";
+const description = "Product Designer and Design Engineer in Valencia. Live operational tools, AI-ready design systems and surgical B2B SaaS teardowns. Remote EU / Spain / Hybrid Valencia.";
 
 export const metadata = {
   metadataBase: new URL("https://brenosampaio.vercel.app"),
@@ -12,7 +12,7 @@ export const metadata = {
     description,
     url: "https://brenosampaio.vercel.app",
     siteName: "Breno Sampaio",
-    locale: "en_CA",
+    locale: "en_GB",
     type: "website",
     images: [{ url: "https://brenosampaio.vercel.app/opengraph-image", width: 1200, height: 630, alt: title }],
   },

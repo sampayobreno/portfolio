@@ -10,7 +10,7 @@ export const PROJECT_STATUSES = Object.freeze({
 export const portfolioProfileFacts = Object.freeze({
   links: {
     github: "https://github.com/sampayobreno-spec",
-    linkedin: "https://www.linkedin.com/in/brenosampaio",
+    linkedin: "https://www.linkedin.com/in/brenossampaio",
     email: "sampayobreno@gmail.com",
   },
   location: "Valencia, Spain",
@@ -34,7 +34,7 @@ const en = {
   hero: {
     eyebrow: "Product Designer · Systems · Prototypes",
     title: "Complex products, made clear.",
-    lead: "I turn complex workflows into accessible products — from problem framing and interaction design to systems and working prototypes.",
+    lead: "Product Designer and Design Engineer turning complex operational workflows into live tools, AI-ready design systems and accessible products.",
     targets: "Product strategy · Interaction design · Design systems",
     primaryAction: "View selected work",
     secondaryAction: "About my practice",
@@ -108,7 +108,7 @@ const fr = {
   hero: {
     eyebrow: "Designer produit · Systèmes · Prototypes",
     title: "Des produits complexes, rendus clairs.",
-    lead: "Je transforme des processus complexes en produits accessibles — du cadrage du problème et du design d’interaction aux systèmes et prototypes fonctionnels.",
+    lead: "Designer produit et Design engineer transformant des parcours opérationnels complexes en outils live, design systems prêts pour l’IA et produits accessibles.",
     targets: "Stratégie produit · Design d’interaction · Design systems",
     primaryAction: "Voir les projets",
     secondaryAction: "Découvrir ma pratique",
