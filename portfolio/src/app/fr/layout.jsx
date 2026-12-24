@@ -1,7 +1,7 @@
 import { SiteDocument } from "@/components/site/SiteDocument";
 
-const title = "Breno Sampaio — Designer produit & Design engineer";
-const description = "Designer produit et Design engineer à Valence. Outils opérationnels live, design systems prêts pour l’IA et teardowns SaaS B2B. Télétravail UE / Espagne / Hybride Valence.";
+const title = "Breno Sampaio — Designer produit · Produits complexes";
+const description = "Designer produit transformant des processus complexes en produits accessibles, du cadrage et du design d’interaction aux systèmes et prototypes fonctionnels.";
 
 export const metadata = {
   metadataBase: new URL("https://brenosampaio.vercel.app"),

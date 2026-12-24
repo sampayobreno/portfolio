@@ -3,7 +3,6 @@ import "../../app/globals.css";
 import "../../app/signature.css";
 import "../../app/foundation.css";
 import "../../app/motion.css";
-import "../../app/atelier.css";
 
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
@@ -40,7 +39,7 @@ export function SiteDocument({ children, lang }) {
           "@context": "https://schema.org",
           "@type": "Person",
           name: profile.name,
-          jobTitle: "Product Designer & Design Engineer",
+          jobTitle: "Product Designer",
           description: content.hero.lead,
           url: "https://brenosampaio.vercel.app",
           email: `mailto:${content.links.email}`,

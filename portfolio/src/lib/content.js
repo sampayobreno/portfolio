@@ -3,15 +3,15 @@ import { portfolioProfileFacts } from "@/lib/portfolioV2";
 
 export const profile = {
   name: "Breno Sampaio",
-  role: "Product Designer & Design Engineer",
+  role: "Multilingual IT and technical support",
   location: portfolioProfileFacts.location,
   timezone: "Europe/Madrid",
   email: portfolioProfileFacts.links.email,
   languages: [
     { name: "Portuguese", level: "Native" },
-    { name: "French", level: "C1/C2" },
-    { name: "Spanish", level: "Professional" },
-    { name: "English", level: "Professional" },
+    { name: "Spanish", level: "Fluent" },
+    { name: "French", level: "Professional / Fluent" },
+    { name: "English", level: "Professional working" },
   ],
 };
 

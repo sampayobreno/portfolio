@@ -56,7 +56,7 @@ export function Providers({ children, initialLang = "en" }) {
     document.documentElement.setAttribute("data-theme", theme);
 
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = theme === "dark" ? "#0D0E10" : "#F6F6F4";
+    if (meta) meta.content = theme === "dark" ? "#151513" : "#F6F6F4";
   }, [theme]);
 
   useEffect(() => {

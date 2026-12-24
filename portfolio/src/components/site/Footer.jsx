@@ -18,7 +18,7 @@ export function Footer() {
         <div className={styles.top}>
           <div className={styles.identity}>
             <Link href={home} className={styles.name}>Breno Sampaio</Link>
-            <p>{fr ? "Designer produit & Design engineer · Valence, Espagne" : "Product Designer & Design Engineer · Valencia, Spain"}</p>
+            <p>{fr ? "Designer produit · Valence, Espagne" : "Product designer · Valencia, Spain"}</p>
           </div>
           <nav className={styles.column} aria-label={fr ? "Navigation secondaire" : "Secondary navigation"}>
             <span className={styles.label}>{fr ? "Parcourir" : "Explore"}</span>

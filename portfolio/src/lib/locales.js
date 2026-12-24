@@ -1,13 +1,6 @@
-import { CASE_SLUGS } from "@/lib/site";
-
 export const SUPPORTED_LANGS = ["en", "fr"];
 
-const HUBS = new Set([
-  "/",
-  "/work",
-  "/about",
-  ...CASE_SLUGS.map((slug) => `/work/${slug}`),
-]);
+const HUBS = new Set(["/", "/work", "/labs", "/about", "/work/taskroom", "/work/relay-ops", "/work/system-to-code", "/work/pms-checkin"]);
 
 function splitHash(pathname) {
   const [path, hash = ""] = pathname.split("#");
