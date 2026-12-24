@@ -57,6 +57,8 @@ describe("Figma-driven PMS flagship case", () => {
     expect(source).toContain("Inspect in Figma");
     expect(source).toContain("/images/work/pms-check-in/01-before-after.png");
     expect(source).toContain("/images/work/pms-check-in/05-design-system.png");
+    expect(source).toContain("figmaHref: FIGMA_FRAMES.audit");
+    expect(source).toContain("figmaHref: FIGMA_FRAMES.system");
     expect(source).not.toMatch(/PmsDesk|StateMachine|TokenInspector|CodeViewer/);
     expect(existsSync(resolve(process.cwd(), "src/components/cases/pms/PmsDesk.jsx"))).toBe(false);
     expect(existsSync(resolve(process.cwd(), "src/lib/pms/reducer.js"))).toBe(false);

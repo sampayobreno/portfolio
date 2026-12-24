@@ -30,6 +30,10 @@ describe("Figma screen lightbox", () => {
     const dialog = screen.getByRole("dialog");
     expect(dialog).toBeVisible();
     expect(dialog).toHaveTextContent("02 · Single-Surface Live Arrivals Desk");
+    expect(screen.getByRole("link", { name: "Open Figma frame ↗" })).toHaveAttribute(
+      "href",
+      "https://www.figma.com/design/QJAkEvSXxVvoU9nuLs2tfr?node-id=2-2",
+    );
     expect(dialog.querySelector("a")).toHaveAttribute(
       "href",
       "https://www.figma.com/design/QJAkEvSXxVvoU9nuLs2tfr?node-id=2-2",

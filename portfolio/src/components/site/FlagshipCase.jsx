@@ -9,11 +9,11 @@ import { CASE_SECTIONS } from "@/lib/exampleProjects";
 import { FIGMA_FRAMES, FIGMA_SYSTEM_URL } from "@/lib/site";
 
 const SCREENS = {
-  audit: { src: "/images/work/pms-check-in/01-before-after.png", width: 1440, height: 900, figma: FIGMA_FRAMES.audit },
-  desk: { src: "/images/work/pms-check-in/02-arrivals-desk.png", width: 1440, height: 900, figma: FIGMA_FRAMES.desk },
-  collision: { src: "/images/work/pms-check-in/03-collision-recovery.png", width: 1440, height: 900, figma: FIGMA_FRAMES.collision },
-  keyboard: { src: "/images/work/pms-check-in/04-command-palette.png", width: 1440, height: 900, figma: FIGMA_FRAMES.keyboard },
-  system: { src: "/images/work/pms-check-in/05-design-system.png", width: 1440, height: 1040, figma: FIGMA_FRAMES.system },
+  audit: { src: "/images/work/pms-check-in/01-before-after.png", width: 1440, height: 900, figmaHref: FIGMA_FRAMES.audit },
+  desk: { src: "/images/work/pms-check-in/02-arrivals-desk.png", width: 1440, height: 900, figmaHref: FIGMA_FRAMES.desk },
+  collision: { src: "/images/work/pms-check-in/03-collision-recovery.png", width: 1440, height: 900, figmaHref: FIGMA_FRAMES.collision },
+  keyboard: { src: "/images/work/pms-check-in/04-command-palette.png", width: 1440, height: 900, figmaHref: FIGMA_FRAMES.keyboard },
+  system: { src: "/images/work/pms-check-in/05-design-system.png", width: 1440, height: 1040, figmaHref: FIGMA_FRAMES.system },
 };
 
 export function FlagshipCase({ project, lang = "en" }) {

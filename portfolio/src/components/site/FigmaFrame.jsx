@@ -52,7 +52,7 @@ export function FigmaFrame({
         aria-haspopup="dialog"
         aria-label={fr ? `Agrandir : ${caption}` : `Enlarge: ${caption}`}
       >
-        <Image src={src} alt={alt} width={width} height={height} priority={priority} sizes={sizes} className={styles.frameImage} />
+        <Image src={src} alt={alt} width={width} height={height} priority={priority} sizes={sizes} unoptimized className={styles.frameImage} />
       </button>
       <figcaption className={styles.frameCaption}>
         <span>{caption}</span>
@@ -74,7 +74,7 @@ export function FigmaFrame({
                 <button ref={closeRef} type="button" onClick={() => setOpen(false)}>{fr ? "Fermer" : "Close"}</button>
               </div>
             </div>
-            <Image src={src} alt={alt} width={width} height={height} sizes="100vw" className={styles.lightboxImage} />
+            <Image src={src} alt={alt} width={width} height={height} sizes="100vw" unoptimized className={styles.lightboxImage} />
           </div>
         </div>,
         document.body,

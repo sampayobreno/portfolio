@@ -55,7 +55,7 @@ export function ProjectCover({ project, priority = false, sizes = "(max-width: 7
   if (project.cover?.editorial) {
     return (
       <div className={`${styles.cover} ${styles.editorial}`} data-cover="editorial">
-        <Image src={project.cover.src} alt="" width={project.cover.width || 1440} height={project.cover.height || 900} priority={priority} sizes={sizes} className={styles.editorialPhoto} />
+        <Image src={project.cover.src} alt="" width={project.cover.width || 1440} height={project.cover.height || 900} priority={priority} sizes={sizes} unoptimized className={styles.editorialPhoto} />
       </div>
     );
   }

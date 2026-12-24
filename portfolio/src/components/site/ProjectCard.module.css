@@ -16,7 +16,7 @@
 
 .large .title { font-size: var(--fs-h2); line-height: var(--display-leading); letter-spacing: var(--display-tracking); }
 .large .media > div:first-child { aspect-ratio: 21 / 10; }
-.large .media > [data-cover="editorial"] { aspect-ratio: 16 / 10; }
+.large .media > div[data-cover="editorial"]:first-child { aspect-ratio: 16 / 10; }
 /* Smaller cards: meta stacks under the text so the headline keeps a comfortable measure. */
 .card:not(.large) .meta { grid-template-columns: 2.5rem minmax(0, 1fr); }
 .card:not(.large) .side { grid-column: 2; display: flex; justify-content: space-between; align-items: center; padding-top: 0; text-align: left; }
