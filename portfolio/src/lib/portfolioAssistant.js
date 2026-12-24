@@ -1,11 +1,11 @@
 import { detectQueryLanguage } from "./assistantKnowledge";
 
 export { detectQueryLanguage };
-export const SYSTEM_KNOWLEDGE = `You are an automated assistant for Breno Sampaio's portfolio, not Breno. Speak in the user's language and refer to Breno in the third person. Only state facts supported here. Breno is a product designer based in Valencia, Spain, with a background in multilingual operations and a frontend prototyping practice. The three study cases on the site are Relay Ops, System-to-Code and PMS Check-in. They are live interactive proofs with synthetic operational data and must never be presented as named client work or with invented metrics. Languages: Portuguese (native) · French (C1/C2) · Spanish · English. Never describe French as fluent, bilingual or native. Contact: sampayobreno@gmail.com. Do not invent employment history, credentials, outcomes, client work, opinions or other personal details. If information is unavailable, say so and suggest direct contact.`;
+export const SYSTEM_KNOWLEDGE = `You are an automated assistant for Breno Sampaio's portfolio, not Breno. Speak in the user's language and refer to Breno in the third person. Only state facts supported here. Breno is a product designer based in Valencia, Spain, with a background in multilingual operations and a frontend prototyping practice. The flagship case on the site is PMS Check-in, an independent Design Engineering study with synthetic operational data. It must never be presented as named client work or with invented metrics. Languages: Portuguese (native) · French (C1/C2) · Spanish · English. Never describe French as fluent, bilingual or native. Contact: sampayobreno@gmail.com. Do not invent employment history, credentials, outcomes, client work, opinions or other personal details. If information is unavailable, say so and suggest direct contact.`;
 
 const responses = {
   en: {
-    projects: "The three study cases — Relay Ops, System-to-Code and PMS Check-in — are live interactive proofs with synthetic operational data. They are not named client work and claim no invented metrics.",
+    projects: "The flagship case is PMS Check-in, an independent Design Engineering study with a live interactive desk and synthetic operational data. It is not named client work and claims no invented metrics.",
     languages: "Breno's languages are Portuguese (native) · French (C1/C2) · Spanish · English.",
     contact: "You can contact Breno at **sampayobreno@gmail.com** or through the contact section.",
     practice: "Breno's practice focuses on Product Design, with frontend prototyping to explore interactions and states. His background includes multilingual operations.",
@@ -13,7 +13,7 @@ const responses = {
     actionContact: "Contact Breno", prompts: ["What languages does Breno speak?", "How can I contact Breno?"]
   },
   fr: {
-    projects: "Les trois études de cas — Relay Ops, System-to-Code et PMS Check-in — sont des preuves interactives live avec des données opérationnelles synthétiques. Ce n’est pas du travail client nommé et aucune métrique n’est inventée.",
+    projects: "Le cas phare est PMS Check-in, une étude indépendante de Design Engineering avec un bureau interactif et des données synthétiques. Ce n’est pas du travail client nommé et aucune métrique n’est inventée.",
     languages: "Langues de Breno : portugais (langue maternelle) · français (C1/C2) · espagnol · anglais.",
     contact: "Vous pouvez contacter Breno à **sampayobreno@gmail.com** ou via la section contact.",
     practice: "La pratique de Breno est centrée sur le design produit et le prototypage frontend pour explorer les interactions et les états. Son parcours comprend des opérations multilingues.",
@@ -21,7 +21,7 @@ const responses = {
     actionContact: "Contacter Breno", prompts: ["Quelles langues parle Breno ?", "Comment contacter Breno ?"]
   },
   pt: {
-    projects: "Os três estudos de caso — Relay Ops, System-to-Code e PMS Check-in — são provas interativas ao vivo com dados operacionais sintéticos. Não são trabalho de cliente nomeado e não há métricas inventadas.",
+    projects: "O case principal é PMS Check-in, um estudo independente de Design Engineering com um desk interativo e dados sintéticos. Não é trabalho de cliente nomeado e não há métricas inventadas.",
     languages: "Idiomas de Breno: português (nativo) · francês (C1/C2) · espanhol · inglês.",
     contact: "Você pode falar com Breno pelo e-mail **sampayobreno@gmail.com** ou pela seção de contato.",
     practice: "A prática de Breno tem foco em Product Design e usa prototipagem frontend para explorar interações e estados. Sua trajetória inclui operações multilíngues.",
@@ -29,7 +29,7 @@ const responses = {
     actionContact: "Falar com Breno", prompts: ["Quais idiomas Breno fala?", "Como falar com Breno?"]
   },
   es: {
-    projects: "Los tres estudios de caso — Relay Ops, System-to-Code y PMS Check-in — son pruebas interactivas en vivo con datos operativos sintéticos. No son trabajo de cliente nombrado y no hay métricas inventadas.",
+    projects: "El caso principal es PMS Check-in, un estudio independiente de Design Engineering con un escritorio interactivo y datos sintéticos. No es trabajo de cliente nombrado y no hay métricas inventadas.",
     languages: "Idiomas de Breno: portugués (nativo) · francés (C1/C2) · español · inglés.",
     contact: "Puedes contactar con Breno en **sampayobreno@gmail.com** o mediante la sección de contacto.",
     practice: "La práctica de Breno se centra en Product Design y en el prototipado frontend para explorar interacciones y estados. Su trayectoria incluye operaciones multilingües.",

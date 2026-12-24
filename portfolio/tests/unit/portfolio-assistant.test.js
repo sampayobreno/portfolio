@@ -4,14 +4,14 @@ import { getAssistantKnowledgeResult, SYSTEM_KNOWLEDGE } from "@/lib/portfolioAs
 describe("current portfolio assistant", () => {
   it("identifies the assistant and keeps unvalidated claims out of its instructions", () => {
     expect(SYSTEM_KNOWLEDGE).toContain("automated assistant");
-    expect(SYSTEM_KNOWLEDGE).toContain("Relay Ops");
+    expect(SYSTEM_KNOWLEDGE).toContain("PMS Check-in");
     expect(SYSTEM_KNOWLEDGE).toContain("French (C1/C2)");
     expect(SYSTEM_KNOWLEDGE).not.toMatch(/example projects/i);
   });
   it("presents the live study cases honestly in every language", () => {
     for (const [query, lang] of [["Tell me about your projects", "en"], ["Parle-moi de tes projets", "fr"], ["Me conta dos projetos", "pt"], ["Háblame de tus proyectos", "es"]]) {
       const reply = getAssistantKnowledgeResult(query, lang).reply;
-      expect(reply).toMatch(/Relay Ops|System-to-Code|PMS Check-in/);
+      expect(reply).toMatch(/PMS Check-in/);
       expect(reply).not.toMatch(/Harbor|Waypoint|Atlas|Tessera|example project/i);
     }
   });

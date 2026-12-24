@@ -17,7 +17,7 @@ export function WorkContent({ lang = "en" }) {
               <h1 data-reveal="words" style={{ "--d": 200 }}><Words lines={fr ? ["Le travail,", "en pratique."] : ["Selected work,", "in practice."]} /></h1>
               <p data-reveal style={{ "--d": 450 }}>{fr ? "Chaque projet suit le même fil : le problème, ce qui a été observé, les décisions et ce qui a changé." : "Each project follows the same thread: the problem, what was observed, the decisions and what changed."}</p>
             </div>
-            <div className={styles.introFoot} data-lines="x-rev" data-reveal style={{ "--ld": 500, "--d": 600 }}><span>{fr ? `${projects.length} ÉTUDES DE CAS` : `${projects.length} STUDY CASES`}</span><span>{fr ? "PREUVES INTERACTIVES" : "INTERACTIVE PROOF"}</span></div>
+            <div className={styles.introFoot} data-lines="x-rev" data-reveal style={{ "--ld": 500, "--d": 600 }}><span>{fr ? "1 CAS PHARE" : "1 FLAGSHIP CASE"}</span><span>{fr ? "PREUVE INTERACTIVE" : "INTERACTIVE PROOF"}</span></div>
           </div>
         </header>
         <section className={styles.projects} aria-labelledby="projects-title">
@@ -26,7 +26,7 @@ export function WorkContent({ lang = "en" }) {
             <div className={styles.grid}>
               {projects.map((project, i) => <ProjectCard key={project.slug} project={project} index={i} lang={lang} priority={i < 2} />)}
             </div>
-            <p className={styles.note}>{fr ? "Études de cas avec preuves interactives. Données opérationnelles synthétiques — aucun employeur, client ou métrique inventé." : "Study cases with interactive proof. Synthetic operational data — no invented employers, clients or metrics."}</p>
+            <p className={styles.note}>{fr ? "Cas indépendant de Design Engineering. Données opérationnelles synthétiques — aucun employeur, client ou métrique inventé." : "Independent Design Engineering case. Synthetic operational data — no invented employers, clients or metrics."}</p>
           </div>
         </section>
       </div>

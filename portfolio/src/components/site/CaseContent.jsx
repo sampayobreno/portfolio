@@ -7,10 +7,6 @@ import { ProjectCover } from "./ProjectCover";
 import { RollText } from "./RollText";
 import { Words } from "./Words";
 import { CASE_SECTIONS, getExampleProjects } from "@/lib/exampleProjects";
-import { PmsComparator } from "@/components/cases/PmsComparator";
-import { RelayOpsConsole } from "@/components/cases/RelayOpsConsole";
-import { SystemPlayground } from "@/components/cases/SystemPlayground";
-import toolStyles from "@/components/cases/CaseTools.module.css";
 
 // Case study template (Notion skeleton: snapshot → problem → evidence → options → decisions →
 // solution → outcomes → reflection). Rendered with example projects for design direction.
@@ -47,14 +43,6 @@ export function CaseContent({ project, lang = "en" }) {
             <figcaption>{fr ? "Couverture éditoriale" : "Editorial cover"}</figcaption>
           </div>
         </figure>
-
-        <div className={styles.inner}>
-          <div className={toolStyles.tools}>
-            {project.slug === "relay-ops" && <RelayOpsConsole lang={lang} />}
-            {project.slug === "system-to-code" && <SystemPlayground lang={lang} />}
-            {project.slug === "pms-checkin" && <PmsComparator lang={lang} />}
-          </div>
-        </div>
 
         <div className={`${styles.inner} ${styles.body}`}>
           <CaseGuide sections={sections} label={fr ? "Sections du cas" : "Case sections"} />

@@ -75,7 +75,7 @@ export function HomeContent({ lang = "en" }) {
           <div className={work.grid}>
             {featured.map((project, i) => <ProjectCard key={project.slug} project={project} index={i} lang={lang} size={i === 0 ? "large" : "default"} />)}
           </div>
-          <p className={work.note}>{lang === "fr" ? "Études de cas avec preuves interactives. Données opérationnelles synthétiques — aucun employeur, client ou métrique inventé." : "Study cases with interactive proof. Synthetic operational data — no invented employers, clients or metrics."}</p>
+          <p className={work.note}>{lang === "fr" ? "Cas indépendant de Design Engineering. Données opérationnelles synthétiques — aucun employeur, client ou métrique inventé." : "Independent Design Engineering case. Synthetic operational data — no invented employers, clients or metrics."}</p>
         </div>
       </section>}
 

@@ -70,7 +70,7 @@ YOUR DESIGN PHILOSOPHY & THEORETICAL FOUNDATION:
    - Design Tokens as living contracts: Connecting design variables (colors, typography, spacing, elevation) to production CSS variables, enabling theme switching with zero layout shift.
 
 YOUR KEY PROJECTS:
-- SELECTED WORK (/work): Three study cases — Relay Ops, System-to-Code and PMS Check-in. They are live interactive proofs with synthetic operational data. Never present them as named client work or invent metrics.
+- SELECTED WORK (/work): One flagship case — PMS Check-in. It is an independent Design Engineering study with synthetic operational data. Never present it as named client work or invent metrics.
 - ABOUT PAGE (/about): Transition from frontline operations to product design and prototyping.
 - CONTACT (#contact): Direct contact via email (sampayobreno@gmail.com) and LinkedIn. Open to Product Design & Prototyping roles across Europe and remote teams.
 `;
@@ -498,10 +498,10 @@ const INTENTS = [
   {
     id: "work",
     keywords: ["relay", "triage", "triageai", "project", "projects", "case study", "case", "work", "portfolio", "harbor", "waypoint", "atlas", "tessera", "projeto", "projetos", "projet", "projets", "proyecto", "proyectos"],
-    en: "The three study cases on the site are live interactive proofs: **Relay Ops**, **System-to-Code** and **PMS Check-in**. They use synthetic operational data. I do not invent employers, clients or metrics — the working software is the evidence.",
-    fr: "Les trois études de cas du site sont des preuves interactives live : **Relay Ops**, **System-to-Code** et **PMS Check-in**. Les données opérationnelles sont synthétiques. Je n’invente ni employeur, ni client, ni métrique — le logiciel fonctionnel est la preuve.",
-    pt: "Os três estudos de caso do site são provas interativas ao vivo: **Relay Ops**, **System-to-Code** e **PMS Check-in**. Os dados operacionais são sintéticos. Não invento empregadores, clientes nem métricas.",
-    es: "Los tres estudios de caso del sitio son pruebas interactivas en vivo: **Relay Ops**, **System-to-Code** y **PMS Check-in**. Los datos operativos son sintéticos. No invento empleadores, clientes ni métricas.",
+    en: "The flagship case is **PMS Check-in**, an independent Design Engineering study with a live interactive desk and synthetic operational data. I do not invent employers, clients or metrics.",
+    fr: "Le cas phare est **PMS Check-in**, une étude indépendante de Design Engineering avec un bureau interactif et des données opérationnelles synthétiques. Je n’invente ni employeur, ni client, ni métrique.",
+    pt: "O case principal é **PMS Check-in**, um estudo independente de Design Engineering com um desk interativo e dados operacionais sintéticos. Não invento empregadores, clientes nem métricas.",
+    es: "El caso principal es **PMS Check-in**, un estudio independiente de Design Engineering con un escritorio interactivo y datos operativos sintéticos. No invento empleadores, clientes ni métricas.",
     actions: {
       en: [{ label: "See the study cases", href: "/work", type: "navigate" }, { label: "Get in touch", href: "/#contact", type: "navigate" }],
       fr: [{ label: "Voir les études de cas", href: "/fr/work", type: "navigate" }, { label: "Me contacter", href: "/fr#contact", type: "navigate" }],

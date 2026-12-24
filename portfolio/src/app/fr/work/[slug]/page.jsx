@@ -1,8 +1,7 @@
 import { notFound } from "next/navigation";
-import { CaseContent } from "@/components/site/CaseContent";
+import { FlagshipCase } from "@/components/site/FlagshipCase";
 import { EXAMPLE_SLUGS, getExampleProject } from "@/lib/exampleProjects";
 
-// Example case studies (design direction only). Unknown slugs 404.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -20,9 +19,9 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default async function ExampleCasePage({ params }) {
+export default async function FrenchCasePage({ params }) {
   const { slug } = await params;
   const project = getExampleProject(slug, "fr");
   if (!project) notFound();
-  return <CaseContent project={project} lang="fr" />;
+  return <FlagshipCase project={project} lang="fr" />;
 }
