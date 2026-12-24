@@ -30,7 +30,7 @@ export function AboutContent({ lang = "en" }) {
     [a.metaBaseLabel, a.metaBaseValue],
     [a.metaRoleLabel, a.metaRoleValue],
     [fr ? "Pratique" : "Practice", fr ? "Prototypage frontend" : "Frontend prototyping"],
-    [a.metaLangsLabel, fr ? "Portugais (natif) · Français C1 · Espagnol B2 · Anglais B2 · Italien B1" : "Portuguese (native) · French C1 · Spanish B2 · English B2 · Italian B1"],
+    [a.metaLangsLabel, fr ? "Portugais (langue maternelle) · Français (C1/C2) · Espagnol · Anglais" : "Portuguese (native) · French (C1/C2) · Spanish · English"],
   ];
   const guide = fr
     ? [["about-overview", "Profil"], ["perspective", "Perspective"], ["timeline", "Parcours"], ["practice", "Pratique"], ["about-closing", "Contact"]]

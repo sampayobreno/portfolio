@@ -12,7 +12,7 @@ export const metadata = {
     description,
     url: "https://brenosampaio.vercel.app/fr",
     siteName: "Breno Sampaio",
-    locale: "fr_CA",
+    locale: "fr_FR",
     type: "website",
     images: [{ url: "https://brenosampaio.vercel.app/opengraph-image", width: 1200, height: 630, alt: title }],
   },

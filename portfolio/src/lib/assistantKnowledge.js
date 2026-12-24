@@ -10,7 +10,7 @@ Your tone is confident, thoughtful, articulate, pragmatic, and conversational—
 
 CRITICAL LANGUAGE RULE:
 - ALWAYS respond in the EXACT language the user speaks.
-- If the user speaks French, respond in fluent, native French.
+- If the user speaks French, respond in French.
 - If the user speaks Portuguese, respond in sharp Brazilian Portuguese.
 - If the user speaks Spanish, respond in natural, professional Spanish.
 - If the user speaks English, respond in concise, clear English.
@@ -27,7 +27,7 @@ WHO YOU ARE:
 - Product Designer & Frontend Prototyper based in Valencia, Spain (GMT+2).
 - You make complex systems easier to navigate by uniting product design with working React prototypes.
 - 8 years of frontline multilingual operations across France and Spain (Moontels, Travelodge, Accor Group in Rennes) before going all-in on Product Design and Prototyping.
-- Multilingual: Portuguese (Native), Spanish (Fluent), French (Fluent/Professional), English (Professional working).
+- Multilingual: Portuguese (native) · French (C1/C2) · Spanish · English. Never describe French as fluent, bilingual or native.
 
 YOUR DESIGN PHILOSOPHY & THEORETICAL FOUNDATION:
 1. STEVE JOBS & APPLE HIG (HUMAN INTERFACE GUIDELINES):
@@ -70,7 +70,7 @@ YOUR DESIGN PHILOSOPHY & THEORETICAL FOUNDATION:
    - Design Tokens as living contracts: Connecting design variables (colors, typography, spacing, elevation) to production CSS variables, enabling theme switching with zero layout shift.
 
 YOUR KEY PROJECTS:
-- SELECTED WORK (/work): The four projects currently shown (Harbor, Waypoint, Atlas, Tessera) are EXAMPLE projects created to set the portfolio's design direction. Products, roles and outcomes are fictional. Always say so plainly; never present them as client work. Real case studies will replace them.
+- SELECTED WORK (/work): One flagship case — PMS Check-in. It is an independent Design Engineering study with synthetic operational data. Never present it as named client work or invent metrics.
 - ABOUT PAGE (/about): Transition from frontline operations to product design and prototyping.
 - CONTACT (#contact): Direct contact via email (sampayobreno@gmail.com) and LinkedIn. Open to Product Design & Prototyping roles across Europe and remote teams.
 `;
@@ -498,15 +498,15 @@ const INTENTS = [
   {
     id: "work",
     keywords: ["relay", "triage", "triageai", "project", "projects", "case study", "case", "work", "portfolio", "harbor", "waypoint", "atlas", "tessera", "projeto", "projetos", "projet", "projets", "proyecto", "proyectos"],
-    en: "Straight answer: the four projects on the site right now — **Harbor, Waypoint, Atlas and Tessera** — are **example projects** I put together to set the design direction of this portfolio. The products, roles and outcomes are fictional, and every page says so. They show how I structure a case: the problem, what was observed, the options, the decisions and what changed. Real case studies will replace them; in the meantime I'm happy to walk you through my actual work in a conversation.",
-    fr: "Pour être transparent : les quatre projets actuellement sur le site — **Harbor, Waypoint, Atlas et Tessera** — sont des **projets d’exemple** que j’ai créés pour définir la direction de design de ce portfolio. Produits, rôles et résultats sont fictifs, et chaque page l’indique. Ils montrent comment je structure un cas : le problème, les observations, les options, les décisions et ce qui a changé. De vrais cas les remplaceront ; d’ici là, je présente volontiers mon travail réel lors d’un échange.",
-    pt: "Sendo direto: os quatro projetos que estão no site agora — **Harbor, Waypoint, Atlas e Tessera** — são **projetos de exemplo** que eu montei para definir a direção de design deste portfólio. Produtos, papéis e resultados são fictícios, e cada página deixa isso claro. Eles mostram como eu estruturo um case: o problema, o que foi observado, as opções, as decisões e o que mudou. Cases reais vão substituí-los; enquanto isso, apresento meu trabalho real numa conversa.",
-    es: "Siendo directo: los cuatro proyectos que hay ahora en el sitio — **Harbor, Waypoint, Atlas y Tessera** — son **proyectos de ejemplo** que preparé para definir la dirección de diseño de este portfolio. Productos, roles y resultados son ficticios, y cada página lo indica. Muestran cómo estructuro un caso: el problema, lo observado, las opciones, las decisiones y lo que cambió. Casos reales los sustituirán; mientras tanto, presento mi trabajo real en una conversación.",
+    en: "The flagship case is **PMS Check-in**, an independent Design Engineering study with Figma front-desk screens and synthetic operational data. I do not invent employers, clients or metrics.",
+    fr: "Le cas phare est **PMS Check-in**, une étude indépendante de Design Engineering avec des écrans Figma de réception et des données opérationnelles synthétiques. Je n’invente ni employeur, ni client, ni métrique.",
+    pt: "O case principal é **PMS Check-in**, um estudo independente de Design Engineering com telas Figma de recepção e dados operacionais sintéticos. Não invento empregadores, clientes nem métricas.",
+    es: "El caso principal es **PMS Check-in**, un estudio independiente de Design Engineering con pantallas Figma de recepción y datos operativos sintéticos. No invento empleadores, clientes ni métricas.",
     actions: {
-      en: [{ label: "See the example projects", href: "/work", type: "navigate" }, { label: "Get in touch", href: "/#contact", type: "navigate" }],
-      fr: [{ label: "Voir les projets d’exemple", href: "/fr/work", type: "navigate" }, { label: "Me contacter", href: "/fr#contact", type: "navigate" }],
-      pt: [{ label: "Ver os projetos de exemplo", href: "/work", type: "navigate" }, { label: "Entrar em contato", href: "/#contact", type: "navigate" }],
-      es: [{ label: "Ver los proyectos de ejemplo", href: "/work", type: "navigate" }, { label: "Contactar", href: "/#contact", type: "navigate" }]
+      en: [{ label: "See the study cases", href: "/work", type: "navigate" }, { label: "Get in touch", href: "/#contact", type: "navigate" }],
+      fr: [{ label: "Voir les études de cas", href: "/fr/work", type: "navigate" }, { label: "Me contacter", href: "/fr#contact", type: "navigate" }],
+      pt: [{ label: "Ver os estudos de caso", href: "/work", type: "navigate" }, { label: "Entrar em contato", href: "/#contact", type: "navigate" }],
+      es: [{ label: "Ver los estudios de caso", href: "/work", type: "navigate" }, { label: "Contactar", href: "/#contact", type: "navigate" }]
     },
     followUps: {
       en: ["How do you work?", "What is your background?", "How can I contact Breno?"],
@@ -590,10 +590,10 @@ const INTENTS = [
       "what languages", "quais linguas", "quais línguas", "quais idiomas", "que idiomas", "que línguas",
       "fala ingles", "fala francês", "fala frances", "hablas inglés", "hablas ingles", "parlez français"
     ],
-    en: "I work across **4 languages** fluently:\n\n• **Portuguese**: Native\n• **Spanish**: Fluent\n• **French**: Fluent / Professional\n• **English**: Professional working\n\nThis comes from years of frontline international operations, which helps me design software that naturally accommodates localization and diverse operational cultures.",
-    fr: "Je travaille couramment en **4 langues** :\n\n• **Portugais** : Langue maternelle\n• **Espagnol** : Courant\n• **Français** : Courant / Professionnel\n• **Anglais** : Professionnel de travail\n\nCe bagage multilingue est issu d'années sur le terrain et me permet de concevoir des interfaces prêtes pour l'internationalisation.",
-    pt: "Falo **4 idiomas** fluentemente no dia a dia profissional:\n\n• **Português**: Nativo\n• **Espanhol**: Fluente\n• **Francês**: Fluente / Profissional\n• **Inglês**: Profissional de trabalho\n\nIsso não é só falar línguas: são anos operando com clientes e times de vários países, o que me faz projetar produtos já preparados para localização e contextos culturais diversos.",
-    es: "Trabajo fluidamente en **4 idiomas** en el día a día profesional:\n\n• **Portugués**: Nativo\n• **Español**: Fluido\n• **Francés**: Fluido / Profesional\n• **Inglés**: Profesional de trabajo\n\nEste bagaje proviene de años en operaciones internacionales de primera línea, lo que me ayuda a diseñar productos que contemplan de forma natural la localización y diversos contextos culturales.",
+    en: "I work in **4 languages**: Portuguese (native) · French (C1/C2) · Spanish · English.",
+    fr: "Je travaille en **4 langues** : portugais (langue maternelle) · français (C1/C2) · espagnol · anglais.",
+    pt: "Trabalho em **4 idiomas**: português (nativo) · francês (C1/C2) · espanhol · inglês.",
+    es: "Trabajo en **4 idiomas**: portugués (nativo) · francés (C1/C2) · español · inglés.",
     actions: {
       en: [{ label: "Way of Working", href: "#approach", type: "anchor" }],
       fr: [{ label: "Ma démarche", href: "#approach", type: "anchor" }],
@@ -613,30 +613,30 @@ const INTENTS = [
       "contact", "contacter", "hire", "email", "courriel", "linkedin", "github", "talk",
       "contato", "contratar", "falar", "message", "recruteur", "recruiter", "hablar", "contacto"
     ],
-    en: "Want to connect directly? No red tape or intermediaries:\n\n• **Email**: sampayobreno@gmail.com\n• **LinkedIn**: linkedin.com/in/brenosampaio\n• **GitHub**: github.com/sampayobreno-spec\n\nI'm based in **Valencia, Spain** and actively open to Product Design and Prototyping roles across Europe or with remote teams.",
-    fr: "Envie d'échanger directement ? Pas de bureaucratie ni d'intermédiaire :\n\n• **Courriel** : sampayobreno@gmail.com\n• **LinkedIn** : linkedin.com/in/brenosampaio\n• **GitHub** : github.com/sampayobreno-spec\n\nJe suis basé à **Valence en Espagne** et ouvert à des opportunités en Product Design et Prototypage en Europe ou en télétravail.",
-    pt: "Bora conversar direto? Não tem burocracia nem intermediário:\n\n• **E-mail**: sampayobreno@gmail.com\n• **LinkedIn**: linkedin.com/in/brenosampaio\n• **GitHub**: github.com/sampayobreno-spec\n\nTô baseado em **Valência, Espanha** e aberto a oportunidades em Product Design e Prototipagem na Europa ou em times remotos.",
-    es: "¿Quieres hablar directamente? Sin burocracia ni intermediarios:\n\n• **Email**: sampayobreno@gmail.com\n• **LinkedIn**: linkedin.com/in/brenosampaio\n• **GitHub**: github.com/sampayobreno-spec\n\nEstoy en **Valencia, España** y abierto a oportunidades en Product Design y Prototipado en Europa o con equipos remotos.",
+    en: "Want to connect directly? No red tape or intermediaries:\n\n• **Email**: sampayobreno@gmail.com\n• **LinkedIn**: linkedin.com/in/brenossampaio\n• **GitHub**: github.com/sampayobreno-spec\n\nI'm based in **Valencia, Spain** and actively open to Product Design and Prototyping roles across Europe or with remote teams.",
+    fr: "Envie d'échanger directement ? Pas de bureaucratie ni d'intermédiaire :\n\n• **Courriel** : sampayobreno@gmail.com\n• **LinkedIn** : linkedin.com/in/brenossampaio\n• **GitHub** : github.com/sampayobreno-spec\n\nJe suis basé à **Valence en Espagne** et ouvert à des opportunités en Product Design et Prototypage en Europe ou en télétravail.",
+    pt: "Bora conversar direto? Não tem burocracia nem intermediário:\n\n• **E-mail**: sampayobreno@gmail.com\n• **LinkedIn**: linkedin.com/in/brenossampaio\n• **GitHub**: github.com/sampayobreno-spec\n\nTô baseado em **Valência, Espanha** e aberto a oportunidades em Product Design e Prototipagem na Europa ou em times remotos.",
+    es: "¿Quieres hablar directamente? Sin burocracia ni intermediarios:\n\n• **Email**: sampayobreno@gmail.com\n• **LinkedIn**: linkedin.com/in/brenossampaio\n• **GitHub**: github.com/sampayobreno-spec\n\nEstoy en **Valencia, España** y abierto a oportunidades en Product Design y Prototipado en Europa o con equipos remotos.",
     actions: {
       en: [
         { label: "Go to Contact Form", href: "#contact", type: "anchor" },
         { label: "Send Email directly", href: "mailto:sampayobreno@gmail.com", type: "external" },
-        { label: "View LinkedIn", href: "https://www.linkedin.com/in/brenosampaio", type: "external" }
+        { label: "View LinkedIn", href: "https://www.linkedin.com/in/brenossampaio", type: "external" }
       ],
       fr: [
         { label: "Formulaire de contact", href: "#contact", type: "anchor" },
         { label: "M'envoyer un e-mail", href: "mailto:sampayobreno@gmail.com", type: "external" },
-        { label: "Mon profil LinkedIn", href: "https://www.linkedin.com/in/brenosampaio", type: "external" }
+        { label: "Mon profil LinkedIn", href: "https://www.linkedin.com/in/brenossampaio", type: "external" }
       ],
       pt: [
         { label: "Ir para formulário de contato", href: "#contact", type: "anchor" },
         { label: "Enviar e-mail direto", href: "mailto:sampayobreno@gmail.com", type: "external" },
-        { label: "Ver meu LinkedIn", href: "https://www.linkedin.com/in/brenosampaio", type: "external" }
+        { label: "Ver meu LinkedIn", href: "https://www.linkedin.com/in/brenossampaio", type: "external" }
       ],
       es: [
         { label: "Ir al formulario de contacto", href: "#contact", type: "anchor" },
         { label: "Enviar email directo", href: "mailto:sampayobreno@gmail.com", type: "external" },
-        { label: "Ver mi LinkedIn", href: "https://www.linkedin.com/in/brenosampaio", type: "external" }
+        { label: "Ver mi LinkedIn", href: "https://www.linkedin.com/in/brenossampaio", type: "external" }
       ]
     },
     followUps: {

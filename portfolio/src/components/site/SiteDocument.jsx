@@ -19,7 +19,7 @@ import { fontVariables } from "@/lib/fonts";
 import { getPortfolioV2 } from "@/lib/portfolioV2";
 
 export function SiteDocument({ children, lang }) {
-  const htmlLang = lang === "fr" ? "fr-CA" : "en-CA";
+  const htmlLang = lang === "fr" ? "fr" : "en";
   const content = getPortfolioV2(lang);
 
   return (

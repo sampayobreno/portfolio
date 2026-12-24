@@ -10,7 +10,7 @@ export const PROJECT_STATUSES = Object.freeze({
 export const portfolioProfileFacts = Object.freeze({
   links: {
     github: "https://github.com/sampayobreno-spec",
-    linkedin: "https://www.linkedin.com/in/brenosampaio",
+    linkedin: "https://www.linkedin.com/in/brenossampaio",
     email: "sampayobreno@gmail.com",
   },
   location: "Valencia, Spain",

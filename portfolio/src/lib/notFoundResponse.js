@@ -1,6 +1,6 @@
 const copy = {
   en: {
-    lang: "en-CA",
+    lang: "en",
     title: "Page not found — Breno Sampaio",
     eyebrow: "404 · Page not found",
     heading: "This route does not exist.",
@@ -11,7 +11,7 @@ const copy = {
     workHref: "/work",
   },
   fr: {
-    lang: "fr-CA",
+    lang: "fr",
     title: "Page introuvable — Breno Sampaio",
     eyebrow: "404 · Page introuvable",
     heading: "Cette page n’existe pas.",

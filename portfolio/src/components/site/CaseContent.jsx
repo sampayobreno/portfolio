@@ -24,7 +24,7 @@ export function CaseContent({ project, lang = "en" }) {
           <div className={styles.inner}>
             <p className={styles.label} data-reveal style={{ "--d": 100 }}>
               <Link href={`${prefix}/work`} className={styles.back}><span aria-hidden="true">←</span> {fr ? "Projets" : "Work"}</Link>
-              <span className={styles.badge}>{fr ? "Projet d’exemple" : "Example project"}</span>
+              <span className={styles.badge}>{project.badge || (fr ? "Étude de cas" : "Study case")}</span>
               <span>{project.sector}</span>
             </p>
             <div className={styles.introGrid} data-lines="x" style={{ "--ld": 100 }}>
@@ -40,7 +40,7 @@ export function CaseContent({ project, lang = "en" }) {
         <figure className={styles.cover}>
           <div className={styles.inner}>
             <div data-reveal="mask" style={{ "--d": 200 }}><ProjectCover project={project} priority sizes="(max-width: 760px) 100vw, 1400px" /></div>
-            <figcaption>{fr ? "Image d’ambiance" : "Mood image"} · {project.cover.credit}</figcaption>
+            <figcaption>{fr ? "Couverture éditoriale" : "Editorial cover"}</figcaption>
           </div>
         </figure>
 
@@ -76,7 +76,7 @@ export function CaseContent({ project, lang = "en" }) {
               <h2 id="next-title" data-reveal="words"><Words lines={[fr ? "Projet suivant" : "Next project"]} /></h2>
               <Link href={`${prefix}/work`} className={styles.all}><RollText>{fr ? "Tous les projets" : "All work"}</RollText><span aria-hidden="true">↗</span></Link>
             </div>
-            <ProjectCard project={next} index={all.indexOf(next)} lang={lang} size="large" />
+            <ProjectCard project={next} index={all.indexOf(next)} lang={lang} size="large" priority />
           </div>
         </section>
       </div>

@@ -1,6 +1,6 @@
 export const SUPPORTED_LANGS = ["en", "fr"];
 
-const HUBS = new Set(["/", "/work", "/labs", "/about", "/work/taskroom"]);
+const HUBS = new Set(["/", "/work", "/labs", "/about", "/work/taskroom", "/work/pms-check-in"]);
 
 function splitHash(pathname) {
   const [path, hash = ""] = pathname.split("#");

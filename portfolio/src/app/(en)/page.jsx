@@ -5,7 +5,7 @@ export const metadata = {
   description: "Product Designer turning complex workflows into accessible products, from problem framing and interaction design to systems and working prototypes.",
   alternates: {
     canonical: "/",
-    languages: { "en-CA": "/", "fr-CA": "/fr" },
+    languages: { en: "/", fr: "/fr" },
   },
 };
 

@@ -5,7 +5,7 @@ export const metadata = {
   description: "How multilingual operations, Product Design and working prototypes connect in Breno Sampaio’s practice.",
   alternates: {
     canonical: "/about",
-    languages: { "en-CA": "/about", "fr-CA": "/fr/about" },
+    languages: { en: "/about", fr: "/fr/about" },
   },
 };
 

@@ -5,7 +5,7 @@
 // here so the language control changes the complete rendered experience.
 
 const en = {
-  locale: "en-CA",
+  locale: "en",
   resume: {
     href: "/breno-sampaio-resume-en.pdf",
     fileName: "Breno_Sampaio_Resume_EN.pdf",
@@ -16,10 +16,10 @@ const en = {
   },
   languageSwitcher: {
     group: "Language",
-    active: "Canadian English selected",
+    active: "English selected",
     options: {
-      en: "EN — Use Canadian English",
-      fr: "FR — Passer au français canadien",
+      en: "EN — Use English",
+      fr: "FR — Passer au français",
     },
   },
   a11y: {
@@ -109,7 +109,7 @@ const en = {
     home: "Go home",
   },
   metadata: {
-    ogLocale: "en_CA",
+    ogLocale: "en_GB",
     person: {
       jobTitle: "Multilingual IT and Technical Support",
       addressLocality: "Valencia",
@@ -714,7 +714,7 @@ const en = {
 
 const fr = {
   ...en,
-  locale: "fr-CA",
+  locale: "fr",
   resume: {
     href: "/breno-sampaio-resume-fr.pdf",
     fileName: "Breno_Sampaio_Resume_FR.pdf",
@@ -725,10 +725,10 @@ const fr = {
   },
   languageSwitcher: {
     group: "Langue",
-    active: "Français canadien sélectionné",
+    active: "Français sélectionné",
     options: {
-      en: "EN — Switch to Canadian English",
-      fr: "FR — Utiliser le français canadien",
+      en: "EN — Switch to English",
+      fr: "FR — Utiliser le français",
     },
   },
   a11y: {
@@ -818,7 +818,7 @@ const fr = {
     home: "Retour à l’accueil",
   },
   metadata: {
-    ogLocale: "fr_CA",
+    ogLocale: "fr_FR",
     person: {
       jobTitle: "Soutien TI et technique multilingue",
       addressLocality: "Valence",

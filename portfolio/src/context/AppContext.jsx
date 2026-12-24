@@ -60,7 +60,7 @@ export function Providers({ children, initialLang = "en" }) {
   }, [theme]);
 
   useEffect(() => {
-    document.documentElement.lang = lang === "fr" ? "fr-CA" : "en-CA";
+    document.documentElement.lang = lang === "fr" ? "fr" : "en";
     document.documentElement.dataset.lang = lang;
     try { localStorage.setItem("lang", lang); } catch {}
   }, [lang]);
